@@ -13,7 +13,51 @@
     <script defer src="../dist/auto-render.min.js"></script>
     <link rel="stylesheet" href="../dist/original.css" />
     <link rel="stylesheet" href="../dist/katex.min.css" />
+<style>
+    .fade-in-div {
+      animation: fadeIn 475;
+    }
 
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+      }
+
+      100% {
+        opacity: 1;
+      }
+    }
+
+    .code-block {
+      background-color: #f8f9fa;
+      padding: 1rem;
+      border-radius: 0.25rem;
+      border-left: 4px solid #007bff;
+      font-family: 'Courier New', monospace;
+      margin: 1rem 0;
+      overflow-x: auto;
+      font-size: 0.9em;
+    }
+
+
+    .exercise {
+      background-color: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 1rem;
+      margin: 1rem 0;
+      border-radius: 0.25rem;
+    }
+
+    .sql-keyword {
+      color: #d73a49;
+      font-weight: bold;
+    }
+
+    .sql-comment {
+      color: #6a737d;
+      font-style: italic;
+    }
+  </style>
     <style>
       /* Небольшое улучшение отображения формул KaTeX */
       .katex-display {
@@ -1197,6 +1241,41 @@ pip install datasets evaluate accelerate timm</code></pre>
                   • IndexedDB — локальное хранилище для моделей</span
                 ><br />
               </div>
+
+               <div class="badge-ai">transformers.js</div>
+        <p>
+          Загружаем настоящую ИИ-модель (DistilBERT) и анализируем эмоции в
+          тексте — всё локально, без сервера.
+        </p>
+        <div class="code-block">
+          <span class="sql-comment"># Импорт и установка библиотеки transformers_js_py для работы в Jupyter
+            Lite</span><br>
+          <span class="sql-keyword">import</span> piplite<br>
+          <br>
+          <span class="sql-comment"># Установка пакета для работы с трансформерами в браузере</span><br>
+          await piplite.install(<span class="sql-keyword">"transformers_js_py"</span>)<br>
+          <span class="sql-keyword">from</span> transformers_js_py <span class="sql-keyword">import</span>
+          import_transformers_js<br>
+          <br>
+          <span class="sql-comment"># Загрузка модели трансформера (выполняется асинхронно)</span><br>
+          transformers = await import_transformers_js()<br>
+          <br>
+          <span class="sql-comment"># Создание пайплайна для анализа тональности (sentiment analysis)</span><br>
+          pipe = await transformers.pipeline(<span class="sql-keyword">'sentiment-analysis'</span>)<br>
+          <br>
+          <span class="sql-comment"># Анализ тональности текста</span><br>
+          result = await pipe(<span class="sql-keyword">'I love learning about artificial intelligence!'</span>)<br>
+          print(<span class="sql-keyword">f"Результат: {result}"</span>)<br>
+          <br>
+          <span class="sql-comment"># Попробуйте изменить текст!</span><br>
+          <span class="sql-comment"># result = await pipe('This is terrible, I hate it.')</span><br>
+          <span class="sql-comment"># print(result)</span><br>
+        </div>
+        <div class="text-muted-small">
+          🔬 Что происходит: загружается модель DistilBERT, которая определяет
+          позитив/негатив текста. Работает прямо в вашем браузере через
+          WebAssembly.
+        </div>
             </div>
           </div>
         </div>
