@@ -63,6 +63,7 @@ let quizesSets = [
   "randomfrom": [20, 30, 40, 50, 60]
 },
 
+
 {
   "id": "margin_forecast_total_costs",
   "type": "mathwithrandomnumber",
@@ -94,6 +95,7 @@ let quizesSets = [
 </div>`,
   "randomfrom": [20, 30, 40, 50, 60]
 },
+
 
 
     {
@@ -1378,19 +1380,19 @@ let quizesSets = [
 <div class="card">
   <div class="card-header bg-primary text-white">Кубик</div>
   <div class="card-body">
-    <div class="mb-3">Бросают игральный кубик. Какова вероятность, что выпадет число <strong>больше {var1-6}</strong>?</div>
+    <div class="mb-3">Бросают игральный кубик. Какова вероятность, что выпадет число <strong>больше {var1-10}</strong>?</div>
     <div class="mt-3 mb-2">Ответ введите десятичной дробью.</div>
   </div>
 </div>`,
-  "answer": "(6 - {var1-6}) / 6",
+  "answer": "(6 - {var1-10}) / 6",
   "hint": `
 <div class="card">
   <div class="card-header bg-primary text-white">Решение</div>
   <div class="card-body">
-    <div class="mb-2">Благоприятные исходы: числа {= {var1-6} + 1}, …, 6 — их {= 6 - {var1-6}}.</div>
+    <div class="mb-2">Благоприятные исходы: числа {= {var1-10} + 1}, …, 6 — их {= 6 - {var1-10}}.</div>
     <div class="mb-2">Всего исходов: 6.</div>
-    <div class="text-center">$$P = \\frac{ {= 6 - {var1-6}} }{6} = {= ({var1-6}) / 6} $$</div>
-    <div class="alert alert-primary mt-3">Ответ: <strong>{= ({var1-6}) / 6}</strong></div>
+    <div class="text-center">$$P = \\frac{ {= 6 - {var1-10}} }{6} = {= ({var1-10}) / 6} $$</div>
+    <div class="alert alert-primary mt-3">Ответ: <strong>{= ({var1-10}) / 6}</strong></div>
   </div>
 </div>`,
   "randomfrom": [1, 2, 3, 4]
