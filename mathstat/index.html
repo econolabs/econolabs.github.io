@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="../dist/katex.min.css" />
 
    <script src="./quizesSets.js"></script>
+
+   <script src="https://cdn.jsdelivr.net/gh/StefanieStoppel/d3ML@develop/lib/d3ml.min.js"></script>
    
   <title>Теория вероятностей и математическая статистика</title>
 
@@ -4753,6 +4755,38 @@
               <strong>Корреляция</strong> — статистическая связь между двумя или
               более переменными.
             </p>
+
+            <div id="chart"></div>
+          
+
+
+                <h5 class="card-title">Кейс</h5>
+                <p>Линейная регрессия — это статистический метод, используемый для моделирования взаимосвязи между зависимой переменной и одной или несколькими независимыми переменными путем подгонки линейного уравнения к наблюдаемым данным</p>
+                <div id="chart"></div>
+            
+      
+
+            <p>
+              <strong>Регрессия</strong> — моделирование зависимости одной
+              переменной от других.
+            </p>
+            <div class="alert alert-info">
+              <i class="fas fa-lightbulb"></i>
+              <strong>Линейная регрессия:</strong>
+              \[ y = a + b x \]
+            </div>
+            <p><strong>МНК-оценки коэффициентов:</strong></p>
+            \[ b = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i -
+            \bar{x})^2}, \qquad a = \bar{y} - b\bar{x} \]
+            <p><strong>Коэффициент детерминации:</strong></p>
+            \[ R^2 = 1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2}
+            \]
+            <div class="alert alert-success">
+              <i class="fas fa-check-circle"></i>
+              <strong>Применение в ИТ:</strong> прогнозирование, анализ данных,
+              машинное обучение (линейная и полиномиальная регрессия).
+            </div>
+
             <p><strong>Коэффициент корреляции Пирсона:</strong></p>
             \[ r_{xy} = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i -
             \bar{y})}{\sqrt{\sum_{i=1}^{n}(x_i - \bar{x})^2 \cdot
@@ -4788,35 +4822,7 @@
           </div>
         </div>
 
-        <!-- 4.10 -->
-        <div id="theme449" class="card my-3" style="max-width: 900px">
-          <img loading="lazy" class="card-img-top" src="../h1title2.jpg" alt="Регрессия" style="filter: grayscale(1)" />
-          <div class="card-body">
-            <h3 class="card-title">
-              <span class="badge-method mr-2">4.10</span> Регрессионный анализ
-            </h3>
-            <p>
-              <strong>Регрессия</strong> — моделирование зависимости одной
-              переменной от других.
-            </p>
-            <div class="alert alert-info">
-              <i class="fas fa-lightbulb"></i>
-              <strong>Линейная регрессия:</strong>
-              \[ y = a + b x \]
-            </div>
-            <p><strong>МНК-оценки коэффициентов:</strong></p>
-            \[ b = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i -
-            \bar{x})^2}, \qquad a = \bar{y} - b\bar{x} \]
-            <p><strong>Коэффициент детерминации:</strong></p>
-            \[ R^2 = 1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2}
-            \]
-            <div class="alert alert-success">
-              <i class="fas fa-check-circle"></i>
-              <strong>Применение в ИТ:</strong> прогнозирование, анализ данных,
-              машинное обучение (линейная и полиномиальная регрессия).
-            </div>
-          </div>
-        </div>
+       
 
         <!-- Блок с тестами -->
         <div class="card mb-1" style="max-width: 800px">
@@ -4933,6 +4939,26 @@
           document.getElementById('galtonReset').addEventListener('click', () => galton.reset());
         });
       </script>
+
+      <script>
+        const options = {
+            rootNode: '#chart',
+            width: 775,
+            height: 600,
+            backgroundColor: '#D3D3D3',
+            circleFill: 'green',
+            circleStroke: 'white',
+            padding: 1
+        };
+        const types = [];
+        const data = [
+            { x: 10, y: 20 },
+            { x: 5, y: 10 },
+            { x: 15, y: 30 }
+        ];
+        const vis = new d3ml.LinearRegressionVisualization(data, options, types);
+        vis.draw();
+    </script> 
 </body>
 
 </html>

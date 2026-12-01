@@ -1,6 +1,9 @@
  // ---- mathwithrandomnumber ----
 let quizesSets = [
 
+ 
+
+ 
   {
   "id": "margin_fixed_costs",
   "type": "mathwithrandomnumber",
@@ -29,6 +32,40 @@ let quizesSets = [
   </div>
 </div>`,
   "randomfrom": [5, 8, 10, 12, 15]
+},
+
+
+
+{
+  "id": "margin_forecast_total_costs",
+  "type": "mathwithrandomnumber",
+  "header": "Типовая задача",
+  "title": "Прогнозный отчет о финансовых результатах исходя из отчетных данных",
+  "theme": "Маржинальный анализ. Рычаги",
+  "text": `
+<div class="card">
+  <div class="card-header bg-primary text-white">Прогноз полных затрат</div>
+  <div class="card-body">
+    <div class="mb-3">При объеме продаж 70 млн. руб. суммарные затраты составляют <strong>45</strong> млн. руб., при объеме продаж 80 млн. руб. — <strong>50</strong> млн. руб.</div>
+    <div class="mb-3">При объеме продаж <strong>{= 2*({var1-10} - 10) }</strong> млн. руб. полные затраты составят … млн. руб.</div>
+    <div class="mt-3 mb-2">Введите число.</div>
+  </div>
+</div>`,
+  "answer": "{var1-10}",
+  "hint": `
+<div class="card">
+  <div class="card-header bg-primary text-white">Решение</div>
+  <div class="card-body">
+    <div class="mb-2">Ставка переменных затрат на 1 руб. выручки:</div>
+    <div class="text-center">$$v = \\frac{TC_2 - TC_1}{80 - 70} = \\frac{50 - 45}{10} = 0.5$$</div>
+    <div class="mb-2 mt-3">Постоянные затраты:</div>
+    <div class="text-center">$$FC = TC_1 - 70 \\cdot 0.5 = 45 - 35 = 10$$</div>
+    <div class="mb-2 mt-3">Полные затраты при выручке \(Q = {= 2*({var1-10} - 10) }\):</div>
+    <div class="text-center">$$TC = 10 + 0.5 \\cdot {= 2*({var1-10} - 10) } = 10 + {= {var1-10} - 10 } = {= {var1-10} }$$</div>
+    <div class="alert alert-primary mt-3">Ответ: <strong>{= {var1-10} }</strong> млн. руб.</div>
+  </div>
+</div>`,
+  "randomfrom": [20, 30, 40, 50, 60]
 },
 
 {
@@ -64,36 +101,197 @@ let quizesSets = [
 },
 
 
-{
-  "id": "margin_forecast_total_costs",
-  "type": "mathwithrandomnumber",
-  "header": "Типовая задача",
-  "title": "Прогнозный отчет о финансовых результатах исходя из отчетных данных",
+ {
+  "id": "margin_fixed_costs",
+  "type": "casewithrandomnumber",
+  "header": "Кейс",
+  "title": "Постоянные затраты по данным о выручке и затратах за два года",
   "theme": "Маржинальный анализ. Рычаги",
-  "text": `
-<div class="card">
-  <div class="card-header bg-primary text-white">Прогноз полных затрат</div>
-  <div class="card-body">
-    <div class="mb-3">При объеме продаж 70 млн. руб. суммарные затраты составляют <strong>45</strong> млн. руб., при объеме продаж 80 млн. руб. — <strong>50</strong> млн. руб.</div>
-    <div class="mb-3">При объеме продаж <strong>{= 2*({var1-10} - 10) }</strong> млн. руб. полные затраты составят … млн. руб.</div>
-    <div class="mt-3 mb-2">Введите число.</div>
-  </div>
-</div>`,
-  "answer": "{var1-10}",
+  "dataArray": [
+    ["Год", "Выручка (Q)", "Полные затраты (TC)"],
+    ["2025", 70, 45],
+    ["2026", 80, 50]
+  ],
+  "shortHeaders": ["Год", "Q", "TC"],
+  "colWidths": [70, 60, 80],
+  "text": `По данным о выручке и полных затратах за 2025 и 2026 годы введите формулу
+   для расчета постоянных затрат организации в англоязычном Excel
+   (свободный член линейной функции затрат).`,
+  "answer": "INTERCEPT(C2:C3, B2:B3)",
   "hint": `
 <div class="card">
   <div class="card-header bg-primary text-white">Решение</div>
   <div class="card-body">
     <div class="mb-2">Ставка переменных затрат на 1 руб. выручки:</div>
-    <div class="text-center">$$v = \\frac{TC_2 - TC_1}{80 - 70} = \\frac{50 - 45}{10} = 0.5$$</div>
+    <div class="text-center">$$v = \\frac{TC_{2026} - TC_{2025}}{Q_{2026} - Q_{2025}} = \\frac{50 - 45}{80 - 70} = 0.5$$</div>
     <div class="mb-2 mt-3">Постоянные затраты:</div>
-    <div class="text-center">$$FC = TC_1 - 70 \\cdot 0.5 = 45 - 35 = 10$$</div>
-    <div class="mb-2 mt-3">Полные затраты при выручке \(Q = {= 2*({var1-10} - 10) }\):</div>
-    <div class="text-center">$$TC = 10 + 0.5 \\cdot {= 2*({var1-10} - 10) } = 10 + {= {var1-10} - 10 } = {= {var1-10} }$$</div>
-    <div class="alert alert-primary mt-3">Ответ: <strong>{= {var1-10} }</strong> млн. руб.</div>
+    <div class="text-center">$$FC = TC_{2025} - 70 \\cdot 0.5$$</div>
+    <div class="mb-2 mt-3">В Excel:</div>
+    <div class="text-center"><code>INTERCEPT(C2:C3, B2:B3)</code></div>
+  </div>
+</div>`
+},
+
+{
+  "id": "margin_variable_rate",
+  "type": "casewithrandomnumber",
+  "header": "Кейс",
+  "title": "Ставка переменных затрат по данным о выручке и затратах за два года",
+  "theme": "Маржинальный анализ. Рычаги",
+  "dataArray": [
+    ["Год", "Выручка (Q)", "Полные затраты (TC)"],
+    ["2025", 70, 45],
+    ["2026", 80, 50]
+  ],
+  "shortHeaders": ["Год", "Q", "TC"],
+  "colWidths": [70, 60, 80],
+  "text": `По данным о выручке и полных затратах за 2025 и 2026 годы 
+  введите формулу ставки переменных затрат на 1 руб. выручки
+  в англоязычном Excel 
+  (наклон линейной функции затрат).`,
+  "answer": "SLOPE(C2:C3, B2:B3)",
+  "hint": `
+<div class="card">
+  <div class="card-header bg-primary text-white">Решение</div>
+  <div class="card-body">
+    <div class="mb-2">Ставка переменных затрат на 1 руб. выручки:</div>
+    <div class="text-center">$$v = \\frac{TC_{2026} - TC_{2025}}{Q_{2026} - Q_{2025}} = \\frac{50 - 45}{80 - 70}$$</div>
+    <div class="mb-2 mt-3">В Excel:</div>
+    <div class="text-center"><code>SLOPE(C2:C3, B2:B3)</code></div>
+  </div>
+</div>`
+},
+
+{
+  "id": "margin_intercept_rand",
+  "type": "mathwithrandomnumber",
+  "header": "Excel для устного счёта · Маржинальный анализ",
+  "title": "Excel: функция ОТРЕЗОК (INTERCEPT)",
+  "theme": "Маржинальный анализ. Рычаги",
+  "text": `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Excel: функция ОТРЕЗОК (INTERCEPT)
+  </div>
+  <div class="card-body">
+    <div class="mb-3">Дан фрагмент листа Excel с выручкой и полными затратами за два года:</div>
+    <div class="alert alert-success mt-3 mb-0">
+      <strong>Вопрос:</strong> Какое значение вернёт формула <code>=ОТРЕЗОК(C2:C3;B2:B3)</code>? Введите только число.
+    </div>
   </div>
 </div>`,
-  "randomfrom": [20, 30, 40, 50, 60]
+  "answer": "{var1-10}",
+  "hint": `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Решение
+  </div>
+  <div class="card-body">
+    <div class="mb-2"><strong>ОТРЕЗОК</strong> возвращает свободный член линии регрессии (постоянные затраты).</div>
+    <div class="mt-3 mb-2">Наклон линии (ставка переменных затрат):</div>
+    <div class="text-center">$$v = \\frac{TC_{2026} - TC_{2025}}{Q_{2026} - Q_{2025}} = \\frac{({= {var1-10} + 40 }) - ({= {var1-10} + 35 })}{80 - 70} = 0.5$$</div>
+    <div class="mt-3 mb-2">Свободный член:</div>
+    <div class="text-center">$$FC = TC_{2025} - 70 \\cdot 0.5 = {= {var1-10} + 35 } - 35 = {= {var1-10} }$$</div>
+    <div class="alert alert-success mt-3">Ответ: <strong>{= {var1-10} }</strong></div>
+  </div>
+</div>`,
+  "randomfrom": [10, 15, 20, 25, 30],
+  "dataArray": [
+    ["Год", "Выручка (Q)", "Полные затраты (TC)"],
+    ["2025", 70, "{= {var1-10} + 35 }"],
+    ["2026", 80, "{= {var1-10} + 40 }"]
+  ],
+  "shortHeaders": ["Год", "Q", "TC"],
+  "colWidths": [70, 60, 80],
+  "sandbox": false
+},
+ 
+ {
+  "id": "margin_slope_rand",
+  "type": "mathwithrandomnumber",
+  "header": "Excel для устного счёта · Маржинальный анализ",
+  "title": "Excel: функция НАКЛОН (SLOPE)",
+  "theme": "Маржинальный анализ. Рычаги",
+  "text": `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Excel: функция НАКЛОН (SLOPE)
+  </div>
+  <div class="card-body">
+    <div class="mb-3">Дан фрагмент листа Excel с выручкой и полными затратами за два года:</div>
+    <div class="alert alert-success mt-3 mb-0">
+      <strong>Вопрос:</strong> Какое значение вернёт формула <code>=НАКЛОН(C2:C3;B2:B3)</code>? Введите только число.
+    </div>
+  </div>
+</div>`,
+  "answer": "{var1-10}",
+  "hint": `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Решение
+  </div>
+  <div class="card-body">
+    <div class="mb-2"><strong>НАКЛОН</strong> возвращает наклон линии регрессии (ставку переменных затрат).</div>
+    <div class="mt-3 mb-2">Наклон линии:</div>
+    <div class="text-center">$$v = \\frac{TC_{2026} - TC_{2025}}{Q_{2026} - Q_{2025}} = \\frac{({= 10*{var1-10} + 35 }) - 35}{80 - 70} = {= {var1-10} }$$</div>
+    <div class="alert alert-success mt-3">Ответ: <strong>{= {var1-10} }</strong></div>
+  </div>
+</div>`,
+  "randomfrom": [0.2, 0.3, 0.4, 0.5, 0.8],
+  "dataArray": [
+    ["Год", "Выручка (Q)", "Полные затраты (TC)"],
+    ["2025", 70, 35],
+    ["2026", 80, "{= 10*{var1-10} + 35 }"]
+  ],
+  "shortHeaders": ["Год", "Q", "TC"],
+  "colWidths": [70, 60, 80],
+  "sandbox": false
+},
+
+{
+  "id": "margin_forecast_rand",
+  "type": "mathwithrandomnumber",
+  "header": "Excel для устного счёта · Маржинальный анализ",
+  "title": "Excel: функция ПРЕДСКАЗ (FORECAST)",
+  "theme": "Маржинальный анализ. Рычаги",
+  "text": `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Excel: функция ПРЕДСКАЗ (FORECAST)
+  </div>
+  <div class="card-body">
+    <div class="mb-3">Дан фрагмент листа Excel с выручкой и полными затратами за два года:</div>
+    <div class="alert alert-success mt-3 mb-0">
+      <strong>Вопрос:</strong> Какое значение вернёт формула <code>=ПРЕДСКАЗ(100;C2:C3;B2:B3)</code>? Введите только число.
+    </div>
+  </div>
+</div>`,
+  "answer": "{var1-10} + 50",
+  "hint": `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Решение
+  </div>
+  <div class="card-body">
+    <div class="mb-2"><strong>ПРЕДСКАЗ</strong> возвращает предсказанное значение Y для заданного X по линейной регрессии.</div>
+    <div class="mt-3 mb-2">Наклон линии (ставка переменных затрат):</div>
+    <div class="text-center">$$v = \\frac{TC_{2026} - TC_{2025}}{Q_{2026} - Q_{2025}} = \\frac{({= {var1-10} + 40 }) - ({= {var1-10} + 35 })}{80 - 70} = 0.5$$</div>
+    <div class="mt-3 mb-2">Свободный член (постоянные затраты):</div>
+    <div class="text-center">$$FC = TC_{2025} - 70 \\cdot 0.5 = {= {var1-10} + 35 } - 35 = {= {var1-10} }$$</div>
+    <div class="mt-3 mb-2">Предсказание при Q = 100:</div>
+    <div class="text-center">$$TC = FC + v \\cdot Q = {= {var1-10} } + 0.5 \\cdot 100 = {= {var1-10} + 50 }$$</div>
+    <div class="alert alert-success mt-3">Ответ: <strong>{= {var1-10} + 50 }</strong></div>
+  </div>
+</div>`,
+  "randomfrom": [10, 15, 20, 25, 30],
+  "dataArray": [
+    ["Год", "Выручка (Q)", "Полные затраты (TC)"],
+    ["2025", 70, "{= {var1-10} + 35 }"],
+    ["2026", 80, "{= {var1-10} + 40 }"]
+  ],
+  "shortHeaders": ["Год", "Q", "TC"],
+  "colWidths": [70, 60, 80],
+  "sandbox": false
 },
 
 
@@ -179,7 +377,7 @@ let quizesSets = [
 <div class="card">
   <div class="card-header bg-primary text-white">Наклон прямой</div>
   <div class="card-body">
-    <div class="mb-3">Прямая проходит через точки (1; {var1-10}) и (3; {= {var1-10} + 4}). Найдите угловой коэффициент b = Δy/Δx.</div>
+    <div class="mb-3">Прямая проходит через точки (1; {var1-10}) и (3; {= {var1-10} + 4}). Найдите угловой коэффициент</div>
     <div class="mt-3 mb-2">Введите число.</div>
   </div>
 </div>`,
@@ -3395,76 +3593,76 @@ let quizesSets = [
     // =====================================================================
     // ==================== ТЕМА 3.4: Теоремы Муавра-Лапласа ====================
     // =====================================================================
-    {
-        "id": "tv_144_moivre",
-        "type": "mathwithrandomnumber",
-        "header": "Тема 3. Предельные теоремы и закон больших чисел",
-        "title": "Теорема Муавра-Лапласа",
-        "theme": "Теоремы Муавра-Лапласа",
-        "text": `
-<div class="card">
-  <div class="card-header bg-primary text-white">
-    Локальная теорема Муавра-Лапласа
-  </div>
-  <div class="card-body">
-    <div class="mb-3">Проводится <strong>n = 100</strong> независимых испытаний с вероятностью успеха <strong>p = 0.5</strong>. Наблюдается ровно <strong>k = {= 50 + {var1-10}}</strong> успехов.</div>
-    <div class="mt-3 mb-2">Найдите стандартизированное значение <em>x</em> для локальной теоремы Муавра-Лапласа:</div>
-    <div class="text-center">$$x = \\frac{k - np}{\\sqrt{npq}} $$</div>
-  </div>
-</div>`,
-        "answer": "{= ROUND({var1-10}/5, 2)}",
-        "hint": `
-<div class="card">
-  <div class="card-header bg-primary text-white">
-    Решение
-  </div>
-  <div class="card-body">
-    <div class="mb-2">Дано: <em>n</em> = 100, <em>p</em> = 0.5, <em>q</em> = 0.5, <em>k</em> = {= 50 + {var1-10}}.</div>
-    <div class="mt-3 mb-2">Считаем <em>np</em> и <em>√(npq)</em>:</div>
-    <div class="text-center">$$np = 100 \\cdot 0.5 = 50, \\quad \\sqrt{npq} = \\sqrt{100 \\cdot 0.5 \\cdot 0.5} = 5$$</div>
-    <div class="mt-3 mb-2">Подставляем:</div>
-    <div class="text-center">$$x = \\frac{{= 50 + {var1-10}} - 50}{5} = \\frac{{var1-10}}{5} = {= ROUND({var1-10}/5, 2)} $$</div>
-    <div class="alert alert-primary mt-3">Ответ: <strong>{= ROUND({var1-10}/5, 2)}</strong></div>
-  </div>
-</div>`,
-        "randomfrom": [5, 10, 15, 20]
-    },
+//     {
+//         "id": "tv_144_moivre",
+//         "type": "mathwithrandomnumber",
+//         "header": "Тема 3. Предельные теоремы и закон больших чисел",
+//         "title": "Теорема Муавра-Лапласа",
+//         "theme": "Теоремы Муавра-Лапласа",
+//         "text": `
+// <div class="card">
+//   <div class="card-header bg-primary text-white">
+//     Локальная теорема Муавра-Лапласа
+//   </div>
+//   <div class="card-body">
+//     <div class="mb-3">Проводится <strong>n = 100</strong> независимых испытаний с вероятностью успеха <strong>p = 0.5</strong>. Наблюдается ровно <strong>k = {= 50 + {var1-10}}</strong> успехов.</div>
+//     <div class="mt-3 mb-2">Найдите стандартизированное значение <em>x</em> для локальной теоремы Муавра-Лапласа:</div>
+//     <div class="text-center">$$x = \\frac{k - np}{\\sqrt{npq}} $$</div>
+//   </div>
+// </div>`,
+//         "answer": "{= ROUND({var1-10}/5, 2)}",
+//         "hint": `
+// <div class="card">
+//   <div class="card-header bg-primary text-white">
+//     Решение
+//   </div>
+//   <div class="card-body">
+//     <div class="mb-2">Дано: <em>n</em> = 100, <em>p</em> = 0.5, <em>q</em> = 0.5, <em>k</em> = {= 50 + {var1-10}}.</div>
+//     <div class="mt-3 mb-2">Считаем <em>np</em> и <em>√(npq)</em>:</div>
+//     <div class="text-center">$$np = 100 \\cdot 0.5 = 50, \\quad \\sqrt{npq} = \\sqrt{100 \\cdot 0.5 \\cdot 0.5} = 5$$</div>
+//     <div class="mt-3 mb-2">Подставляем:</div>
+//     <div class="text-center">$$x = \\frac{{= 50 + {var1-10}} - 50}{5} = \\frac{{var1-10}}{5} = {= ROUND({var1-10}/5, 2)} $$</div>
+//     <div class="alert alert-primary mt-3">Ответ: <strong>{= ROUND({var1-10}/5, 2)}</strong></div>
+//   </div>
+// </div>`,
+//         "randomfrom": [5, 10, 15, 20]
+//     },
 
     // =====================================================================
     // ==================== ТЕМА 3.5: Сходимость ====================
     // =====================================================================
-    {
-        "id": "tv_149_convergence_prob",
-        "type": "multiplechoices",
-        "header": "Тема 3. Предельные теоремы и закон больших чисел",
-        "title": "Сходимость по вероятности",
-        "theme": "Сходимость по вероятности и по распределению",
-        "text": "Что означает сходимость последовательности случайных величин Xₙ → X по вероятности?",
-        "choices": [
-            "Xₙ совпадает с X при всех n",
-            "Для любого ε > 0 вероятность P(|Xₙ − X| ≥ ε) → 0",
-            "Функции распределения Xₙ сходятся к F(x)",
-            "Математические ожидания Xₙ сходятся к M(X)"
-        ],
-        "answers": ["Для любого ε > 0 вероятность P(|Xₙ − X| ≥ ε) → 0"],
-        "hint": "<div class='alert alert-primary'><h5 class='mb-2'>📐 Сходимость по вероятности</h5><p class='mb-1'>Xₙ → X <span class='badge badge-info'>по вероятности</span>, если вероятность больших отклонений стремится к нулю.</p><hr class='my-2'><p class='mb-0'><strong>Формально:</strong> ∀ ε &gt; 0: P(|Xₙ − X| ≥ ε) → 0 при n → ∞. Это <span class='badge badge-success'>более сильный</span> вид сходимости, чем сходимость по распределению.</p></div>"
-    },
-    {
-        "id": "tv_149b_convergence_dist",
-        "type": "multiplechoices",
-        "header": "Тема 3. Предельные теоремы и закон больших чисел",
-        "title": "Сходимость по распределению",
-        "theme": "Сходимость по вероятности и по распределению",
-        "text": "Сходимость по распределению Xₙ → X означает, что:",
-        "choices": [
-            "Значения Xₙ стремятся к значениям X",
-            "Функции распределения Fₙ(x) → F(x) во всех точках непрерывности F",
-            "Дисперсии Xₙ стремятся к дисперсии X",
-            "Xₙ и X независимы"
-        ],
-        "answers": ["Функции распределения Fₙ(x) → F(x) во всех точках непрерывности F"],
-        "hint": "<div class='alert alert-primary'><h5 class='mb-2'>📐 Сходимость по распределению</h5><p class='mb-1'>Xₙ → X <span class='badge badge-info'>по распределению</span>, если функции распределения сходятся поточечно.</p><hr class='my-2'><p class='mb-0'><strong>Связь:</strong> из сходимости по вероятности <span class='badge badge-success'>следует</span> сходимость по распределению. Обратное в общем случае неверно. ЦПТ — пример сходимости по распределению.</p></div>"
-    },
+    // {
+    //     "id": "tv_149_convergence_prob",
+    //     "type": "multiplechoices",
+    //     "header": "Тема 3. Предельные теоремы и закон больших чисел",
+    //     "title": "Сходимость по вероятности",
+    //     "theme": "Сходимость по вероятности и по распределению",
+    //     "text": "Что означает сходимость последовательности случайных величин Xₙ → X по вероятности?",
+    //     "choices": [
+    //         "Xₙ совпадает с X при всех n",
+    //         "Для любого ε > 0 вероятность P(|Xₙ − X| ≥ ε) → 0",
+    //         "Функции распределения Xₙ сходятся к F(x)",
+    //         "Математические ожидания Xₙ сходятся к M(X)"
+    //     ],
+    //     "answers": ["Для любого ε > 0 вероятность P(|Xₙ − X| ≥ ε) → 0"],
+    //     "hint": "<div class='alert alert-primary'><h5 class='mb-2'>📐 Сходимость по вероятности</h5><p class='mb-1'>Xₙ → X <span class='badge badge-info'>по вероятности</span>, если вероятность больших отклонений стремится к нулю.</p><hr class='my-2'><p class='mb-0'><strong>Формально:</strong> ∀ ε &gt; 0: P(|Xₙ − X| ≥ ε) → 0 при n → ∞. Это <span class='badge badge-success'>более сильный</span> вид сходимости, чем сходимость по распределению.</p></div>"
+    // },
+    // {
+    //     "id": "tv_149b_convergence_dist",
+    //     "type": "multiplechoices",
+    //     "header": "Тема 3. Предельные теоремы и закон больших чисел",
+    //     "title": "Сходимость по распределению",
+    //     "theme": "Сходимость по вероятности и по распределению",
+    //     "text": "Сходимость по распределению Xₙ → X означает, что:",
+    //     "choices": [
+    //         "Значения Xₙ стремятся к значениям X",
+    //         "Функции распределения Fₙ(x) → F(x) во всех точках непрерывности F",
+    //         "Дисперсии Xₙ стремятся к дисперсии X",
+    //         "Xₙ и X независимы"
+    //     ],
+    //     "answers": ["Функции распределения Fₙ(x) → F(x) во всех точках непрерывности F"],
+    //     "hint": "<div class='alert alert-primary'><h5 class='mb-2'>📐 Сходимость по распределению</h5><p class='mb-1'>Xₙ → X <span class='badge badge-info'>по распределению</span>, если функции распределения сходятся поточечно.</p><hr class='my-2'><p class='mb-0'><strong>Связь:</strong> из сходимости по вероятности <span class='badge badge-success'>следует</span> сходимость по распределению. Обратное в общем случае неверно. ЦПТ — пример сходимости по распределению.</p></div>"
+    // },
 
     // =====================================================================
     // ==================== ТЕМА 4.1: Генеральная совокупность и выборка ====================
@@ -3695,147 +3893,147 @@ let quizesSets = [
     // =====================================================================
     // ==================== ТЕМА 4.4: Точечные оценки параметров ====================
     // =====================================================================
-    {
-        "id": "tv_018",
-        "type": "multiplechoices",
-        "header": "Тема 4. Элементы математической статистики",
-        "title": "Несмещённость оценки",
-        "theme": "Точечные оценки параметров",
-        "text": "Какая оценка называется несмещённой?",
-        "choices": [
-            "M(θ̂) = θ",
-            "θ̂ → θ при n→∞",
-            "D(θ̂) минимальна",
-            "θ̂ является константой"
-        ],
-        "answers": ["M(θ̂) = θ"],
-        "hint": "<div class='alert alert-primary'><h5 class='mb-2'>📊 Несмещённая оценка</h5><p class='mb-1'>Оценка, у которой <span class='badge badge-info'>математическое ожидание равно оцениваемому параметру</span>.</p><hr class='my-2'><p class='mb-0'><strong>Свойство:</strong> M(θ̂) = θ. Пример: выборочное среднее — <span class='badge badge-success'>несмещённая оценка</span> для математического ожидания.</p></div>"
-    },
-    {
-        "id": "tv_123",
-        "type": "multiplechoices",
-        "header": "Тема 4. Элементы математической статистики",
-        "title": "Оценка параметров",
-        "theme": "Точечные оценки параметров",
-        "text": "Оценка, математическое ожидание которой равно оцениваемому параметру — это...",
-        "choices": [
-            "Несмещённая оценка",
-            "Состоятельная оценка",
-            "Эффективная оценка",
-            "Метод моментов"
-        ],
-        "answers": ["Несмещённая оценка"],
-        "hint": "<div class='alert alert-primary'><h5 class='mb-2'>📊 Несмещённая оценка</h5><p class='mb-1'>Важное свойство хорошей оценки: <span class='badge badge-info'>отсутствие систематической ошибки</span>.</p><hr class='my-2'><p class='mb-0'><strong>Важно:</strong> в отличие от состоятельности (сходимость при n→∞), несмещённость — <span class='badge badge-success'>свойство при любом объёме выборки</span>.</p></div>"
-    },
+    // {
+    //     "id": "tv_018",
+    //     "type": "multiplechoices",
+    //     "header": "Тема 4. Элементы математической статистики",
+    //     "title": "Несмещённость оценки",
+    //     "theme": "Точечные оценки параметров",
+    //     "text": "Какая оценка называется несмещённой?",
+    //     "choices": [
+    //         "M(θ̂) = θ",
+    //         "θ̂ → θ при n→∞",
+    //         "D(θ̂) минимальна",
+    //         "θ̂ является константой"
+    //     ],
+    //     "answers": ["M(θ̂) = θ"],
+    //     "hint": "<div class='alert alert-primary'><h5 class='mb-2'>📊 Несмещённая оценка</h5><p class='mb-1'>Оценка, у которой <span class='badge badge-info'>математическое ожидание равно оцениваемому параметру</span>.</p><hr class='my-2'><p class='mb-0'><strong>Свойство:</strong> M(θ̂) = θ. Пример: выборочное среднее — <span class='badge badge-success'>несмещённая оценка</span> для математического ожидания.</p></div>"
+    // },
+    // {
+    //     "id": "tv_123",
+    //     "type": "multiplechoices",
+    //     "header": "Тема 4. Элементы математической статистики",
+    //     "title": "Оценка параметров",
+    //     "theme": "Точечные оценки параметров",
+    //     "text": "Оценка, математическое ожидание которой равно оцениваемому параметру — это...",
+    //     "choices": [
+    //         "Несмещённая оценка",
+    //         "Состоятельная оценка",
+    //         "Эффективная оценка",
+    //         "Метод моментов"
+    //     ],
+    //     "answers": ["Несмещённая оценка"],
+    //     "hint": "<div class='alert alert-primary'><h5 class='mb-2'>📊 Несмещённая оценка</h5><p class='mb-1'>Важное свойство хорошей оценки: <span class='badge badge-info'>отсутствие систематической ошибки</span>.</p><hr class='my-2'><p class='mb-0'><strong>Важно:</strong> в отличие от состоятельности (сходимость при n→∞), несмещённость — <span class='badge badge-success'>свойство при любом объёме выборки</span>.</p></div>"
+    // },
 
     // =====================================================================
     // ==================== ТЕМА 4.5: Метод моментов ====================
     // =====================================================================
-    {
-        "id": "tv_125",
-        "type": "multiplechoices",
-        "header": "Тема 4. Элементы математической статистики",
-        "title": "Метод оценивания",
-        "theme": "Метод моментов",
-        "text": "Метод, основанный на приравнивании теоретических и выборочных моментов — это...",
-        "choices": [
-            "Метод моментов",
-            "Метод максимального правдоподобия",
-            "Метод наименьших квадратов",
-            "Метод доверительных интервалов"
-        ],
-        "answers": ["Метод моментов"],
-        "hint": "<div class='alert alert-primary'><h5 class='mb-2'>📊 Метод моментов</h5><p class='mb-1'>Приравниваем <span class='badge badge-info'>теоретические моменты</span> к <span class='badge badge-info'>выборочным моментам</span>.</p><hr class='my-2'><p class='mb-0'><strong>Алгоритм:</strong> 1) вычисляем выборочные моменты; 2) записываем теоретические как функции параметров; 3) решаем систему. <span class='badge badge-success'>Простой, но не всегда эффективный</span> метод.</p></div>"
-    },
+    // {
+    //     "id": "tv_125",
+    //     "type": "multiplechoices",
+    //     "header": "Тема 4. Элементы математической статистики",
+    //     "title": "Метод оценивания",
+    //     "theme": "Метод моментов",
+    //     "text": "Метод, основанный на приравнивании теоретических и выборочных моментов — это...",
+    //     "choices": [
+    //         "Метод моментов",
+    //         "Метод максимального правдоподобия",
+    //         "Метод наименьших квадратов",
+    //         "Метод доверительных интервалов"
+    //     ],
+    //     "answers": ["Метод моментов"],
+    //     "hint": "<div class='alert alert-primary'><h5 class='mb-2'>📊 Метод моментов</h5><p class='mb-1'>Приравниваем <span class='badge badge-info'>теоретические моменты</span> к <span class='badge badge-info'>выборочным моментам</span>.</p><hr class='my-2'><p class='mb-0'><strong>Алгоритм:</strong> 1) вычисляем выборочные моменты; 2) записываем теоретические как функции параметров; 3) решаем систему. <span class='badge badge-success'>Простой, но не всегда эффективный</span> метод.</p></div>"
+    // },
 
-        {
-        "id": "tv_021",
-        "type": "multiplechoices",
-        "header": "Тема 4. Элементы математической статистики",
-        "title": "Метод максимального правдоподобия",
-        "theme": "Метод максимального правдоподобия",
-        "text": "В чём суть метода максимального правдоподобия?",
-        "choices": [
-            "Найти параметры, при которых данные наиболее вероятны",
-            "Найти среднее значение выборки",
-            "Построить гистограмму",
-            "Проверить гипотезу о нормальности"
-        ],
-        "answers": ["Найти параметры, при которых данные наиболее вероятны"],
-        "hint": "<div class='alert alert-primary'><h5 class='mb-2'>📊 Метод максимального правдоподобия (ММП)</h5><p class='mb-1'>Находит параметры, <span class='badge badge-info'>максимизирующие функцию правдоподобия</span>.</p><hr class='my-2'><p class='mb-0'><strong>Функция:</strong> L(θ) = Π f(xᵢ; θ). ММП — <span class='badge badge-success'>основной метод оценивания</span> в статистике, обладает хорошими свойствами.</p></div>"
-    },
-    {
-        "id": "tv_124",
-        "type": "multiplechoices",
-        "header": "Тема 4. Элементы математической статистики",
-        "title": "Оценка параметров",
-        "theme": "Метод максимального правдоподобия",
-        "text": "Метод оценивания, основанный на максимизации функции L(θ) = Π f(xᵢ; θ) — это...",
-        "choices": [
-            "Метод моментов",
-            "Метод максимального правдоподобия",
-            "Метод наименьших квадратов",
-            "Байесовский метод"
-        ],
-        "answers": ["Метод максимального правдоподобия"],
-        "hint": "<div class='alert alert-primary'><h5 class='mb-2'>📊 Метод максимального правдоподобия</h5><p class='mb-1'>Широко используется в <span class='badge badge-info'>машинном обучении</span> и статистике.</p><hr class='my-2'><p class='mb-0'><strong>Преимущества:</strong> асимптотически несмещённые и <span class='badge badge-success'>эффективные оценки</span>. Недостаток: может требовать сложных вычислений.</p></div>"
-    },
+    //     {
+    //     "id": "tv_021",
+    //     "type": "multiplechoices",
+    //     "header": "Тема 4. Элементы математической статистики",
+    //     "title": "Метод максимального правдоподобия",
+    //     "theme": "Метод максимального правдоподобия",
+    //     "text": "В чём суть метода максимального правдоподобия?",
+    //     "choices": [
+    //         "Найти параметры, при которых данные наиболее вероятны",
+    //         "Найти среднее значение выборки",
+    //         "Построить гистограмму",
+    //         "Проверить гипотезу о нормальности"
+    //     ],
+    //     "answers": ["Найти параметры, при которых данные наиболее вероятны"],
+    //     "hint": "<div class='alert alert-primary'><h5 class='mb-2'>📊 Метод максимального правдоподобия (ММП)</h5><p class='mb-1'>Находит параметры, <span class='badge badge-info'>максимизирующие функцию правдоподобия</span>.</p><hr class='my-2'><p class='mb-0'><strong>Функция:</strong> L(θ) = Π f(xᵢ; θ). ММП — <span class='badge badge-success'>основной метод оценивания</span> в статистике, обладает хорошими свойствами.</p></div>"
+    // },
+    // {
+    //     "id": "tv_124",
+    //     "type": "multiplechoices",
+    //     "header": "Тема 4. Элементы математической статистики",
+    //     "title": "Оценка параметров",
+    //     "theme": "Метод максимального правдоподобия",
+    //     "text": "Метод оценивания, основанный на максимизации функции L(θ) = Π f(xᵢ; θ) — это...",
+    //     "choices": [
+    //         "Метод моментов",
+    //         "Метод максимального правдоподобия",
+    //         "Метод наименьших квадратов",
+    //         "Байесовский метод"
+    //     ],
+    //     "answers": ["Метод максимального правдоподобия"],
+    //     "hint": "<div class='alert alert-primary'><h5 class='mb-2'>📊 Метод максимального правдоподобия</h5><p class='mb-1'>Широко используется в <span class='badge badge-info'>машинном обучении</span> и статистике.</p><hr class='my-2'><p class='mb-0'><strong>Преимущества:</strong> асимптотически несмещённые и <span class='badge badge-success'>эффективные оценки</span>. Недостаток: может требовать сложных вычислений.</p></div>"
+    // },
 
     // =====================================================================
     // ==================== ТЕМА 4.7: Доверительные интервалы ====================
     // =====================================================================
-    {
-        "id": "tv_019",
-        "type": "multiplechoices",
-        "header": "Тема 4. Элементы математической статистики",
-        "title": "Доверительный интервал",
-        "theme": "Доверительные интервалы",
-        "text": "Для чего используется доверительный интервал?",
-        "choices": [
-            "Для точечной оценки параметра",
-            "Для интервальной оценки параметра с заданной вероятностью",
-            "Для проверки гипотез",
-            "Для построения гистограммы"
-        ],
-        "answers": ["Для интервальной оценки параметра с заданной вероятностью"],
-        "hint": "<div class='alert alert-primary'><h5 class='mb-2'>📊 Доверительный интервал</h5><p class='mb-1'>Даёт <span class='badge badge-info'>интервал</span>, который с заданной вероятностью <span class='badge badge-info'>содержит истинный параметр</span>.</p><hr class='my-2'><p class='mb-0'><strong>Формула:</strong> x̄ ± z(α/2) × σ/√n. Чем выше доверительная вероятность, тем <span class='badge badge-success'>шире интервал</span>.</p></div>"
-    },
+    // {
+    //     "id": "tv_019",
+    //     "type": "multiplechoices",
+    //     "header": "Тема 4. Элементы математической статистики",
+    //     "title": "Доверительный интервал",
+    //     "theme": "Доверительные интервалы",
+    //     "text": "Для чего используется доверительный интервал?",
+    //     "choices": [
+    //         "Для точечной оценки параметра",
+    //         "Для интервальной оценки параметра с заданной вероятностью",
+    //         "Для проверки гипотез",
+    //         "Для построения гистограммы"
+    //     ],
+    //     "answers": ["Для интервальной оценки параметра с заданной вероятностью"],
+    //     "hint": "<div class='alert alert-primary'><h5 class='mb-2'>📊 Доверительный интервал</h5><p class='mb-1'>Даёт <span class='badge badge-info'>интервал</span>, который с заданной вероятностью <span class='badge badge-info'>содержит истинный параметр</span>.</p><hr class='my-2'><p class='mb-0'><strong>Формула:</strong> x̄ ± z(α/2) × σ/√n. Чем выше доверительная вероятность, тем <span class='badge badge-success'>шире интервал</span>.</p></div>"
+    // },
 
     // =====================================================================
     // ==================== ТЕМА 4.8: Проверка гипотез ====================
     // =====================================================================
-    {
-        "id": "tv_128",
-        "type": "multiplechoices",
-        "header": "Тема 4. Элементы математической статистики",
-        "title": "Проверка гипотез",
-        "theme": "Проверка статистических гипотез",
-        "text": "Вероятность ошибки I рода (отклонить верную нулевую гипотезу) — это...",
-        "choices": [
-            "Уровень значимости α",
-            "p-значение",
-            "Мощность критерия",
-            "Доверительная вероятность"
-        ],
-        "answers": ["Уровень значимости α"],
-        "hint": "<div class='alert alert-primary'><h5 class='mb-2'>📊 Уровень значимости α</h5><p class='mb-1'>Вероятность <span class='badge badge-danger'>ошибки I рода</span> — отклонить H₀, когда она верна.</p><hr class='my-2'><p class='mb-0'><strong>Стандартное значение:</strong> α = <span class='badge badge-success'>0.05</span> (5%). Чем меньше α, тем строже критерий.</p></div>"
-    },
-    {
-        "id": "tv_129",
-        "type": "multiplechoices",
-        "header": "Тема 4. Элементы математической статистики",
-        "title": "Проверка гипотез",
-        "theme": "Проверка статистических гипотез",
-        "text": "Минимальный уровень значимости, при котором нулевая гипотеза отклоняется — это...",
-        "choices": [
-            "Уровень значимости α",
-            "p-значение",
-            "Мощность критерия",
-            "Критическое значение"
-        ],
-        "answers": ["p-значение"],
-        "hint": "<div class='alert alert-primary'><h5 class='mb-2'>📊 p-значение</h5><p class='mb-1'>Минимальный уровень значимости, при котором <span class='badge badge-info'>H₀ отклоняется</span>.</p><hr class='my-2'><p class='mb-0'><strong>Правило:</strong> если p < α, то <span class='badge badge-success'>отклоняем H₀</span>. Если p ≥ α, то нет оснований отклонять H₀.</p></div>"
-    },
+    // {
+    //     "id": "tv_128",
+    //     "type": "multiplechoices",
+    //     "header": "Тема 4. Элементы математической статистики",
+    //     "title": "Проверка гипотез",
+    //     "theme": "Проверка статистических гипотез",
+    //     "text": "Вероятность ошибки I рода (отклонить верную нулевую гипотезу) — это...",
+    //     "choices": [
+    //         "Уровень значимости α",
+    //         "p-значение",
+    //         "Мощность критерия",
+    //         "Доверительная вероятность"
+    //     ],
+    //     "answers": ["Уровень значимости α"],
+    //     "hint": "<div class='alert alert-primary'><h5 class='mb-2'>📊 Уровень значимости α</h5><p class='mb-1'>Вероятность <span class='badge badge-danger'>ошибки I рода</span> — отклонить H₀, когда она верна.</p><hr class='my-2'><p class='mb-0'><strong>Стандартное значение:</strong> α = <span class='badge badge-success'>0.05</span> (5%). Чем меньше α, тем строже критерий.</p></div>"
+    // },
+    // {
+    //     "id": "tv_129",
+    //     "type": "multiplechoices",
+    //     "header": "Тема 4. Элементы математической статистики",
+    //     "title": "Проверка гипотез",
+    //     "theme": "Проверка статистических гипотез",
+    //     "text": "Минимальный уровень значимости, при котором нулевая гипотеза отклоняется — это...",
+    //     "choices": [
+    //         "Уровень значимости α",
+    //         "p-значение",
+    //         "Мощность критерия",
+    //         "Критическое значение"
+    //     ],
+    //     "answers": ["p-значение"],
+    //     "hint": "<div class='alert alert-primary'><h5 class='mb-2'>📊 p-значение</h5><p class='mb-1'>Минимальный уровень значимости, при котором <span class='badge badge-info'>H₀ отклоняется</span>.</p><hr class='my-2'><p class='mb-0'><strong>Правило:</strong> если p < α, то <span class='badge badge-success'>отклоняем H₀</span>. Если p ≥ α, то нет оснований отклонять H₀.</p></div>"
+    // },
 
     // =====================================================================
     // ==================== ТЕМА 4.9: Корреляционный анализ ====================
@@ -3939,251 +4137,48 @@ let quizesSets = [
         "answers": ["Свободного члена (пересечения) регрессии"],
         "hint": "<div class='alert alert-primary'><h5 class='mb-2'>📊 О какой формуле идёт речь?</h5><p class='mb-1'><strong>Дана формула:</strong> b₀ = ȳ − a · x̄.</p><hr class='my-2'><p class='mb-1'>Из среднего Y вычитается <span class='badge badge-info'>произведение наклона на среднее X</span>.</p><p class='mb-0'>Это <span class='badge badge-success'>свободный член (пересечение) регрессии</span> (INTERCEPT).</p></div>"
     },
-    {
-        "id": "tv_166_r2",
-        "type": "mathwithrandomnumber",
-        "header": "Тема 4. Элементы математической статистики",
-        "title": "Коэффициент детерминации",
-        "theme": "Регрессионный анализ",
-        "text": `
-<div class="card">
-  <div class="card-header bg-primary text-white">
-    Коэффициент детерминации
-  </div>
-  <div class="card-body">
-    <div class="mb-3">По результатам регрессионного анализа известны:</div>
-    <div class="text-center fs-5 mb-2">
-      SS<sub>tot</sub> = 100, &nbsp; SS<sub>res</sub> = {= 100 - {var1-10}}
-    </div>
-    <div class="mt-3 mb-2">Найдите коэффициент детерминации <em>R²</em> в процентах.</div>
-  </div>
-</div>`,
-        "answer": "{var1-10}",
-        "hint": `
-<div class="card">
-  <div class="card-header bg-primary text-white">
-    Решение
-  </div>
-  <div class="card-body">
-    <div class="mb-2">Формула коэффициента детерминации:</div>
-    <div class="text-center">$$R^2 = 1 - \\frac{SS_{res}}{SS_{tot}} $$</div>
-    <div class="mt-3 mb-2">Подставляем:</div>
-    <div class="text-center">
-      $$R^2 = 1 - \\frac{{= 100 - {var1-10}}}{100} = \\frac{{var1-10}}{100} = {= {var1-10}/100} $$
-    </div>
-    <div class="mt-3 mb-2">В процентах:</div>
-    <div class="text-center">$$ {={var1-10}/100} \\cdot 100\\% = {var1-10}\\%$$</div>
-    <div class="alert alert-primary mt-3">Ответ: {var1-10}%</div>
-  </div>
-</div>`,
-        "randomfrom": [60, 70, 75, 80, 85, 90, 95]
-    },
-    {
-        "id": "tv_170_reg_const",
-        "type": "mathwithrandomnumber",
-        "header": "Тема 4. Элементы математической статистики",
-        "title": "Регрессия: постоянные затраты",
-        "theme": "Регрессионный анализ",
-        "text": `
-<div class="card">
-  <div class="card-header bg-primary text-white">
-    Постоянные затраты
-  </div>
-  <div class="card-body">
-    <div class="mb-3">Зависимость затрат предприятия <em>y</em> (млн руб.) от выручки <em>x</em> (млн руб.) линейна: <em>y = a + b·x</em>.</div>
-    <div class="mb-2">Известны две точки:</div>
-    <div class="text-center fs-5 mb-2">
-      при x = 100: y = {= {var1-10} + 100}<br>
-      при x = 200: y = {= {var1-10} + 200}
-    </div>
-    <div class="mt-3 mb-2">Найдите <strong>постоянные затраты</strong> <em>a</em> (свободный член уравнения).</div>
-  </div>
-</div>`,
-        "answer": "{var1-10}",
-        "hint": `
-<div class="card">
-  <div class="card-header bg-primary text-white">
-    Решение
-  </div>
-  <div class="card-body">
-    <div class="mb-2">1. Наклон прямой:</div>
-    <div class="text-center">
-      $$b = \\frac{y_2 - y_1}{x_2 - x_1} = \\frac{{= {var1-10} + 200} - {= {var1-10} + 100}}{200 - 100} = \\frac{100}{100} = 1$$
-    </div>
-    <div class="mt-3 mb-2">2. Свободный член:</div>
-    <div class="text-center">
-      $$a = y_1 - b \\cdot x_1 = {= {var1-10} + 100} - 1 \\cdot 100 = {var1-10} $$
-    </div>
-    <div class="mt-3 mb-2">Уравнение регрессии: <em>y</em> = {var1-10} + 1·<em>x</em>.</div>
-    <div class="alert alert-primary mt-3">Ответ: {var1-10}</div>
-  </div>
-</div>`,
-        "randomfrom": [100, 200, 300, 400, 500]
-    },
-    {
-        "id": "tv_171_reg_forecast",
-        "type": "mathwithrandomnumber",
-        "header": "Тема 4. Элементы математической статистики",
-        "title": "Регрессия: прогноз затрат",
-        "theme": "Регрессионный анализ",
-        "text": `
-<div class="card">
-  <div class="card-header bg-primary text-white">
-    Прогноз затрат
-  </div>
-  <div class="card-body">
-    <div class="mb-3">Зависимость затрат предприятия <em>y</em> (млн руб.) от выручки <em>x</em> (млн руб.) линейна.</div>
-    <div class="mb-2">Известны две точки:</div>
-    <div class="text-center fs-5 mb-2">
-      при x = 100: y = {= {var1-10} - 200}<br>
-      при x = 200: y = {= {var1-10} - 100}
-    </div>
-    <div class="mt-3 mb-2">Найдите затраты <em>y</em> при выручке <strong>x = 300</strong>.</div>
-  </div>
-</div>`,
-        "answer": "{var1-10}",
-        "hint": `
-<div class="card">
-  <div class="card-header bg-primary text-white">
-    Решение
-  </div>
-  <div class="card-body">
-    <div class="mb-2">1. Наклон прямой:</div>
-    <div class="text-center">
-      $$b = \\frac{{= {var1-10} - 100} - ({= {var1-10} - 200})}{200 - 100} = \\frac{100}{100} = 1$$
-    </div>
-    <div class="mt-3 mb-2">2. Свободный член:</div>
-    <div class="text-center">
-      $$a = ({= {var1-10} - 200}) - 1 \\cdot 100 = {= {var1-10} - 300} $$
-    </div>
-    <div class="mt-3 mb-2">3. Уравнение регрессии: <em>y</em> = {= {var1-10} - 300} + <em>x</em>.</div>
-    <div class="mt-3 mb-2">4. Прогноз при x = 300:</div>
-    <div class="text-center">
-      $$y(300) = {= {var1-10} - 300} + 300 = {var1-10} $$
-    </div>
-    <div class="alert alert-primary mt-3">Ответ: {var1-10}</div>
-  </div>
-</div>`,
-        "randomfrom": [400, 500, 600, 700, 800]
-    },
-    {
-        "id": "tv_172_reg_elasticity",
-        "type": "mathwithrandomnumber",
-        "header": "Тема 4. Элементы математической статистики",
-        "title": "Коэффициент реагирования затрат",
-        "theme": "Регрессионный анализ",
-        "text": `
-<div class="card">
-  <div class="card-header bg-primary text-white">
-    Коэффициент реагирования затрат
-  </div>
-  <div class="card-body">
-    <div class="mb-3">Зависимость затрат <em>y</em> от выручки <em>x</em> линейна. Известны две точки:</div>
-    <div class="text-center fs-5 mb-2">
-      при x = {= 100 * {var1-10}}: y = 100<br>
-      при x = {= 100 * {var1-10} + 100}: y = 200
-    </div>
-    <div class="mt-3 mb-2">Найдите коэффициент реагирования затрат в первой точке:</div>
-    <div class="text-center">$$K = \\frac{\\Delta y}{\\Delta x} \\cdot \\frac{x}{y} $$</div>
-  </div>
-</div>`,
-        "answer": "{var1-10}",
-        "hint": `
-<div class="card">
-  <div class="card-header bg-primary text-white">
-    Решение
-  </div>
-  <div class="card-body">
-    <div class="mb-2">1. Наклон прямой:</div>
-    <div class="text-center">
-      $$\\frac{\\Delta y}{\\Delta x} = \\frac{200 - 100}{{= 100 * {var1-10} + 100} - {= 100 * {var1-10}}} = \\frac{100}{100} = 1$$
-    </div>
-    <div class="mt-3 mb-2">2. Коэффициент реагирования в первой точке (x = {= 100 * {var1-10}}, y = 100):</div>
-    <div class="text-center">
-      $$K = 1 \\cdot \\frac{{= 100 * {var1-10}}}{100} = {var1-10} $$
-    </div>
-    <div class="alert alert-primary mt-3">Ответ: {var1-10}</div>
-  </div>
-</div>`,
-        "randomfrom": [2, 3, 4, 5, 6]
-    },
-    {
-        "id": "tv_173_reg_negative",
-        "type": "mathwithrandomnumber",
-        "header": "Тема 4. Элементы математической статистики",
-        "title": "Регрессия: убывающая зависимость",
-        "theme": "Регрессионный анализ",
-        "text": `
-<div class="card">
-  <div class="card-header bg-primary text-white">
-    Убывающая зависимость
-  </div>
-  <div class="card-body">
-    <div class="mb-3">Зависимость показателя <em>y</em> от фактора <em>x</em> линейна и убывает. Известны две точки:</div>
-    <div class="text-center fs-5 mb-2">
-      при x = 100: y = {= {var1-10} - 100}<br>
-      при x = 200: y = {= {var1-10} - 200}
-    </div>
-    <div class="mt-3 mb-2">Найдите свободный член уравнения регрессии <em>y = a + b·x</em>.</div>
-  </div>
-</div>`,
-        "answer": "{var1-10}",
-        "hint": `
-<div class="card">
-  <div class="card-header bg-primary text-white">
-    Решение
-  </div>
-  <div class="card-body">
-    <div class="mb-2">1. Наклон прямой:</div>
-    <div class="text-center">
-      $$b = \\frac{{= {var1-10} - 200} - ({= {var1-10} - 100})}{200 - 100} = \\frac{-100}{100} = -1$$
-    </div>
-    <div class="mt-3 mb-2">2. Свободный член:</div>
-    <div class="text-center">
-      $$a = ({= {var1-10} - 100}) - (-1) \\cdot 100 = {= {var1-10} - 100} + 100 = {var1-10} $$
-    </div>
-    <div class="mt-3 mb-2">Уравнение регрессии: <em>y</em> = {var1-10} − <em>x</em>.</div>
-    <div class="alert alert-primary mt-3">Ответ: {var1-10}</div>
-  </div>
-</div>`,
-        "randomfrom": [300, 400, 500, 600, 700]
-    },
-    {
-        "id": "tv_174_reg_slope",
-        "type": "mathwithrandomnumber",
-        "header": "Тема 4. Элементы математической статистики",
-        "title": "Регрессия: угловой коэффициент",
-        "theme": "Регрессионный анализ",
-        "text": `
-<div class="card">
-  <div class="card-header bg-primary text-white">
-    Угловой коэффициент регрессии
-  </div>
-  <div class="card-body">
-    <div class="mb-3">Зависимость <em>y</em> от <em>x</em> линейна. Известны две точки:</div>
-    <div class="text-center fs-5 mb-2">
-      при x = 100: y = 100<br>
-      при x = 200: y = {= 100 + {var1-10}}
-    </div>
-    <div class="mt-3 mb-2">Найдите угловой коэффициент регрессии <em>b</em> (наклон прямой).</div>
-  </div>
-</div>`,
-        "answer": "{= {var1-10}/100}",
-        "hint": `
-<div class="card">
-  <div class="card-header bg-primary text-white">
-    Решение
-  </div>
-  <div class="card-body">
-    <div class="mb-2">Наклон прямой по двум точкам:</div>
-    <div class="text-center">
-      $$b = \\frac{y_2 - y_1}{x_2 - x_1} = \\frac{{= 100 + {var1-10}} - 100}{200 - 100} = \\frac{{var1-10}}{100} = {= {var1-10}/100} $$
-    </div>
-    <div class="alert alert-primary mt-3">Ответ: {= {var1-10}/100}</div>
-  </div>
-</div>`,
-        "randomfrom": [10, 20, 30, 40, 50]
-    },
+//     {
+//         "id": "tv_166_r2",
+//         "type": "mathwithrandomnumber",
+//         "header": "Тема 4. Элементы математической статистики",
+//         "title": "Коэффициент детерминации",
+//         "theme": "Регрессионный анализ",
+//         "text": `
+// <div class="card">
+//   <div class="card-header bg-primary text-white">
+//     Коэффициент детерминации
+//   </div>
+//   <div class="card-body">
+//     <div class="mb-3">По результатам регрессионного анализа известны:</div>
+//     <div class="text-center fs-5 mb-2">
+//       SS<sub>tot</sub> = 100, &nbsp; SS<sub>res</sub> = {= 100 - {var1-10}}
+//     </div>
+//     <div class="mt-3 mb-2">Найдите коэффициент детерминации <em>R²</em> в процентах.</div>
+//   </div>
+// </div>`,
+//         "answer": "{var1-10}",
+//         "hint": `
+// <div class="card">
+//   <div class="card-header bg-primary text-white">
+//     Решение
+//   </div>
+//   <div class="card-body">
+//     <div class="mb-2">Формула коэффициента детерминации:</div>
+//     <div class="text-center">$$R^2 = 1 - \\frac{SS_{res}}{SS_{tot}} $$</div>
+//     <div class="mt-3 mb-2">Подставляем:</div>
+//     <div class="text-center">
+//       $$R^2 = 1 - \\frac{{= 100 - {var1-10}}}{100} = \\frac{{var1-10}}{100} = {= {var1-10}/100} $$
+//     </div>
+//     <div class="mt-3 mb-2">В процентах:</div>
+//     <div class="text-center">$$ {={var1-10}/100} \\cdot 100\\% = {var1-10}\\%$$</div>
+//     <div class="alert alert-primary mt-3">Ответ: {var1-10}%</div>
+//   </div>
+// </div>`,
+//         "randomfrom": [60, 70, 75, 80, 85, 90, 95]
+//     },
+   
+   
+    
     
         // =====================================================================
     // ==================== ОБЩАЯ СТАТИСТИКА ====================
@@ -4773,128 +4768,7 @@ let quizesSets = [
 
 
 
-// {
-//     id: "excel025_iqr_excel",
-//     type: "mathwithrandomnumber",
-//     header: "Excel для устного счёта · Описательная статистика",
-//     title: "Интерквартильный размах",
-//     theme: "Описательная статистика",
-//     text: `
-// <div class="card">
-//   <div class="card-header bg-success text-white">
-//     Excel: интерквартильный размах
-//   </div>
-//   <div class="card-body">
-//     <div class="mb-3">Дан упорядоченный фрагмент листа Excel:</div>
-//     <svg viewBox="0 0 480 340" width="100%" style="max-width:480px; display:block; margin:0 auto; font-family:Calibri, 'Segoe UI', Arial, sans-serif;">
-//       <rect x="0" y="0" width="480" height="340" fill="#ffffff" stroke="#adb5bd"/>
 
-//       <rect x="0" y="0" width="40" height="26" fill="#f2f2f2" stroke="#bfbfbf"/>
-//       <rect x="40" y="0" width="200" height="26" fill="#f2f2f2" stroke="#bfbfbf"/>
-//       <rect x="240" y="0" width="120" height="26" fill="#f2f2f2" stroke="#bfbfbf"/>
-
-//       <text x="20" y="18" text-anchor="middle" font-size="12" fill="#404040">A</text>
-//       <text x="140" y="18" text-anchor="middle" font-size="12" fill="#404040">B</text>
-//       <text x="300" y="18" text-anchor="middle" font-size="12" fill="#404040">C</text>
-
-//       <g font-size="13" fill="#1f1f1f">
-//         <rect x="0" y="26" width="40" height="26" fill="#f2f2f2" stroke="#bfbfbf"/>
-//         <rect x="0" y="52" width="40" height="26" fill="#f2f2f2" stroke="#bfbfbf"/>
-//         <rect x="0" y="78" width="40" height="26" fill="#f2f2f2" stroke="#bfbfbf"/>
-//         <rect x="0" y="104" width="40" height="26" fill="#f2f2f2" stroke="#bfbfbf"/>
-//         <rect x="0" y="130" width="40" height="26" fill="#f2f2f2" stroke="#bfbfbf"/>
-//         <rect x="0" y="156" width="40" height="26" fill="#f2f2f2" stroke="#bfbfbf"/>
-//         <rect x="0" y="182" width="40" height="26" fill="#f2f2f2" stroke="#bfbfbf"/>
-//         <rect x="0" y="208" width="40" height="26" fill="#f2f2f2" stroke="#bfbfbf"/>
-//         <rect x="0" y="234" width="40" height="26" fill="#f2f2f2" stroke="#bfbfbf"/>
-//         <rect x="0" y="260" width="40" height="26" fill="#f2f2f2" stroke="#bfbfbf"/>
-
-//         <text x="20" y="44"  text-anchor="middle" fill="#595959">1</text>
-//         <text x="20" y="70"  text-anchor="middle" fill="#595959">2</text>
-//         <text x="20" y="96"  text-anchor="middle" fill="#595959">3</text>
-//         <text x="20" y="122" text-anchor="middle" fill="#595959">4</text>
-//         <text x="20" y="148" text-anchor="middle" fill="#595959">5</text>
-//         <text x="20" y="174" text-anchor="middle" fill="#595959">6</text>
-//         <text x="20" y="200" text-anchor="middle" fill="#595959">7</text>
-//         <text x="20" y="226" text-anchor="middle" fill="#595959">8</text>
-//         <text x="20" y="252" text-anchor="middle" fill="#595959">9</text>
-//         <text x="20" y="278" text-anchor="middle" fill="#595959">10</text>
-
-//         <text x="48" y="44">№</text>
-//         <text x="248" y="44">Значение</text>
-
-//         <text x="48" y="70">1</text>
-//         <text x="248" y="70">0</text>
-//         <text x="48" y="96">2</text>
-//         <text x="248" y="96">0</text>
-//         <text x="48" y="122">3</text>
-//         <text x="248" y="122">0</text>
-//         <text x="48" y="148">4</text>
-//         <text x="248" y="148">0</text>
-//         <text x="48" y="174">5</text>
-//         <text x="248" y="174">{= {var1-10} / 2}</text>
-//         <text x="48" y="200">6</text>
-//         <text x="248" y="200">{var1-10}</text>
-//         <text x="48" y="226">7</text>
-//         <text x="248" y="226">{var1-10}</text>
-//         <text x="48" y="252">8</text>
-//         <text x="248" y="252">{var1-10}</text>
-//         <text x="48" y="278">9</text>
-//         <text x="248" y="278">{var1-10}</text>
-//       </g>
-
-//       <g stroke="#d9d9d9">
-//         <line x1="40" y1="0" x2="40" y2="286"/>
-//         <line x1="240" y1="0" x2="240" y2="286"/>
-//         <line x1="0" y1="26" x2="360" y2="26"/>
-//         <line x1="0" y1="52" x2="360" y2="52"/>
-//         <line x1="0" y1="78" x2="360" y2="78"/>
-//         <line x1="0" y1="104" x2="360" y2="104"/>
-//         <line x1="0" y1="130" x2="360" y2="130"/>
-//         <line x1="0" y1="156" x2="360" y2="156"/>
-//         <line x1="0" y1="182" x2="360" y2="182"/>
-//         <line x1="0" y1="208" x2="360" y2="208"/>
-//         <line x1="0" y1="234" x2="360" y2="234"/>
-//         <line x1="0" y1="260" x2="360" y2="260"/>
-//         <line x1="0" y1="286" x2="360" y2="286"/>
-//       </g>
-
-//       <rect x="0" y="304" width="480" height="36" fill="#f2f2f2" stroke="#bfbfbf"/>
-//       <text x="12" y="328" font-size="13" font-weight="bold" fill="#217346" font-style="italic">fx</text>
-//       <text x="40" y="328" font-size="13" fill="#1f1f1f">=КВАРТИЛЬ.ВКЛ(B2:B10; 3) - КВАРТИЛЬ.ВКЛ(B2:B10; 1)</text>
-//     </svg>
-
-//     <div class="alert alert-success mt-3 mb-0">
-//       <strong>Вопрос:</strong> Какое значение вернёт формула <code>=КВАРТИЛЬ.ВКЛ(B2:B10; 3) - КВАРТИЛЬ.ВКЛ(B2:B10; 1)</code>? Введите только число.
-//     </div>
-//   </div>
-// </div>`,
-//     answer: "{var1-10}",
-//     hint: `
-// <div class="card">
-//   <div class="card-header bg-success text-white">
-//     Решение
-//   </div>
-//   <div class="card-body">
-//     <div class="mb-2"><strong>Интерквартильный размах</strong> — разность между третьим и первым квартилями:</div>
-//     <div class="text-center">$$ IQR = Q_3 - Q_1 $$</div>
-
-//     <div class="mt-3 mb-2"><strong>Шаг 1. Позиция Q1.</strong></div>
-//     <div class="text-center">$$ 1 + 0.25 \\cdot (9 - 1) = 3 $$</div>
-//     <div class="mb-2">3-й элемент = <strong>0</strong>, значит Q1 = 0.</div>
-
-//     <div class="mt-3 mb-2"><strong>Шаг 2. Позиция Q3.</strong></div>
-//     <div class="text-center">$$ 1 + 0.75 \\cdot (9 - 1) = 7 $$</div>
-//     <div class="mb-2">7-й элемент = <strong>{var1-10}</strong>, значит Q3 = {var1-10}.</div>
-
-//     <div class="mt-3 mb-2"><strong>Шаг 3. Интерквартильный размах.</strong></div>
-//     <div class="text-center">$$ IQR = {var1-10} - 0 = {var1-10} $$</div>
-
-//     <div class="alert alert-success mt-3">Ответ: <strong>{var1-10}</strong></div>
-//   </div>
-// </div>`,
-//     randomfrom: [10, 20, 30, 40, 50]
-// },
 
 {
     id: "excel026_percentile_excel",
@@ -8019,77 +7893,66 @@ let quizesSets = [
     // =====================================================================
     // ==================== ТЕМА 1.2: Перестановки, размещения, сочетания ====================
     // =====================================================================
-    {
-        "id": "tv_002",
-        "type": "multiplechoices",
-        "header": "Тема 1. Элементы комбинаторики и основы теории вероятностей",
-        "title": "Сочетания",
-        "theme": "Перестановки, размещения, сочетания",
-        "text": "Сколькими способами можно выбрать 2 книги из 5?",
-        "choices": ["20", "10", "120", "5"],
-        "answers": ["10"],
-        "hint": "<div class='alert alert-primary'><h5 class='mb-2'>🔢 Сочетания</h5><p class='mb-1'>Выбираем <span class='badge badge-info'>неупорядоченный</span> набор элементов. Порядок НЕ важен.</p><hr class='my-2'><p class='mb-0'><strong>Формула:</strong> C₅² = 5! / (2! × 3!) = <span class='badge badge-success'>10 способов</span></p></div>"
-    },
-    {
-        "id": "tv_003",
-        "type": "multiplechoices",
-        "header": "Тема 1. Элементы комбинаторики и основы теории вероятностей",
-        "title": "Перестановки",
-        "theme": "Перестановки, размещения, сочетания",
-        "text": "Сколькими способами можно расставить 4 книги на полке?",
-        "choices": ["4", "16", "24", "8"],
-        "answers": ["24"],
-        "hint": "<div class='alert alert-primary'><h5 class='mb-2'>🔢 Перестановки</h5><p class='mb-1'>Упорядочиваем <span class='badge badge-info'>все</span> элементы. Порядок ВАЖЕН.</p><hr class='my-2'><p class='mb-0'><strong>Формула:</strong> P₄ = 4! = 4×3×2×1 = <span class='badge badge-success'>24 способа</span></p></div>"
-    },
-    {
-        "id": "tv_103",
-        "type": "multiplechoices",
-        "header": "Тема 1. Элементы комбинаторики и основы теории вероятностей",
-        "title": "Перестановки, размещения или сочетания?",
-        "theme": "Перестановки, размещения, сочетания",
-        "text": "Сколькими способами можно расставить 5 книг на полке?",
-        "choices": [
-            "Перестановки (5!)",
-            "Размещения (A₅³)",
-            "Сочетания (C₅³)",
-            "Правило суммы"
-        ],
-        "answers": ["Перестановки (5!)"],
-        "hint": "<div class='alert alert-primary'><h5 class='mb-2'>🔢 Перестановки</h5><p class='mb-1'>Используем, когда <span class='badge badge-info'>все элементы участвуют</span> и <span class='badge badge-info'>порядок важен</span>.</p><hr class='my-2'><p class='mb-0'><strong>Решение:</strong> P₅ = 5! = 5×4×3×2×1 = <span class='badge badge-success'>120 способов</span></p></div>"
-    },
-    {
-        "id": "tv_104",
-        "type": "multiplechoices",
-        "header": "Тема 1. Элементы комбинаторики и основы теории вероятностей",
-        "title": "Перестановки, размещения или сочетания?",
-        "theme": "Перестановки, размещения, сочетания",
-        "text": "Сколькими способами можно выбрать 3 книги из 5 (порядок не важен)?",
-        "choices": [
-            "Перестановки (P₅)",
-            "Размещения (A₅³)",
-            "Сочетания (C₅³)",
-            "Правило произведения"
-        ],
-        "answers": ["Сочетания (C₅³)"],
-        "hint": "<div class='alert alert-primary'><h5 class='mb-2'>🔢 Сочетания</h5><p class='mb-1'>Используем, когда <span class='badge badge-info'>выбираем часть элементов</span> и <span class='badge badge-info'>порядок НЕ важен</span>.</p><hr class='my-2'><p class='mb-0'><strong>Решение:</strong> C₅³ = 5! / (3! × 2!) = <span class='badge badge-success'>10 способов</span></p></div>"
-    },
-    {
-        "id": "tv_105",
-        "type": "multiplechoices",
-        "header": "Тема 1. Элементы комбинаторики и основы теории вероятностей",
-        "title": "Перестановки, размещения или сочетания?",
-        "theme": "Перестановки, размещения, сочетания",
-        "text": "Сколько 3-значных чисел можно составить из 5 цифр (порядок важен)?",
-        "choices": [
-            "Перестановки (P₅)",
-            "Размещения (A₅³)",
-            "Сочетания (C₅³)",
-            "Правило суммы"
-        ],
-        "answers": ["Размещения (A₅³)"],
-        "hint": "<div class='alert alert-primary'><h5 class='mb-2'>🔢 Размещения</h5><p class='mb-1'>Используем, когда <span class='badge badge-info'>выбираем часть элементов</span> и <span class='badge badge-info'>порядок ВАЖЕН</span>.</p><hr class='my-2'><p class='mb-0'><strong>Решение:</strong> A₅³ = 5! / (5-3)! = 5! / 2! = <span class='badge badge-success'>60 чисел</span></p></div>"
-    },
-
+    
+     {
+    "id": "tv_003",
+    "type": "multiplechoices",
+    "header": "Тема 1. Элементы комбинаторики и основы теории вероятностей",
+    "title": "Перестановки",
+    "theme": "Перестановки, размещения, сочетания",
+    "text": "Сколькими способами можно расставить 4 книги на полке?",
+    "choices": ["4", "16", "24", "8"],
+    "answers": ["24"],
+    "hint": "<div class='alert alert-primary'><h5 class='mb-2'>🔢 Перестановки</h5><p class='mb-1'>Упорядочиваем <span class='badge badge-info'>все</span> элементы. Порядок ВАЖЕН.</p><hr class='my-2'><p class='mb-0'><strong>Формула:</strong> \\(P_4 = 4! = 4 \\times 3 \\times 2 \\times 1 = 24\\) <span class='badge badge-success'>способа</span></p></div>"
+  },
+  {
+    "id": "tv_103",
+    "type": "multiplechoices",
+    "header": "Тема 1. Элементы комбинаторики и основы теории вероятностей",
+    "title": "Перестановки, размещения или сочетания?",
+    "theme": "Перестановки, размещения, сочетания",
+    "text": "Сколькими способами можно расставить 5 книг на полке?",
+    "choices": [
+       "Перестановки \\(P_5\\)",
+      "Размещения \\(A_5^3\\)",
+      "Сочетания \\(C_5^3\\)",
+      "Правило суммы"
+    ],
+    "answers": [ "Перестановки \\(P_5\\)"],
+    "hint": "<div class='alert alert-primary'><h5 class='mb-2'>🔢 Перестановки</h5><p class='mb-1'>Используем, когда <span class='badge badge-info'>все элементы участвуют</span> и <span class='badge badge-info'>порядок важен</span>.</p><hr class='my-2'><p class='mb-0'><strong>Решение:</strong> \\(P_5 = 5! = 5 \\times 4 \\times 3 \\times 2 \\times 1 = 120\\) <span class='badge badge-success'>способов</span></p></div>"
+  },
+  {
+    "id": "tv_104",
+    "type": "multiplechoices",
+    "header": "Тема 1. Элементы комбинаторики и основы теории вероятностей",
+    "title": "Перестановки, размещения или сочетания?",
+    "theme": "Перестановки, размещения, сочетания",
+    "text": "Сколькими способами можно выбрать 3 книги из 5 (порядок не важен)?",
+    "choices": [
+      "Перестановки \\(P_5\\)",
+      "Размещения \\(A_5^3\\)",
+      "Сочетания \\(C_5^3\\)",
+      "Правило произведения"
+    ],
+    "answers": ["Сочетания \\(C_5^3\\)"],
+    "hint": "<div class='alert alert-primary'><h5 class='mb-2'>🔢 Сочетания</h5><p class='mb-1'>Используем, когда <span class='badge badge-info'>выбираем часть элементов</span> и <span class='badge badge-info'>порядок НЕ важен</span>.</p><hr class='my-2'><p class='mb-0'><strong>Решение:</strong> \\(C_5^3 = \\dfrac{5!}{3! \\cdot 2!} = 10\\) <span class='badge badge-success'>способов</span></p></div>"
+  },
+  {
+    "id": "tv_105",
+    "type": "multiplechoices",
+    "header": "Тема 1. Элементы комбинаторики и основы теории вероятностей",
+    "title": "Перестановки, размещения или сочетания?",
+    "theme": "Перестановки, размещения, сочетания",
+    "text": "Сколько 3-значных чисел можно составить из 5 цифр (порядок важен)?",
+    "choices": [
+      "Перестановки \\(P_5\\)",
+      "Размещения \\(A_5^3\\)",
+      "Сочетания \\(C_5^3\\)",
+      "Правило суммы"
+    ],
+    "answers": ["Размещения \\(A_5^3\\)"],
+    "hint": "<div class='alert alert-primary'><h5 class='mb-2'>🔢 Размещения</h5><p class='mb-1'>Используем, когда <span class='badge badge-info'>выбираем часть элементов</span> и <span class='badge badge-info'>порядок ВАЖЕН</span>.</p><hr class='my-2'><p class='mb-0'><strong>Решение:</strong> \\(A_5^3 = \\dfrac{5!}{(5-3)!} = \\dfrac{5!}{2!} = 60\\) <span class='badge badge-success'>чисел</span></p></div>"
+  },
 ];
 
 window.quizesSets = quizesSets;

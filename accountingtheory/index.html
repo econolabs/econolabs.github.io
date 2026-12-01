@@ -14,7 +14,8 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
 
-    <title>Теория бухгалтерского учета</title>
+     <script src="./quizesSets.js"></script>
+    <title>Теория бухгалтерского учета. Нормативно-правовое регулирование бухгалтерского учета</title>
 
     <style>
         .badge-method {
@@ -71,9 +72,9 @@
     <div class="container my-4">
 
         <h1 style="color: #217346; font-weight: 600;" class="mb-4">
-            <i class="fas fa-calculator mr-2"></i>Теория бухгалтерского учета
+            <i class="fas fa-calculator mr-2"></i>Теория бухгалтерского учета. Нормативно-правовое регулирование бухгалтерского учета
         </h1>
-        <h5 class="text-secondary mb-4">Лекции 2 часа</h5>
+        <h5 class="text-secondary mb-4">Практики</h5>
 
         <h1 class="text-primary">Оглавление</h1>
 
@@ -423,9 +424,9 @@
                             </tr>
                             <tr>
                                 <td class="text-danger"><strong>ПБУ 18/02</strong><br>Налог на прибыль</td>
-                                <td><strong>ФСБУ 18/02</strong><br>(переработан)</td>
-                                <td>2019-2020</td>
-                                <td><span class="badge bg-success">Полностью заменено</span></td>
+                                <td><br>(перерабатывается)</td>
+                                <td>2027-2028</td>
+                                <td><span class="badge bg-success">...</span></td>
                             </tr>
                         </tbody>
                     </table>
@@ -444,7 +445,8 @@
                     <li><strong>ФСБУ 14/2024 "Нематериальные активы"</strong> — переходный период завершен.</li>
                 </ul>
                 <div class="alert alert-secondary mt-3">
-                    <small><strong>Источник:</strong> <a href="https://minfin.gov.ru/ru/perfomance/accounting/"
+                    <small><strong>Источник:</strong> 
+                        <a href="https://minfin.gov.ru/ru/perfomance/accounting/development/project_dev/razrab/"
                             target="_blank">minfin.gov.ru</a></small>
                 </div>
             </div>
@@ -582,7 +584,7 @@
                 </ul>
                 <p class="mt-3">
                     <a class="link-opacity-100"
-                        href="https://minfin.gov.ru/common/upload/library/2020/11/main/FSBU_1_2020.pdf" target="_blank">
+                        href="https://minfin.gov.ru/ru/perfomance/accounting/accounting/standart/" target="_blank">
                         ФСБУ 1/2020 "Концептуальные основы"
                     </a>
                 </p>
@@ -624,7 +626,7 @@
                     <li>Хранение не менее 5 лет, обеспечение неизменности.</li>
                 </ul>
                 <p><a class="link-opacity-100"
-                        href="https://minfin.gov.ru/common/upload/library/2021/12/main/FSBU_27_2021.pdf"
+                        href="https://minfin.gov.ru/ru/perfomance/accounting/accounting/standart/"
                         target="_blank">ФСБУ 27/2021 "Документы и документооборот"</a></p>
             </div>
         </div>
@@ -982,6 +984,146 @@
             </div>
         </div>
 
+         <!-- Блок с тестами -->
+        <div class="card mb-1" style="max-width: 800px">
+          <img src="../quiz.avif" class="card-img-top" style="filter: grayscale(1)" alt="quiz" />
+          <div class="card-body">
+
+            <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Баланс: статьи и счета для их заполнения</h5>
+    </div>
+    <div class="card-body">
+
+        <div class="alert alert-info" role="alert">
+            <strong>Правило:</strong> активные счета (01, 10, 20, 43, 50, 51) имеют остаток <strong>слева</strong> — в активе.
+            Пассивные (80, 84, 90, 91, 99, 66, 67, 70, 68, 69) — <strong>справа</strong>, в пассиве.
+            Активно-пассивные (60, 62, 75, 76) показываются по фактическому сальдо: дебетовое — слева, кредитовое — справа.
+        </div>
+
+        <table class="table table-sm">
+            <thead class="table-light">
+                <tr>
+                    <th>АКТИВЫ (слева)</th>
+                    <th>Счета</th>
+                    <th style="text-align:center">ПАССИВЫ (справа)</th>
+                    <th>Счета</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Основные средства</td>
+                    <td>01 (остаточная стоимость: 01 минус 02)</td>
+                    <td>Уставный капитал</td>
+                    <td>80</td>
+                </tr>
+                <tr>
+                    <td>Материалы</td>
+                    <td>10</td>
+                    <td>Нераспределенная прибыль</td>
+                    <td>84 (кредитовое сальдо); 99 — в течение года; 90 — закрывается на 99 ежемесячно</td>
+                </tr>
+                <tr>
+                    <td>Незавершенное производство</td>
+                    <td>20, 08 (незаконченные вложения), 23, 29</td>
+                    <td>Долгосрочный кредит</td>
+                    <td>67</td>
+                </tr>
+                <tr>
+                    <td>Готовая продукция</td>
+                    <td>43</td>
+                    <td>Краткосрочный кредит</td>
+                    <td>66</td>
+                </tr>
+                <tr>
+                    <td>Дебиторская задолженность</td>
+                    <td>62 (дебет), 60 (дебет — авансы выданные), 75 (дебет), 76 (дебет), 71 (дебет)</td>
+                    <td>Кредиторская задолженность</td>
+                    <td>60 (кредит), 62 (кредит — авансы полученные), 70, 68, 69, 75 (кредит), 76 (кредит)</td>
+                </tr>
+                <tr>
+                    <td>Деньги</td>
+                    <td>50, 51, 52, 55</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="alert alert-warning" role="alert">
+            <strong>Основные средства:</strong> в балансе отражаются по остаточной стоимости — сальдо счета 01 уменьшается на сальдо счета 02 (амортизация). Сам счет 02 в пассиве не показывается, он регулирует актив.
+        </div>
+
+        <div class="alert alert-warning" role="alert">
+            <strong>Счет 08:</strong> если вложения еще не завершены — сальдо 08 попадает в «Незавершенное производство» (или отдельную строку «Незавершенные капитальные вложения»). После ввода объекта в эксплуатацию списывается на 01.
+        </div>
+
+        <div class="alert alert-success" role="alert">
+            <strong>Прибыль — это 90 → 99 → 84.</strong> В течение месяца счет 90 «Продажи» собирает выручку и расходы. В конце месяца он закрывается на 99 «Прибыли и убытки» (прибыль: Дебет 90 – Кредит 99). В течение года сальдо 99 отражается в балансе отдельной строкой, а после реформации закрывается на 84 «Нераспределенная прибыль» (Дебет 99 – Кредит 84). Поэтому для статьи «Нераспределенная прибыль» используются счета <strong>84</strong> (после реформации), <strong>99</strong> (в течение года) и <strong>90</strong> (закрывается на 99 ежемесячно).
+        </div>
+
+        <div class="alert alert-secondary" role="alert">
+            <strong>Счета 60, 62, 75, 76:</strong> активно-пассивные. Дебетовое сальдо показываем слева (дебиторская задолженность), кредитовое — справа (кредиторская). Именно поэтому в тестах важно указывать, в какой ситуации счет выступает как актив, а в какой — как пассив.
+        </div>
+
+        <div class="alert alert-secondary" role="alert">
+            <strong>Счета 70, 68, 69:</strong> пассивные, но в расчетах могут иметь дебетовое сальдо (переплата, выданные авансы) — тогда показываются в активе как дебиторская задолженность.
+        </div>
+
+    </div>
+</div>
+            <div class="container" id="formcontainer" style="display: none">
+              <form>
+                <div class="mb-3">
+                  <label for="emailInput" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="emailInput" aria-describedby="emailHelp" />
+                  <div id="emailHelp" class="form-text">
+                    Email может быть фиктивный. Пароль НЕ требуется
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label for="user" class="form-label">ФИО Группа</label>
+                  <input type="text" class="form-control" id="userInput" />
+                </div>
+
+                <button type="submit" class="btn btn-outline-secondary btn-sm m-2 align-text-bottom" id="loginbutton">
+                  Сохранить
+                </button>
+              </form>
+            </div>
+            <div class="container my-1 d-flex flex-wrap" id="quizbuttonslist"></div>
+            <div class="container" id="quizcontainer" style="display: none">
+              <div class="card" style="min-height: 100px">
+                <div class="card-header" id="quizHeader"></div>
+                <div class="card-body">
+                  <h5 class="card-title fade-in-div" id="quizTitle">
+                    Выберите тестовое задание
+                  </h5>
+                  <div class="card-text fade-in-div" id="quizString"></div>
+                  <div id="box" class="jxgbox" style="width: 500px; aspect-ratio: 1/1; display: none"></div>
+                  <form id="quizform">
+                    <div id="quizChecks" class="m-1 p-1"></div>
+                    <div id="quizHint" class="m-1 p-1"></div>
+                    <div class="container p-1 m-1" id="accountingblock" style="display: none"></div>
+                    <div id="quizformdataarray"></div>
+                    <input type="text" class="form-control form-control-sm" id="feedback" placeholder="Числовой ответ"
+                      style="display: none" />
+                    <div id="usercalculations" style="display: none">
+                      <label for="inputFormula" class="col-form-label" id="resformula">Калькулятор</label>
+                      <input type="text" class="form-control form-control-sm" id="inputFormula" />
+                    </div>
+                    <textarea class="form-control my-3" id="userComment" rows="2" style="display: none">
+Мой комментарий</textarea>
+                    <button type="submit" class="btn btn-outline-primary m-3" id="answerButton" style="display: none">
+                      Ответить
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
 
 
         <div class="card my-3">
@@ -997,10 +1139,15 @@
 
 
 
+
+
+
     </div>
 
 
     <script src="../dist/basicfirebasecrudauthservices.js"></script>
+
+            <script src="../dist/vanillajsquizcardwithstorage2026.js"></script>
 
     <script src="./simpleaccounting.js"></script>
 
