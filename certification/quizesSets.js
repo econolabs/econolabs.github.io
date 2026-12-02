@@ -1,17 +1,17 @@
 let quizesSets = [
 
-  {
-  "id": "qa_fixed_defects",
+{
+  "id": "mem_fixed_uptime",
   "type": "mathwithrandomnumber",
   "header": "Типовая задача",
-  "title": "Постоянное число дефектов по отчету о качестве",
-  "theme": "Линейная регрессия. Метрики качества ПО",
+  "title": "Базовое время безотказной работы",
+  "theme": "Линейная регрессия. Надёжность ПО",
   "text": `
 <div class="card">
-  <div class="card-header bg-primary text-white">Постоянные дефекты</div>
+  <div class="card-header bg-primary text-white">Базовое время безотказной работы</div>
   <div class="card-body">
-    <div class="mb-3">При объеме тестирования 70 тыс. тест-кейсов суммарное число обнаруженных дефектов составляет <strong>{= {var1-10} + 70*(2+{var1-10})/20 }</strong> шт., при объеме 80 тыс. тест-кейсов — <strong>{= {var1-10} + 80*(2+{var1-10})/20 }</strong> шт.</div>
-    <div class="mb-3">Постоянное (базовое) число дефектов, не зависящее от объема тестирования, составляет … шт.</div>
+    <div class="mb-3">При объёме дополнительной памяти 70 ГБ время безотказной работы составляет <strong>{= {var1-10} + 70*(2+{var1-10})/20 }</strong> часов, при 80 ГБ — <strong>{= {var1-10} + 80*(2+{var1-10})/20 }</strong> часов.</div>
+    <div class="mb-3">Базовое время безотказной работы (без дополнительной памяти) составляет … часов.</div>
     <div class="mt-3 mb-2">Введите число.</div>
   </div>
 </div>`,
@@ -20,28 +20,28 @@ let quizesSets = [
 <div class="card">
   <div class="card-header bg-primary text-white">Решение</div>
   <div class="card-body">
-    <div class="mb-2">Ставка прироста дефектов на 1 тыс. тест-кейсов:</div>
-    <div class="text-center">$$\\frac{D_2 - D_1}{80 - 70} = \\frac{ {= {var1-10} + 80*(2+{var1-10})/20 } - {= {var1-10} + 70*(2+{var1-10})/20 } }{10} = {= (2+{var1-10})/20 } $$</div>
-    <div class="mb-2 mt-3">Постоянное число дефектов:</div>
-    <div class="text-center">$$D_1 - 70 \\cdot {= (2+{var1-10})/20 } = {= {var1-10} }$$</div>
-    <div class="alert alert-primary mt-3">Ответ: <strong>{= {var1-10} }</strong> шт.</div>
+    <div class="mb-2">Прирост времени безотказной работы на 1 ГБ:</div>
+    <div class="text-center">$$\\frac{T_2 - T_1}{80 - 70} = \\frac{ {= {var1-10} + 80*(2+{var1-10})/20 } - {= {var1-10} + 70*(2+{var1-10})/20 } }{10} = {= (2+{var1-10})/20 } $$</div>
+    <div class="mb-2 mt-3">Базовое время безотказной работы:</div>
+    <div class="text-center">$$T_0 = T_1 - 70 \\cdot {= (2+{var1-10})/20 } = {= {var1-10} }$$</div>
+    <div class="alert alert-primary mt-3">Ответ: <strong>{= {var1-10} }</strong> часов</div>
   </div>
 </div>`,
   "randomfrom": [5, 8, 10, 12, 15]
 },
 
 {
-  "id": "qa_forecast_total_defects",
+  "id": "mem_forecast_uptime",
   "type": "mathwithrandomnumber",
   "header": "Типовая задача",
-  "title": "Прогноз числа дефектов исходя из отчетных данных",
-  "theme": "Линейная регрессия. Метрики качества ПО",
+  "title": "Прогноз времени безотказной работы при заданном объёме памяти",
+  "theme": "Линейная регрессия. Надёжность ПО",
   "text": `
 <div class="card">
-  <div class="card-header bg-primary text-white">Прогноз полного числа дефектов</div>
+  <div class="card-header bg-primary text-white">Прогноз времени безотказной работы</div>
   <div class="card-body">
-    <div class="mb-3">При объеме тестирования 70 тыс. тест-кейсов обнаружено <strong>45</strong> дефектов, при объеме 80 тыс. — <strong>50</strong> дефектов.</div>
-    <div class="mb-3">При объеме тестирования <strong>{= 2*({var1-10} - 10) }</strong> тыс. тест-кейсов полное число дефектов составит … шт.</div>
+    <div class="mb-3">При объёме дополнительной памяти 70 ГБ время безотказной работы составляет <strong>45</strong> часов, при 80 ГБ — <strong>50</strong> часов.</div>
+    <div class="mb-3">При объёме дополнительной памяти <strong>{= 2*({var1-10} - 10) }</strong> ГБ время безотказной работы составит … часов.</div>
     <div class="mt-3 mb-2">Введите число.</div>
   </div>
 </div>`,
@@ -50,30 +50,30 @@ let quizesSets = [
 <div class="card">
   <div class="card-header bg-primary text-white">Решение</div>
   <div class="card-body">
-    <div class="mb-2">Ставка прироста дефектов на 1 тыс. тест-кейсов:</div>
-    <div class="text-center">$$v = \\frac{D_2 - D_1}{80 - 70} = \\frac{50 - 45}{10} = 0.5$$</div>
-    <div class="mb-2 mt-3">Постоянное число дефектов:</div>
-    <div class="text-center">$$D_0 = D_1 - 70 \\cdot 0.5 = 45 - 35 = 10$$</div>
-    <div class="mb-2 mt-3">Полное число дефектов при объеме \(Q = {= 2*({var1-10} - 10) }\):</div>
-    <div class="text-center">$$D = 10 + 0.5 \\cdot {= 2*({var1-10} - 10) } = 10 + {= {var1-10} - 10 } = {= {var1-10} }$$</div>
-    <div class="alert alert-primary mt-3">Ответ: <strong>{= {var1-10} }</strong> шт.</div>
+    <div class="mb-2">Прирост времени безотказной работы на 1 ГБ:</div>
+    <div class="text-center">$$v = \\frac{T_2 - T_1}{80 - 70} = \\frac{50 - 45}{10} = 0.5$$</div>
+    <div class="mb-2 mt-3">Базовое время безотказной работы:</div>
+    <div class="text-center">$$T_0 = T_1 - 70 \\cdot 0.5 = 45 - 35 = 10$$</div>
+    <div class="mb-2 mt-3">Время безотказной работы при объёме \(Q = {= 2*({var1-10} - 10) }\) ГБ:</div>
+    <div class="text-center">$$T = 10 + 0.5 \\cdot {= 2*({var1-10} - 10) } = 10 + {= {var1-10} - 10 } = {= {var1-10} }$$</div>
+    <div class="alert alert-primary mt-3">Ответ: <strong>{= {var1-10} }</strong> часов</div>
   </div>
 </div>`,
   "randomfrom": [20, 30, 40, 50, 60]
 },
 
 {
-  "id": "qa_forecast_volume",
+  "id": "mem_forecast_volume",
   "type": "mathwithrandomnumber",
   "header": "Типовая задача",
-  "title": "Прогноз объема тестирования исходя из отчетных данных",
-  "theme": "Линейная регрессия. Метрики качества ПО",
+  "title": "Прогноз требуемого объёма памяти",
+  "theme": "Линейная регрессия. Надёжность ПО",
   "text": `
 <div class="card">
-  <div class="card-header bg-primary text-white">Прогноз объема тестирования</div>
+  <div class="card-header bg-primary text-white">Прогноз объёма памяти</div>
   <div class="card-body">
-    <div class="mb-3">При объеме тестирования 70 тыс. тест-кейсов обнаружено <strong>45</strong> дефектов, при объеме 80 тыс. — <strong>50</strong> дефектов.</div>
-    <div class="mb-3">При каком объеме тестирования полное число дефектов составит <strong>{= 10 + 0.5*{var1-10} }</strong> шт.? … тыс. тест-кейсов.</div>
+    <div class="mb-3">При объёме дополнительной памяти 70 ГБ время безотказной работы составляет <strong>45</strong> часов, при 80 ГБ — <strong>50</strong> часов.</div>
+    <div class="mb-3">При каком объёме дополнительной памяти время безотказной работы составит <strong>{= 10 + 0.5*{var1-10} }</strong> часов? … ГБ.</div>
     <div class="mt-3 mb-2">Введите число.</div>
   </div>
 </div>`,
@@ -82,43 +82,43 @@ let quizesSets = [
 <div class="card">
   <div class="card-header bg-primary text-white">Решение</div>
   <div class="card-body">
-    <div class="mb-2">Ставка прироста дефектов на 1 тыс. тест-кейсов:</div>
-    <div class="text-center">$$v = \\frac{D_2 - D_1}{80 - 70} = \\frac{50 - 45}{10} = 0.5$$</div>
-    <div class="mb-2 mt-3">Постоянное число дефектов:</div>
-    <div class="text-center">$$D_0 = D_1 - 70 \\cdot 0.5 = 45 - 35 = 10$$</div>
-    <div class="mb-2 mt-3">Искомый объем тестирования \(Q\):</div>
+    <div class="mb-2">Прирост времени безотказной работы на 1 ГБ:</div>
+    <div class="text-center">$$v = \\frac{T_2 - T_1}{80 - 70} = \\frac{50 - 45}{10} = 0.5$$</div>
+    <div class="mb-2 mt-3">Базовое время безотказной работы:</div>
+    <div class="text-center">$$T_0 = T_1 - 70 \\cdot 0.5 = 45 - 35 = 10$$</div>
+    <div class="mb-2 mt-3">Искомый объём памяти \(Q\):</div>
     <div class="text-center">$$10 + 0.5 \\cdot Q = {= 10 + 0.5*{var1-10} } \\;\\Rightarrow\\; Q = 2 \\cdot ({= 10 + 0.5*{var1-10} } - 10) = {= {var1-10} }$$</div>
-    <div class="alert alert-primary mt-3">Ответ: <strong>{= {var1-10} }</strong> тыс. тест-кейсов.</div>
+    <div class="alert alert-primary mt-3">Ответ: <strong>{= {var1-10} }</strong> ГБ</div>
   </div>
 </div>`,
   "randomfrom": [20, 30, 40, 50, 60]
 },
 
 {
-  "id": "qa_intercept_case",
+  "id": "mem_intercept_case",
   "type": "casewithrandomnumber",
   "header": "Кейс",
-  "title": "Постоянное число дефектов по данным за два релиза",
-  "theme": "Линейная регрессия. Метрики качества ПО",
+  "title": "Базовое время безотказной работы по данным за два квартала",
+  "theme": "Линейная регрессия. Надёжность ПО",
   "dataArray": [
-    ["Релиз", "Тест-кейсы (Q)", "Дефекты (D)"],
-    ["2025", 70, 45],
-    ["2026", 80, 50]
+    ["Квартал", "Память (X), ГБ", "Uptime (Y), ч"],
+    ["Q1", 70, 45],
+    ["Q2", 80, 50]
   ],
-  "shortHeaders": ["Релиз", "Q", "D"],
-  "colWidths": [70, 80, 70],
-  "text": `По данным об объеме тестирования и числе дефектов за релизы 2025 и 2026 годов введите формулу
-   для расчета постоянного числа дефектов в англоязычном Excel
+  "shortHeaders": ["Квартал", "X", "Y"],
+  "colWidths": [70, 90, 90],
+  "text": `По данным об объёме дополнительной памяти и времени безотказной работы за Q1 и Q2 введите формулу
+   для расчёта базового времени безотказной работы (при нуле дополнительной памяти) в англоязычном Excel
    (свободный член линейной функции).`,
   "answer": "INTERCEPT(C2:C3, B2:B3)",
   "hint": `
 <div class="card">
   <div class="card-header bg-primary text-white">Решение</div>
   <div class="card-body">
-    <div class="mb-2">Ставка прироста дефектов на 1 тыс. тест-кейсов:</div>
-    <div class="text-center">$$v = \\frac{D_{2026} - D_{2025}}{Q_{2026} - Q_{2025}} = \\frac{50 - 45}{80 - 70} = 0.5$$</div>
-    <div class="mb-2 mt-3">Постоянное число дефектов:</div>
-    <div class="text-center">$$D_0 = D_{2025} - 70 \\cdot 0.5$$</div>
+    <div class="mb-2">Прирост времени безотказной работы на 1 ГБ:</div>
+    <div class="text-center">$$v = \\frac{T_{Q2} - T_{Q1}}{X_{Q2} - X_{Q1}} = \\frac{50 - 45}{80 - 70} = 0.5$$</div>
+    <div class="mb-2 mt-3">Базовое время безотказной работы:</div>
+    <div class="text-center">$$T_0 = T_{Q1} - 70 \\cdot 0.5 = 10$$</div>
     <div class="mb-2 mt-3">В Excel:</div>
     <div class="text-center"><code>INTERCEPT(C2:C3, B2:B3)</code></div>
   </div>
@@ -126,29 +126,28 @@ let quizesSets = [
 },
 
 {
-  "id": "qa_slope_case",
+  "id": "mem_slope_case",
   "type": "casewithrandomnumber",
   "header": "Кейс",
-  "title": "Ставка прироста дефектов по данным за два релиза",
-  "theme": "Линейная регрессия. Метрики качества ПО",
+  "title": "Прирост времени безотказной работы на 1 ГБ памяти",
+  "theme": "Линейная регрессия. Надёжность ПО",
   "dataArray": [
-    ["Релиз", "Тест-кейсы (Q)", "Дефекты (D)"],
-    ["2025", 70, 45],
-    ["2026", 80, 50]
+    ["Квартал", "Память (X), ГБ", "Uptime (Y), ч"],
+    ["Q1", 70, 45],
+    ["Q2", 80, 50]
   ],
-  "shortHeaders": ["Релиз", "Q", "D"],
-  "colWidths": [70, 80, 70],
-  "text": `По данным об объеме тестирования и числе дефектов за релизы 2025 и 2026 годов
-  введите формулу ставки прироста дефектов на 1 тыс. тест-кейсов
-  в англоязычном Excel
-  (наклон линейной функции).`,
+  "shortHeaders": ["Квартал", "X", "Y"],
+  "colWidths": [70, 90, 90],
+  "text": `По данным об объёме дополнительной памяти и времени безотказной работы за Q1 и Q2
+  введите формулу прироста времени безотказной работы на 1 ГБ памяти
+  в англоязычном Excel (наклон линейной функции).`,
   "answer": "SLOPE(C2:C3, B2:B3)",
   "hint": `
 <div class="card">
   <div class="card-header bg-primary text-white">Решение</div>
   <div class="card-body">
-    <div class="mb-2">Ставка прироста дефектов на 1 тыс. тест-кейсов:</div>
-    <div class="text-center">$$v = \\frac{D_{2026} - D_{2025}}{Q_{2026} - Q_{2025}} = \\frac{50 - 45}{80 - 70}$$</div>
+    <div class="mb-2">Прирост времени безотказной работы на 1 ГБ:</div>
+    <div class="text-center">$$v = \\frac{T_{Q2} - T_{Q1}}{X_{Q2} - X_{Q1}} = \\frac{50 - 45}{80 - 70}$$</div>
     <div class="mb-2 mt-3">В Excel:</div>
     <div class="text-center"><code>SLOPE(C2:C3, B2:B3)</code></div>
   </div>
@@ -156,18 +155,18 @@ let quizesSets = [
 },
 
 {
-  "id": "qa_intercept_rand",
+  "id": "mem_intercept_rand",
   "type": "mathwithrandomnumber",
-  "header": "Excel для устного счёта · Метрики качества ПО",
+  "header": "Excel для устного счёта · Надёжность ПО",
   "title": "Excel: функция ОТРЕЗОК (INTERCEPT)",
-  "theme": "Линейная регрессия. Метрики качества ПО",
+  "theme": "Линейная регрессия. Надёжность ПО",
   "text": `
 <div class="card">
   <div class="card-header bg-success text-white">
     Excel: функция ОТРЕЗОК (INTERCEPT)
   </div>
   <div class="card-body">
-    <div class="mb-3">Дан фрагмент листа Excel с объемом тестирования и числом дефектов за два релиза:</div>
+    <div class="mb-3">Дан фрагмент листа Excel с объёмом дополнительной памяти и временем безотказной работы за два квартала:</div>
     <div class="alert alert-success mt-3 mb-0">
       <strong>Вопрос:</strong> Какое значение вернёт формула <code>=ОТРЕЗОК(C2:C3;B2:B3)</code>? Введите только число.
     </div>
@@ -180,38 +179,38 @@ let quizesSets = [
     Решение
   </div>
   <div class="card-body">
-    <div class="mb-2"><strong>ОТРЕЗОК</strong> возвращает свободный член линии регрессии (постоянное число дефектов).</div>
-    <div class="mt-3 mb-2">Наклон линии (ставка прироста дефектов):</div>
-    <div class="text-center">$$v = \\frac{D_{2026} - D_{2025}}{Q_{2026} - Q_{2025}} = \\frac{({= {var1-10} + 40 }) - ({= {var1-10} + 35 })}{80 - 70} = 0.5$$</div>
+    <div class="mb-2"><strong>ОТРЕЗОК</strong> возвращает свободный член линии регрессии (базовое время безотказной работы).</div>
+    <div class="mt-3 mb-2">Наклон линии (прирост uptime на 1 ГБ):</div>
+    <div class="text-center">$$v = \\frac{T_{Q2} - T_{Q1}}{X_{Q2} - X_{Q1}} = \\frac{({= {var1-10} + 40 }) - ({= {var1-10} + 35 })}{80 - 70} = 0.5$$</div>
     <div class="mt-3 mb-2">Свободный член:</div>
-    <div class="text-center">$$D_0 = D_{2025} - 70 \\cdot 0.5 = {= {var1-10} + 35 } - 35 = {= {var1-10} }$$</div>
+    <div class="text-center">$$T_0 = T_{Q1} - 70 \\cdot 0.5 = {= {var1-10} + 35 } - 35 = {= {var1-10} }$$</div>
     <div class="alert alert-success mt-3">Ответ: <strong>{= {var1-10} }</strong></div>
   </div>
 </div>`,
   "randomfrom": [10, 15, 20, 25, 30],
   "dataArray": [
-    ["Релиз", "Тест-кейсы (Q)", "Дефекты (D)"],
-    ["2025", 70, "{= {var1-10} + 35 }"],
-    ["2026", 80, "{= {var1-10} + 40 }"]
+    ["Квартал", "Память (X), ГБ", "Uptime (Y), ч"],
+    ["Q1", 70, "{= {var1-10} + 35 }"],
+    ["Q2", 80, "{= {var1-10} + 40 }"]
   ],
-  "shortHeaders": ["Релиз", "Q", "D"],
-  "colWidths": [70, 80, 70],
+  "shortHeaders": ["Квартал", "X", "Y"],
+  "colWidths": [70, 90, 90],
   "sandbox": false
 },
 
 {
-  "id": "qa_slope_rand",
+  "id": "mem_slope_rand",
   "type": "mathwithrandomnumber",
-  "header": "Excel для устного счёта · Метрики качества ПО",
+  "header": "Excel для устного счёта · Надёжность ПО",
   "title": "Excel: функция НАКЛОН (SLOPE)",
-  "theme": "Линейная регрессия. Метрики качества ПО",
+  "theme": "Линейная регрессия. Надёжность ПО",
   "text": `
 <div class="card">
   <div class="card-header bg-success text-white">
     Excel: функция НАКЛОН (SLOPE)
   </div>
   <div class="card-body">
-    <div class="mb-3">Дан фрагмент листа Excel с объемом тестирования и числом дефектов за два релиза:</div>
+    <div class="mb-3">Дан фрагмент листа Excel с объёмом дополнительной памяти и временем безотказной работы за два квартала:</div>
     <div class="alert alert-success mt-3 mb-0">
       <strong>Вопрос:</strong> Какое значение вернёт формула <code>=НАКЛОН(C2:C3;B2:B3)</code>? Введите только число.
     </div>
@@ -224,36 +223,36 @@ let quizesSets = [
     Решение
   </div>
   <div class="card-body">
-    <div class="mb-2"><strong>НАКЛОН</strong> возвращает наклон линии регрессии (ставку прироста дефектов).</div>
+    <div class="mb-2"><strong>НАКЛОН</strong> возвращает наклон линии регрессии (прирост uptime на 1 ГБ памяти).</div>
     <div class="mt-3 mb-2">Наклон линии:</div>
-    <div class="text-center">$$v = \\frac{D_{2026} - D_{2025}}{Q_{2026} - Q_{2025}} = \\frac{({= 10*{var1-10} + 35 }) - 35}{80 - 70} = {= {var1-10} }$$</div>
+    <div class="text-center">$$v = \\frac{T_{Q2} - T_{Q1}}{X_{Q2} - X_{Q1}} = \\frac{({= 10*{var1-10} + 35 }) - 35}{80 - 70} = {= {var1-10} }$$</div>
     <div class="alert alert-success mt-3">Ответ: <strong>{= {var1-10} }</strong></div>
   </div>
 </div>`,
   "randomfrom": [0.2, 0.3, 0.4, 0.5, 0.8],
   "dataArray": [
-    ["Релиз", "Тест-кейсы (Q)", "Дефекты (D)"],
-    ["2025", 70, 35],
-    ["2026", 80, "{= 10*{var1-10} + 35 }"]
+    ["Квартал", "Память (X), ГБ", "Uptime (Y), ч"],
+    ["Q1", 70, 35],
+    ["Q2", 80, "{= 10*{var1-10} + 35 }"]
   ],
-  "shortHeaders": ["Релиз", "Q", "D"],
-  "colWidths": [70, 80, 70],
+  "shortHeaders": ["Квартал", "X", "Y"],
+  "colWidths": [70, 90, 90],
   "sandbox": false
 },
 
 {
-  "id": "qa_forecast_rand",
+  "id": "mem_forecast_rand",
   "type": "mathwithrandomnumber",
-  "header": "Excel для устного счёта · Метрики качества ПО",
+  "header": "Excel для устного счёта · Надёжность ПО",
   "title": "Excel: функция ПРЕДСКАЗ (FORECAST)",
-  "theme": "Линейная регрессия. Метрики качества ПО",
+  "theme": "Линейная регрессия. Надёжность ПО",
   "text": `
 <div class="card">
   <div class="card-header bg-success text-white">
     Excel: функция ПРЕДСКАЗ (FORECAST)
   </div>
   <div class="card-body">
-    <div class="mb-3">Дан фрагмент листа Excel с объемом тестирования и числом дефектов за два релиза:</div>
+    <div class="mb-3">Дан фрагмент листа Excel с объёмом дополнительной памяти и временем безотказной работы за два квартала:</div>
     <div class="alert alert-success mt-3 mb-0">
       <strong>Вопрос:</strong> Какое значение вернёт формула <code>=ПРЕДСКАЗ(100;C2:C3;B2:B3)</code>? Введите только число.
     </div>
@@ -267,25 +266,26 @@ let quizesSets = [
   </div>
   <div class="card-body">
     <div class="mb-2"><strong>ПРЕДСКАЗ</strong> возвращает предсказанное значение Y для заданного X по линейной регрессии.</div>
-    <div class="mt-3 mb-2">Наклон линии (ставка прироста дефектов):</div>
-    <div class="text-center">$$v = \\frac{D_{2026} - D_{2025}}{Q_{2026} - Q_{2025}} = \\frac{({= {var1-10} + 40 }) - ({= {var1-10} + 35 })}{80 - 70} = 0.5$$</div>
-    <div class="mt-3 mb-2">Свободный член (постоянное число дефектов):</div>
-    <div class="text-center">$$D_0 = D_{2025} - 70 \\cdot 0.5 = {= {var1-10} + 35 } - 35 = {= {var1-10} }$$</div>
-    <div class="mt-3 mb-2">Предсказание при Q = 100:</div>
-    <div class="text-center">$$D = D_0 + v \\cdot Q = {= {var1-10} } + 0.5 \\cdot 100 = {= {var1-10} + 50 }$$</div>
-    <div class="alert alert-success mt-3">Ответ: <strong>{= {var1-10} + 50 }</strong></div>
+    <div class="mt-3 mb-2">Наклон линии (прирост uptime на 1 ГБ):</div>
+    <div class="text-center">$$v = \\frac{T_{Q2} - T_{Q1}}{X_{Q2} - X_{Q1}} = \\frac{({= {var1-10} + 40 }) - ({= {var1-10} + 35 })}{80 - 70} = 0.5$$</div>
+    <div class="mt-3 mb-2">Свободный член (базовое время безотказной работы):</div>
+    <div class="text-center">$$T_0 = T_{Q1} - 70 \\cdot 0.5 = {= {var1-10} + 35 } - 35 = {= {var1-10} }$$</div>
+    <div class="mt-3 mb-2">Предсказание при объёме памяти X = 100 ГБ:</div>
+    <div class="text-center">$$T = T_0 + v \\cdot X = {= {var1-10} } + 0.5 \\cdot 100 = {= {var1-10} + 50 }$$</div>
+    <div class="alert alert-success mt-3">Ответ: <strong>{= {var1-10} + 50 }</strong> часов</div>
   </div>
 </div>`,
   "randomfrom": [10, 15, 20, 25, 30],
   "dataArray": [
-    ["Релиз", "Тест-кейсы (Q)", "Дефекты (D)"],
-    ["2025", 70, "{= {var1-10} + 35 }"],
-    ["2026", 80, "{= {var1-10} + 40 }"]
+    ["Квартал", "Память (X), ГБ", "Uptime (Y), ч"],
+    ["Q1", 70, "{= {var1-10} + 35 }"],
+    ["Q2", 80, "{= {var1-10} + 40 }"]
   ],
-  "shortHeaders": ["Релиз", "Q", "D"],
-  "colWidths": [70, 80, 70],
+  "shortHeaders": ["Квартал", "X", "Y"],
+  "colWidths": [70, 90, 90],
   "sandbox": false
-},
+}
+,
 
 {
     "id": "qa_statistics_mean_mixed001",
