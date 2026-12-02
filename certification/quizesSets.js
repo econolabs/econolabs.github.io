@@ -1,18 +1,305 @@
 let quizesSets = [
 
-   {
-        "id": "statistics_mean_mixed001",
-        "type": "mathwithrandomnumber",
-        "header": "Статистика",
-        "title": "Среднее арифметическое",
-        "theme": "Средние величины",
-        "text": `
+  {
+  "id": "qa_fixed_defects",
+  "type": "mathwithrandomnumber",
+  "header": "Типовая задача",
+  "title": "Постоянное число дефектов по отчету о качестве",
+  "theme": "Линейная регрессия. Метрики качества ПО",
+  "text": `
 <div class="card">
-  <div class="card-header bg-primary text-white">
-    Среднее арифметическое
+  <div class="card-header bg-primary text-white">Постоянные дефекты</div>
+  <div class="card-body">
+    <div class="mb-3">При объеме тестирования 70 тыс. тест-кейсов суммарное число обнаруженных дефектов составляет <strong>{= {var1-10} + 70*(2+{var1-10})/20 }</strong> шт., при объеме 80 тыс. тест-кейсов — <strong>{= {var1-10} + 80*(2+{var1-10})/20 }</strong> шт.</div>
+    <div class="mb-3">Постоянное (базовое) число дефектов, не зависящее от объема тестирования, составляет … шт.</div>
+    <div class="mt-3 mb-2">Введите число.</div>
+  </div>
+</div>`,
+  "answer": "{var1-10}",
+  "hint": `
+<div class="card">
+  <div class="card-header bg-primary text-white">Решение</div>
+  <div class="card-body">
+    <div class="mb-2">Ставка прироста дефектов на 1 тыс. тест-кейсов:</div>
+    <div class="text-center">$$\\frac{D_2 - D_1}{80 - 70} = \\frac{ {= {var1-10} + 80*(2+{var1-10})/20 } - {= {var1-10} + 70*(2+{var1-10})/20 } }{10} = {= (2+{var1-10})/20 } $$</div>
+    <div class="mb-2 mt-3">Постоянное число дефектов:</div>
+    <div class="text-center">$$D_1 - 70 \\cdot {= (2+{var1-10})/20 } = {= {var1-10} }$$</div>
+    <div class="alert alert-primary mt-3">Ответ: <strong>{= {var1-10} }</strong> шт.</div>
+  </div>
+</div>`,
+  "randomfrom": [5, 8, 10, 12, 15]
+},
+
+{
+  "id": "qa_forecast_total_defects",
+  "type": "mathwithrandomnumber",
+  "header": "Типовая задача",
+  "title": "Прогноз числа дефектов исходя из отчетных данных",
+  "theme": "Линейная регрессия. Метрики качества ПО",
+  "text": `
+<div class="card">
+  <div class="card-header bg-primary text-white">Прогноз полного числа дефектов</div>
+  <div class="card-body">
+    <div class="mb-3">При объеме тестирования 70 тыс. тест-кейсов обнаружено <strong>45</strong> дефектов, при объеме 80 тыс. — <strong>50</strong> дефектов.</div>
+    <div class="mb-3">При объеме тестирования <strong>{= 2*({var1-10} - 10) }</strong> тыс. тест-кейсов полное число дефектов составит … шт.</div>
+    <div class="mt-3 mb-2">Введите число.</div>
+  </div>
+</div>`,
+  "answer": "{var1-10}",
+  "hint": `
+<div class="card">
+  <div class="card-header bg-primary text-white">Решение</div>
+  <div class="card-body">
+    <div class="mb-2">Ставка прироста дефектов на 1 тыс. тест-кейсов:</div>
+    <div class="text-center">$$v = \\frac{D_2 - D_1}{80 - 70} = \\frac{50 - 45}{10} = 0.5$$</div>
+    <div class="mb-2 mt-3">Постоянное число дефектов:</div>
+    <div class="text-center">$$D_0 = D_1 - 70 \\cdot 0.5 = 45 - 35 = 10$$</div>
+    <div class="mb-2 mt-3">Полное число дефектов при объеме \(Q = {= 2*({var1-10} - 10) }\):</div>
+    <div class="text-center">$$D = 10 + 0.5 \\cdot {= 2*({var1-10} - 10) } = 10 + {= {var1-10} - 10 } = {= {var1-10} }$$</div>
+    <div class="alert alert-primary mt-3">Ответ: <strong>{= {var1-10} }</strong> шт.</div>
+  </div>
+</div>`,
+  "randomfrom": [20, 30, 40, 50, 60]
+},
+
+{
+  "id": "qa_forecast_volume",
+  "type": "mathwithrandomnumber",
+  "header": "Типовая задача",
+  "title": "Прогноз объема тестирования исходя из отчетных данных",
+  "theme": "Линейная регрессия. Метрики качества ПО",
+  "text": `
+<div class="card">
+  <div class="card-header bg-primary text-white">Прогноз объема тестирования</div>
+  <div class="card-body">
+    <div class="mb-3">При объеме тестирования 70 тыс. тест-кейсов обнаружено <strong>45</strong> дефектов, при объеме 80 тыс. — <strong>50</strong> дефектов.</div>
+    <div class="mb-3">При каком объеме тестирования полное число дефектов составит <strong>{= 10 + 0.5*{var1-10} }</strong> шт.? … тыс. тест-кейсов.</div>
+    <div class="mt-3 mb-2">Введите число.</div>
+  </div>
+</div>`,
+  "answer": "{var1-10}",
+  "hint": `
+<div class="card">
+  <div class="card-header bg-primary text-white">Решение</div>
+  <div class="card-body">
+    <div class="mb-2">Ставка прироста дефектов на 1 тыс. тест-кейсов:</div>
+    <div class="text-center">$$v = \\frac{D_2 - D_1}{80 - 70} = \\frac{50 - 45}{10} = 0.5$$</div>
+    <div class="mb-2 mt-3">Постоянное число дефектов:</div>
+    <div class="text-center">$$D_0 = D_1 - 70 \\cdot 0.5 = 45 - 35 = 10$$</div>
+    <div class="mb-2 mt-3">Искомый объем тестирования \(Q\):</div>
+    <div class="text-center">$$10 + 0.5 \\cdot Q = {= 10 + 0.5*{var1-10} } \\;\\Rightarrow\\; Q = 2 \\cdot ({= 10 + 0.5*{var1-10} } - 10) = {= {var1-10} }$$</div>
+    <div class="alert alert-primary mt-3">Ответ: <strong>{= {var1-10} }</strong> тыс. тест-кейсов.</div>
+  </div>
+</div>`,
+  "randomfrom": [20, 30, 40, 50, 60]
+},
+
+{
+  "id": "qa_intercept_case",
+  "type": "casewithrandomnumber",
+  "header": "Кейс",
+  "title": "Постоянное число дефектов по данным за два релиза",
+  "theme": "Линейная регрессия. Метрики качества ПО",
+  "dataArray": [
+    ["Релиз", "Тест-кейсы (Q)", "Дефекты (D)"],
+    ["2025", 70, 45],
+    ["2026", 80, 50]
+  ],
+  "shortHeaders": ["Релиз", "Q", "D"],
+  "colWidths": [70, 80, 70],
+  "text": `По данным об объеме тестирования и числе дефектов за релизы 2025 и 2026 годов введите формулу
+   для расчета постоянного числа дефектов в англоязычном Excel
+   (свободный член линейной функции).`,
+  "answer": "INTERCEPT(C2:C3, B2:B3)",
+  "hint": `
+<div class="card">
+  <div class="card-header bg-primary text-white">Решение</div>
+  <div class="card-body">
+    <div class="mb-2">Ставка прироста дефектов на 1 тыс. тест-кейсов:</div>
+    <div class="text-center">$$v = \\frac{D_{2026} - D_{2025}}{Q_{2026} - Q_{2025}} = \\frac{50 - 45}{80 - 70} = 0.5$$</div>
+    <div class="mb-2 mt-3">Постоянное число дефектов:</div>
+    <div class="text-center">$$D_0 = D_{2025} - 70 \\cdot 0.5$$</div>
+    <div class="mb-2 mt-3">В Excel:</div>
+    <div class="text-center"><code>INTERCEPT(C2:C3, B2:B3)</code></div>
+  </div>
+</div>`
+},
+
+{
+  "id": "qa_slope_case",
+  "type": "casewithrandomnumber",
+  "header": "Кейс",
+  "title": "Ставка прироста дефектов по данным за два релиза",
+  "theme": "Линейная регрессия. Метрики качества ПО",
+  "dataArray": [
+    ["Релиз", "Тест-кейсы (Q)", "Дефекты (D)"],
+    ["2025", 70, 45],
+    ["2026", 80, 50]
+  ],
+  "shortHeaders": ["Релиз", "Q", "D"],
+  "colWidths": [70, 80, 70],
+  "text": `По данным об объеме тестирования и числе дефектов за релизы 2025 и 2026 годов
+  введите формулу ставки прироста дефектов на 1 тыс. тест-кейсов
+  в англоязычном Excel
+  (наклон линейной функции).`,
+  "answer": "SLOPE(C2:C3, B2:B3)",
+  "hint": `
+<div class="card">
+  <div class="card-header bg-primary text-white">Решение</div>
+  <div class="card-body">
+    <div class="mb-2">Ставка прироста дефектов на 1 тыс. тест-кейсов:</div>
+    <div class="text-center">$$v = \\frac{D_{2026} - D_{2025}}{Q_{2026} - Q_{2025}} = \\frac{50 - 45}{80 - 70}$$</div>
+    <div class="mb-2 mt-3">В Excel:</div>
+    <div class="text-center"><code>SLOPE(C2:C3, B2:B3)</code></div>
+  </div>
+</div>`
+},
+
+{
+  "id": "qa_intercept_rand",
+  "type": "mathwithrandomnumber",
+  "header": "Excel для устного счёта · Метрики качества ПО",
+  "title": "Excel: функция ОТРЕЗОК (INTERCEPT)",
+  "theme": "Линейная регрессия. Метрики качества ПО",
+  "text": `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Excel: функция ОТРЕЗОК (INTERCEPT)
   </div>
   <div class="card-body">
-    <div class="mb-3">Найдите среднее арифметическое чисел:</div>
+    <div class="mb-3">Дан фрагмент листа Excel с объемом тестирования и числом дефектов за два релиза:</div>
+    <div class="alert alert-success mt-3 mb-0">
+      <strong>Вопрос:</strong> Какое значение вернёт формула <code>=ОТРЕЗОК(C2:C3;B2:B3)</code>? Введите только число.
+    </div>
+  </div>
+</div>`,
+  "answer": "{var1-10}",
+  "hint": `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Решение
+  </div>
+  <div class="card-body">
+    <div class="mb-2"><strong>ОТРЕЗОК</strong> возвращает свободный член линии регрессии (постоянное число дефектов).</div>
+    <div class="mt-3 mb-2">Наклон линии (ставка прироста дефектов):</div>
+    <div class="text-center">$$v = \\frac{D_{2026} - D_{2025}}{Q_{2026} - Q_{2025}} = \\frac{({= {var1-10} + 40 }) - ({= {var1-10} + 35 })}{80 - 70} = 0.5$$</div>
+    <div class="mt-3 mb-2">Свободный член:</div>
+    <div class="text-center">$$D_0 = D_{2025} - 70 \\cdot 0.5 = {= {var1-10} + 35 } - 35 = {= {var1-10} }$$</div>
+    <div class="alert alert-success mt-3">Ответ: <strong>{= {var1-10} }</strong></div>
+  </div>
+</div>`,
+  "randomfrom": [10, 15, 20, 25, 30],
+  "dataArray": [
+    ["Релиз", "Тест-кейсы (Q)", "Дефекты (D)"],
+    ["2025", 70, "{= {var1-10} + 35 }"],
+    ["2026", 80, "{= {var1-10} + 40 }"]
+  ],
+  "shortHeaders": ["Релиз", "Q", "D"],
+  "colWidths": [70, 80, 70],
+  "sandbox": false
+},
+
+{
+  "id": "qa_slope_rand",
+  "type": "mathwithrandomnumber",
+  "header": "Excel для устного счёта · Метрики качества ПО",
+  "title": "Excel: функция НАКЛОН (SLOPE)",
+  "theme": "Линейная регрессия. Метрики качества ПО",
+  "text": `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Excel: функция НАКЛОН (SLOPE)
+  </div>
+  <div class="card-body">
+    <div class="mb-3">Дан фрагмент листа Excel с объемом тестирования и числом дефектов за два релиза:</div>
+    <div class="alert alert-success mt-3 mb-0">
+      <strong>Вопрос:</strong> Какое значение вернёт формула <code>=НАКЛОН(C2:C3;B2:B3)</code>? Введите только число.
+    </div>
+  </div>
+</div>`,
+  "answer": "{var1-10}",
+  "hint": `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Решение
+  </div>
+  <div class="card-body">
+    <div class="mb-2"><strong>НАКЛОН</strong> возвращает наклон линии регрессии (ставку прироста дефектов).</div>
+    <div class="mt-3 mb-2">Наклон линии:</div>
+    <div class="text-center">$$v = \\frac{D_{2026} - D_{2025}}{Q_{2026} - Q_{2025}} = \\frac{({= 10*{var1-10} + 35 }) - 35}{80 - 70} = {= {var1-10} }$$</div>
+    <div class="alert alert-success mt-3">Ответ: <strong>{= {var1-10} }</strong></div>
+  </div>
+</div>`,
+  "randomfrom": [0.2, 0.3, 0.4, 0.5, 0.8],
+  "dataArray": [
+    ["Релиз", "Тест-кейсы (Q)", "Дефекты (D)"],
+    ["2025", 70, 35],
+    ["2026", 80, "{= 10*{var1-10} + 35 }"]
+  ],
+  "shortHeaders": ["Релиз", "Q", "D"],
+  "colWidths": [70, 80, 70],
+  "sandbox": false
+},
+
+{
+  "id": "qa_forecast_rand",
+  "type": "mathwithrandomnumber",
+  "header": "Excel для устного счёта · Метрики качества ПО",
+  "title": "Excel: функция ПРЕДСКАЗ (FORECAST)",
+  "theme": "Линейная регрессия. Метрики качества ПО",
+  "text": `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Excel: функция ПРЕДСКАЗ (FORECAST)
+  </div>
+  <div class="card-body">
+    <div class="mb-3">Дан фрагмент листа Excel с объемом тестирования и числом дефектов за два релиза:</div>
+    <div class="alert alert-success mt-3 mb-0">
+      <strong>Вопрос:</strong> Какое значение вернёт формула <code>=ПРЕДСКАЗ(100;C2:C3;B2:B3)</code>? Введите только число.
+    </div>
+  </div>
+</div>`,
+  "answer": "{var1-10} + 50",
+  "hint": `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Решение
+  </div>
+  <div class="card-body">
+    <div class="mb-2"><strong>ПРЕДСКАЗ</strong> возвращает предсказанное значение Y для заданного X по линейной регрессии.</div>
+    <div class="mt-3 mb-2">Наклон линии (ставка прироста дефектов):</div>
+    <div class="text-center">$$v = \\frac{D_{2026} - D_{2025}}{Q_{2026} - Q_{2025}} = \\frac{({= {var1-10} + 40 }) - ({= {var1-10} + 35 })}{80 - 70} = 0.5$$</div>
+    <div class="mt-3 mb-2">Свободный член (постоянное число дефектов):</div>
+    <div class="text-center">$$D_0 = D_{2025} - 70 \\cdot 0.5 = {= {var1-10} + 35 } - 35 = {= {var1-10} }$$</div>
+    <div class="mt-3 mb-2">Предсказание при Q = 100:</div>
+    <div class="text-center">$$D = D_0 + v \\cdot Q = {= {var1-10} } + 0.5 \\cdot 100 = {= {var1-10} + 50 }$$</div>
+    <div class="alert alert-success mt-3">Ответ: <strong>{= {var1-10} + 50 }</strong></div>
+  </div>
+</div>`,
+  "randomfrom": [10, 15, 20, 25, 30],
+  "dataArray": [
+    ["Релиз", "Тест-кейсы (Q)", "Дефекты (D)"],
+    ["2025", 70, "{= {var1-10} + 35 }"],
+    ["2026", 80, "{= {var1-10} + 40 }"]
+  ],
+  "shortHeaders": ["Релиз", "Q", "D"],
+  "colWidths": [70, 80, 70],
+  "sandbox": false
+},
+
+{
+    "id": "qa_statistics_mean_mixed001",
+    "type": "mathwithrandomnumber",
+    "header": "Статистика качества ПО",
+    "title": "Среднее время отклика",
+    "theme": "Средние величины в метриках качества",
+    "text": `
+<div class="card">
+  <div class="card-header bg-primary text-white">
+    Среднее время отклика
+  </div>
+  <div class="card-body">
+    <div class="mb-3">Найдите среднее время отклика API (мс) по результатам замеров:</div>
     <div class="text-center fs-3">
       <div>{={var1-10} + 4}</div>
       <div>{={var1-10} - 4}</div>
@@ -23,40 +310,40 @@ let quizesSets = [
     </div>
   </div>
 </div>`,
-        "answer": "{var1-10}",
-        "hint": `
+    "answer": "{var1-10}",
+    "hint": `
 <div class="card">
   <div class="card-header bg-primary text-white">
     Решение
   </div>
   <div class="card-body">
-    <div class="mb-2">Сумма чисел:</div>
+    <div class="mb-2">Сумма замеров:</div>
     <div class="text-center">
       $$({= {var1-10} + 4}) + ({= {var1-10} - 4}) + ({= {var1-10} + 4}) + ({= {var1-10} - 4}) + ({= {var1-10} + 4}) + ({= {var1-10} - 4}) = {= 6 * {var1-10}}$$
     </div>
-    <div class="mt-3 mb-2">Количество чисел: 6</div>
-    <div class="mb-2">Среднее арифметическое:</div>
+    <div class="mt-3 mb-2">Количество замеров: 6</div>
+    <div class="mb-2">Среднее время отклика:</div>
     <div class="text-center">
       $$\\bar{x} = \\frac{{= 6 * {var1-10}}}{6} = {var1-10}$$
     </div>
-    <div class="alert alert-primary mt-3">Ответ: {var1-10}</div>
+    <div class="alert alert-primary mt-3">Ответ: {var1-10} мс</div>
   </div>
 </div>`,
-        "randomfrom": [10, 15, 20, 25, 30, 35]
-    },
-    {
-        "id": "statistics_var_mixed005",
-        "type": "mathwithrandomnumber",
-        "header": "Статистика",
-        "title": "Дисперсия",
-        "theme": "Меры разброса",
-        "text": `
+    "randomfrom": [10, 15, 20, 25, 30, 35]
+},
+{
+    "id": "qa_statistics_var_mixed005",
+    "type": "mathwithrandomnumber",
+    "header": "Статистика качества ПО",
+    "title": "Дисперсия времени отклика",
+    "theme": "Меры разброса метрик качества",
+    "text": `
 <div class="card">
   <div class="card-header bg-primary text-white">
-    Дисперсия
+    Дисперсия времени отклика
   </div>
   <div class="card-body">
-    <div class="mb-3">Найдите дисперсию (по генеральной совокупности) чисел:</div>
+    <div class="mb-3">Найдите дисперсию (по генеральной совокупности) времени отклика API (мс):</div>
     <div class="text-center fs-3">
       <div>{= {var1-10} + POWER({var1-10}, 1/2)}</div>
       <div>{= {var1-10} - POWER({var1-10}, 1/2)}</div>
@@ -67,14 +354,14 @@ let quizesSets = [
     </div>
   </div>
 </div>`,
-        "answer": "{var1-10}",
-        "hint": `
+    "answer": "{var1-10}",
+    "hint": `
 <div class="card">
   <div class="card-header bg-primary text-white">
     Решение
   </div>
   <div class="card-body">
-    <div class="mb-2">1. Среднее арифметическое:</div>
+    <div class="mb-2">1. Среднее время отклика:</div>
     <div class="text-center">$$\\bar{x} = {var1-10}$$</div>
     <div class="mt-3 mb-2">2. Отклонения:</div>
     <div class="text-center">$$\\pm {= POWER({var1-10}, 1/2)}$$</div>
@@ -84,24 +371,24 @@ let quizesSets = [
     <div class="text-center">$$6 \\times {var1-10} = {= 6 * {var1-10}}$$</div>
     <div class="mt-3 mb-2">5. Дисперсия:</div>
     <div class="text-center">$$\\sigma^2 = \\frac{{= 6 * {var1-10}}}{6} = {var1-10}$$</div>
-    <div class="alert alert-primary mt-3">Ответ: {var1-10}</div>
+    <div class="alert alert-primary mt-3">Ответ: {var1-10} (мс²)</div>
   </div>
 </div>`,
-        "randomfrom": [4, 9, 16, 25]
-    },
-    {
-        "id": "statistics_stdev_mixed005",
-        "type": "mathwithrandomnumber",
-        "header": "Статистика",
-        "title": "Стандартное отклонение",
-        "theme": "Меры разброса",
-        "text": `
+    "randomfrom": [4, 9, 16, 25]
+},
+{
+    "id": "qa_statistics_stdev_mixed005",
+    "type": "mathwithrandomnumber",
+    "header": "Статистика качества ПО",
+    "title": "Стандартное отклонение времени отклика",
+    "theme": "Меры разброса метрик качества",
+    "text": `
 <div class="card">
   <div class="card-header bg-primary text-white">
     Стандартное отклонение
   </div>
   <div class="card-body">
-    <div class="mb-3">Найдите стандартное отклонение (по генеральной совокупности) чисел:</div>
+    <div class="mb-3">Найдите стандартное отклонение (по генеральной совокупности) времени отклика API (мс):</div>
     <div class="text-center fs-3">
       <div>{=20+{var1-10}}</div>
       <div>{=20-{var1-10}}</div>
@@ -112,15 +399,15 @@ let quizesSets = [
     </div>
   </div>
 </div>`,
-        "answer": "{var1-10}",
-        "hint": `
+    "answer": "{var1-10}",
+    "hint": `
 <div class="card">
   <div class="card-header bg-primary text-white">
     Решение
   </div>
   <div class="card-body">
-    <div class="mb-2">1. Среднее арифметическое:</div>
-    <div class="text-center">$$\\bar{x} = 20$$ (симметрия слагаемых)</div>
+    <div class="mb-2">1. Среднее время отклика:</div>
+    <div class="text-center">$$\\bar{x} = 20$$ (симметрия замеров)</div>
     <div class="mt-3 mb-2">2. Отклонения от среднего:</div>
     <div class="text-center">$$\\pm {var1-10}$$ (по три раза каждое)</div>
     <div class="mt-3 mb-2">3. Квадраты отклонений:</div>
@@ -129,25 +416,25 @@ let quizesSets = [
     <div class="text-center">$$\\sigma^2 = \\frac{6 \\cdot {= {var1-10} * {var1-10}}}{6} = {= {var1-10} * {var1-10}}$$</div>
     <div class="mt-3 mb-2">5. Стандартное отклонение:</div>
     <div class="text-center">$$\\sigma = \\sqrt{{= {var1-10} * {var1-10}}} = {var1-10}$$</div>
-    <div class="alert alert-primary mt-3">Ответ: {var1-10}</div>
+    <div class="alert alert-primary mt-3">Ответ: {var1-10} мс</div>
   </div>
 </div>`,
-        "randomfrom": [2, 3, 4, 5]
-    },
+    "randomfrom": [2, 3, 4, 5]
+},
 
-    {
-    "id": "excel020_disp_excel_v2",
+{
+    "id": "qa_excel_disp_g",
     "type": "mathwithrandomnumber",
-    "header": "Excel для устного счёта · Описательная статистика",
-    "title": "ДИСП.Г: дисперсия по генеральной совокупности",
-    "theme": "Описательная статистика",
+    "header": "Excel для устного счёта · Метрики качества ПО",
+    "title": "ДИСП.Г: дисперсия времени отклика по генеральной совокупности",
+    "theme": "Описательная статистика качества ПО",
     "text": `
 <div class="card">
   <div class="card-header bg-success text-white">
     Excel: функция ДИСП.Г
   </div>
   <div class="card-body">
-    <div class="mb-3">Дан фрагмент листа Excel с результатами измерений:</div>
+    <div class="mb-3">Дан фрагмент листа Excel с замерами времени отклика API:</div>
     <div class="alert alert-success mt-3 mb-0">
       <strong>Вопрос:</strong> Какое значение вернёт формула <code>=ДИСП.Г(B2:B7)</code>? Введите только число.
     </div>
@@ -163,7 +450,7 @@ let quizesSets = [
     <div class="mb-2"><strong>ДИСП.Г</strong> — дисперсия по генеральной совокупности:</div>
     <div class="text-center">$$\\sigma^2 = \\frac{\\sum (x_i - \\bar{x})^2}{n}$$</div>
 
-    <div class="mt-3 mb-2"><strong>Шаг 1. Среднее арифметическое.</strong></div>
+    <div class="mt-3 mb-2"><strong>Шаг 1. Среднее время отклика.</strong></div>
     <div class="mb-2">В данных три значения «{= {var1-10} - POWER({var1-10}, 1/2)}» и три значения «{= {var1-10} + POWER({var1-10}, 1/2)}». Симметричные отклонения компенсируются:</div>
     <div class="text-center">$$\\bar{x} = {var1-10}$$</div>
 
@@ -184,7 +471,7 @@ let quizesSets = [
 </div>`,
     "randomfrom": [4, 9, 16, 25],
     "dataArray": [
-      ["Измерение", "Значение"],
+      ["Замер", "Время отклика, мс"],
       ["1", "{= {var1-10} - POWER({var1-10}, 1/2)}"],
       ["2", "{= {var1-10} - POWER({var1-10}, 1/2)}"],
       ["3", "{= {var1-10} - POWER({var1-10}, 1/2)}"],
@@ -192,25 +479,24 @@ let quizesSets = [
       ["5", "{= {var1-10} + POWER({var1-10}, 1/2)}"],
       ["6", "{= {var1-10} + POWER({var1-10}, 1/2)}"]
     ],
-    "shortHeaders": ["Измерение", "Значение"],
-    "colWidths": [90, 110],
+    "shortHeaders": ["Замер", "Время, мс"],
+    "colWidths": [70, 120],
     "sandbox": false
-}
-,
+},
 
 {
-    "id": "excel019_avedev_excel_v2",
+    "id": "qa_excel_avedev",
     "type": "mathwithrandomnumber",
-    "header": "Excel для устного счёта · Описательная статистика",
-    "title": "СРОТКЛ: среднее абсолютное отклонение",
-    "theme": "Описательная статистика",
+    "header": "Excel для устного счёта · Метрики качества ПО",
+    "title": "СРОТКЛ: среднее абсолютное отклонение числа дефектов",
+    "theme": "Описательная статистика качества ПО",
     "text": `
 <div class="card">
   <div class="card-header bg-success text-white">
     Excel: функция СРОТКЛ
   </div>
   <div class="card-body">
-    <div class="mb-3">Дан фрагмент листа Excel с отклонениями показателя:</div>
+    <div class="mb-3">Дан фрагмент листа Excel с числом дефектов по модулям:</div>
     <div class="alert alert-success mt-3 mb-0">
       <strong>Вопрос:</strong> Какое значение вернёт формула <code>=СРОТКЛ(B2:B7)</code>? Введите только число.
     </div>
@@ -226,7 +512,7 @@ let quizesSets = [
     <div class="mb-2"><strong>СРОТКЛ</strong> — среднее абсолютных отклонений от среднего:</div>
     <div class="text-center">$$\\text{СРОТКЛ} = \\frac{\\sum |x_i - \\bar{x}|}{n}$$</div>
 
-    <div class="mt-3 mb-2"><strong>Шаг 1. Среднее арифметическое.</strong></div>
+    <div class="mt-3 mb-2"><strong>Шаг 1. Среднее число дефектов.</strong></div>
     <div class="mb-2">В данных три нуля и три значения «{= 2 * {var1-10}}»:</div>
     <div class="text-center">$$\\bar{x} = \\frac{0 + 0 + 0 + {= 2 * {var1-10}} + {= 2 * {var1-10}} + {= 2 * {var1-10}}}{6} = {var1-10}$$</div>
 
@@ -245,7 +531,7 @@ let quizesSets = [
 </div>`,
     "randomfrom": [2, 3, 4, 5],
     "dataArray": [
-      ["Измерение", "Значение"],
+      ["Модуль", "Дефекты"],
       ["1", "0"],
       ["2", "0"],
       ["3", "0"],
@@ -253,25 +539,24 @@ let quizesSets = [
       ["5", "{= 2 * {var1-10}}"],
       ["6", "{= 2 * {var1-10}}"]
     ],
-    "shortHeaders": ["Измерение", "Значение"],
-    "colWidths": [90, 70],
+    "shortHeaders": ["Модуль", "Дефекты"],
+    "colWidths": [90, 80],
     "sandbox": false
-}
-,
-    
+},
+
 {
-    "id": "excel021_dispv_excel_v2",
+    "id": "qa_excel_disp_v",
     "type": "mathwithrandomnumber",
-    "header": "Excel для устного счёта · Описательная статистика",
-    "title": "ДИСП.В: дисперсия по выборке",
-    "theme": "Описательная статистика",
+    "header": "Excel для устного счёта · Метрики качества ПО",
+    "title": "ДИСП.В: выборочная дисперсия времени отклика",
+    "theme": "Описательная статистика качества ПО",
     "text": `
 <div class="card">
   <div class="card-header bg-success text-white">
     Excel: функция ДИСП.В
   </div>
   <div class="card-body">
-    <div class="mb-3">Дан фрагмент листа Excel с измерениями:</div>
+    <div class="mb-3">Дан фрагмент листа Excel с замерами времени отклика API:</div>
     <div class="alert alert-success mt-3 mb-0">
       <strong>Вопрос:</strong> Какое значение вернёт формула <code>=ДИСП.В(B2:B6)</code>? Введите только число.
     </div>
@@ -287,7 +572,7 @@ let quizesSets = [
     <div class="mb-2"><strong>ДИСП.В</strong> — выборочная дисперсия (делим на <em>n − 1</em>, а не на <em>n</em>):</div>
     <div class="text-center">$$s^2 = \\frac{\\sum (x_i - \\bar{x})^2}{n - 1}$$</div>
 
-    <div class="mt-3 mb-2"><strong>Шаг 1. Среднее арифметическое.</strong></div>
+    <div class="mt-3 mb-2"><strong>Шаг 1. Среднее время отклика.</strong></div>
     <div class="mb-2">В данных два значения «{= {var1-10} - POWER({var1-10}, 1/2)}», одно «{var1-10}» и два значения «{= {var1-10} + POWER({var1-10}, 1/2)}». Симметрия вокруг центрального значения:</div>
     <div class="text-center">$$\\bar{x} = {var1-10}$$</div>
 
@@ -302,7 +587,7 @@ let quizesSets = [
     <div class="text-center">$$\\sum (x_i - \\bar{x})^2 = 4 \\cdot {var1-10} = {= 4 * {var1-10}}$$</div>
 
     <div class="mt-3 mb-2"><strong>Шаг 5. Число степеней свободы.</strong></div>
-    <div class="mb-2">В диапазоне <strong>5</strong> значений, значит <em>n − 1</em> = 4.</div>
+    <div class="mb-2">В диапазоне <strong>5</strong> замеров, значит <em>n − 1</em> = 4.</div>
 
     <div class="mt-3 mb-2"><strong>Шаг 6. Выборочная дисперсия.</strong></div>
     <div class="text-center">$$s^2 = \\frac{{= 4 * {var1-10}}}{4} = {var1-10}$$</div>
@@ -312,32 +597,31 @@ let quizesSets = [
 </div>`,
     "randomfrom": [4, 9, 16, 25],
     "dataArray": [
-      ["Измерение", "Значение"],
+      ["Замер", "Время, мс"],
       ["1", "{= {var1-10} - POWER({var1-10}, 1/2)}"],
       ["2", "{= {var1-10} - POWER({var1-10}, 1/2)}"],
       ["3", "{var1-10}"],
       ["4", "{= {var1-10} + POWER({var1-10}, 1/2)}"],
       ["5", "{= {var1-10} + POWER({var1-10}, 1/2)}"]
     ],
-    "shortHeaders": ["Измерение", "Значение"],
-    "colWidths": [90, 110],
+    "shortHeaders": ["Замер", "Время, мс"],
+    "colWidths": [70, 120],
     "sandbox": false
-}
-,
+},
 
 {
-    "id": "excel023_cv_excel_v2",
+    "id": "qa_excel_cv",
     "type": "mathwithrandomnumber",
-    "header": "Excel для устного счёта · Описательная статистика",
-    "title": "Коэффициент вариации",
-    "theme": "Описательная статистика",
+    "header": "Excel для устного счёта · Метрики качества ПО",
+    "title": "Коэффициент вариации времени отклика",
+    "theme": "Описательная статистика качества ПО",
     "text": `
 <div class="card">
   <div class="card-header bg-success text-white">
     Excel: коэффициент вариации
   </div>
   <div class="card-body">
-    <div class="mb-3">Дан фрагмент листа Excel с результатами измерений:</div>
+    <div class="mb-3">Дан фрагмент листа Excel с замерами времени отклика API (мс):</div>
     <div class="alert alert-success mt-3 mb-0">
       <strong>Вопрос:</strong> Какое значение вернёт формула <code>=СТАНДОТКЛОН.Г(B2:B5) / СРЗНАЧ(B2:B5) * 100</code>? Введите только число (в процентах, без знака %).
     </div>
@@ -350,10 +634,10 @@ let quizesSets = [
     Решение
   </div>
   <div class="card-body">
-    <div class="mb-2"><strong>Коэффициент вариации</strong> — относительная мера разброса:</div>
+    <div class="mb-2"><strong>Коэффициент вариации</strong> — относительная мера стабильности времени отклика:</div>
     <div class="text-center">$$ CV = \\frac{ \\sigma }{ \\bar{x} } \\cdot 100\\% $$</div>
 
-    <div class="mt-3 mb-2"><strong>Шаг 1. Среднее арифметическое.</strong></div>
+    <div class="mt-3 mb-2"><strong>Шаг 1. Среднее время отклика.</strong></div>
     <div class="mb-2">В данных два значения «{= 100 - {var1-10}}» и два значения «{= 100 + {var1-10}}». Симметричные отклонения компенсируются:</div>
     <div class="text-center">$$ \\bar{x} = \\frac{ {= 100 - {var1-10}} + {= 100 - {var1-10}} + {= 100 + {var1-10}} + {= 100 + {var1-10}} }{4} = 100 $$</div>
 
@@ -378,31 +662,30 @@ let quizesSets = [
 </div>`,
     "randomfrom": [5, 10, 15, 20, 25],
     "dataArray": [
-      ["Измерение", "Значение"],
+      ["Замер", "Время, мс"],
       ["1", "{= 100 - {var1-10}}"],
       ["2", "{= 100 - {var1-10}}"],
       ["3", "{= 100 + {var1-10}}"],
       ["4", "{= 100 + {var1-10}}"]
     ],
-    "shortHeaders": ["Измерение", "Значение"],
-    "colWidths": [90, 70],
+    "shortHeaders": ["Замер", "Время, мс"],
+    "colWidths": [70, 120],
     "sandbox": false
 },
 
-
 {
-    "id": "excel024_quartile_excel_v2",
+    "id": "qa_excel_quartile",
     "type": "mathwithrandomnumber",
-    "header": "Excel для устного счёта · Описательная статистика",
-    "title": "КВАРТИЛЬ: первый квартиль Q1",
-    "theme": "Описательная статистика",
+    "header": "Excel для устного счёта · Метрики качества ПО",
+    "title": "КВАРТИЛЬ: первый квартиль времени отклика Q1",
+    "theme": "Описательная статистика качества ПО",
     "text": `
 <div class="card">
   <div class="card-header bg-success text-white">
     Excel: функция КВАРТИЛЬ.ВКЛ
   </div>
   <div class="card-body">
-    <div class="mb-3">Дан набор значений в столбце B:</div>
+    <div class="mb-3">Дан набор замеров времени отклика API (мс) в столбце B:</div>
     <div class="alert alert-success mt-3 mb-0">
       <strong>Вопрос:</strong> Какое значение вернёт формула <code>=КВАРТИЛЬ.ВКЛ(B2:B10; 1)</code>? Введите только число.
     </div>
@@ -418,25 +701,25 @@ let quizesSets = [
     <div class="mb-2"><strong>КВАРТИЛЬ.ВКЛ</strong> — квартиль с включением границ (метод, аналогичный Excel).</div>
     <div class="text-center">$$ Q_1 = x_{ 1 + 0.25 \\cdot (n - 1) } $$</div>
 
-    <div class="mt-3 mb-2"><strong>Шаг 1. Количество элементов.</strong></div>
+    <div class="mt-3 mb-2"><strong>Шаг 1. Количество замеров.</strong></div>
     <div class="text-center">$$ n = 9 $$</div>
 
     <div class="mt-3 mb-2"><strong>Шаг 2. Позиция Q1.</strong></div>
     <div class="text-center">$$ 1 + 0.25 \\cdot (9 - 1) = 1 + 2 = 3 $$</div>
 
-    <div class="mt-3 mb-2"><strong>Шаг 3. Значение 3-го элемента.</strong></div>
+    <div class="mt-3 mb-2"><strong>Шаг 3. Значение 3-го замера.</strong></div>
     <div class="mb-2">Ряд упорядочен по возрастанию:</div>
     <div class="text-center fs-5 mb-2">
       {= {var1-10} - 4},&nbsp; {= {var1-10} - 2},&nbsp; <strong>{var1-10}</strong>,&nbsp; {= {var1-10} + 2},&nbsp; {= {var1-10} + 4},&nbsp; {= {var1-10} + 6},&nbsp; {= {var1-10} + 8},&nbsp; {= {var1-10} + 10},&nbsp; {= {var1-10} + 12}
     </div>
-    <div class="mb-2 mt-2">3-й элемент = <strong>{var1-10}</strong>.</div>
+    <div class="mb-2 mt-2">3-й замер = <strong>{var1-10}</strong> мс — это и есть Q1.</div>
 
     <div class="alert alert-success mt-3">Ответ: <strong>{var1-10}</strong></div>
   </div>
 </div>`,
     "randomfrom": [10, 15, 20, 25, 30],
     "dataArray": [
-      ["№", "Значение"],
+      ["№", "Время, мс"],
       ["1", "{= {var1-10} - 4}"],
       ["2", "{= {var1-10} - 2}"],
       ["3", "{var1-10}"],
@@ -447,25 +730,24 @@ let quizesSets = [
       ["8", "{= {var1-10} + 10}"],
       ["9", "{= {var1-10} + 12}"]
     ],
-    "shortHeaders": ["№", "Значение"],
-    "colWidths": [40, 80],
+    "shortHeaders": ["№", "Время, мс"],
+    "colWidths": [40, 90],
     "sandbox": false
 },
 
-
- {
-    id: "excel016_rand",
+{
+    id: "qa_excel_mode_rand",
     type: "mathwithrandomnumber",
-    header: "Excel для устного счёта · Описательная статистика",
-    title: "Excel: функция МОДА",
-    theme: "Описательная статистика",
+    header: "Excel для устного счёта · Метрики качества ПО",
+    title: "Excel: функция МОДА (наиболее частый балл качества)",
+    theme: "Описательная статистика качества ПО",
     text: `
 <div class="card">
   <div class="card-header bg-success text-white">
     Excel: функция МОДА
   </div>
   <div class="card-body">
-    <div class="mb-3">Дан фрагмент листа Excel с оценками студентов:</div>
+    <div class="mb-3">Дан фрагмент листа Excel с экспертными баллами качества модулей (по 100-балльной шкале):</div>
     
     <div class="alert alert-success mt-3 mb-0">
       <strong>Вопрос:</strong> Какое значение вернёт формула <code>=МОДА(B2:B6)</code>? Введите только число.
@@ -479,8 +761,8 @@ let quizesSets = [
     Решение
   </div>
   <div class="card-body">
-    <div class="mb-2"><strong>МОДА</strong> возвращает самое частое значение в диапазоне.</div>
-    <div class="mt-3 mb-2">Оценки в диапазоне B2:B6:</div>
+    <div class="mb-2"><strong>МОДА</strong> возвращает самое частое значение в диапазоне — наиболее типичный балл качества.</div>
+    <div class="mt-3 mb-2">Баллы в диапазоне B2:B6:</div>
     <div class="text-center fs-5 mb-2">
       {var1-10}, &nbsp; {= {var1-10} + 5}, &nbsp; {var1-10}, &nbsp; {var1-10}, &nbsp; {= {var1-10} - 5}
     </div>
@@ -495,18 +777,17 @@ let quizesSets = [
 </div>`,
     randomfrom: [10, 15, 20, 25, 30],
     dataArray: [
-      ["Студент", "Оценка"],
-      ["Анна",   "{var1-10}"],
-      ["Борис",  "{= {var1-10} + 5}"],
-      ["Вера",   "{var1-10}"],
-      ["Глеб",   "{var1-10}"],
-      ["Даша",   "{= {var1-10} - 5}"]
+      ["Модуль", "Балл качества"],
+      ["Модуль A", "{var1-10}"],
+      ["Модуль B", "{= {var1-10} + 5}"],
+      ["Модуль C", "{var1-10}"],
+      ["Модуль D", "{var1-10}"],
+      ["Модуль E", "{= {var1-10} - 5}"]
     ],
-    shortHeaders: ["Студент", "Оценка"],
-    colWidths:    [110, 70],
+    shortHeaders: ["Модуль", "Балл"],
+    colWidths: [110, 90],
     sandbox: false
 },
-
 
 // qa_certification_tests.js
 // Дисциплина: «Обеспечение качества и сертификация информационных систем»

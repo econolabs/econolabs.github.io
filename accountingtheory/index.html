@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <link rel="stylesheet" href="../dist/original.css" />
 
-    <script src="https://cdn.jsdelivr.net/npm/hot-formula-parser@4.0.0/dist/formula-parser.min.js"></script>
+    <script src="../dist/formula-parser.min.js"></script>
     <script src="../dist/react18.3.1.production.min.js"></script>
     <script src="../dist/react-dom18.3.1.production.min.js"></script>
     <script src="../dist/redux-toolkit.umd.min.js"></script>
@@ -632,49 +632,326 @@
         </div>
 
         <!-- ==================== ТЕМА 8 ==================== -->
-        <div class="card my-3" style="max-width: 900px;" id="theme8_1">
-            <img loading="lazy" class="card-img-top" src="../h1title5.jpg" alt="Баланс" style="filter: grayscale(1);">
+       
+
+             <div class="card my-3" style="max-width:800px;" id="theme8_1">
+            <p>
+                <img loading="lazy" class="card-img-top" src="../h1title5.jpg" alt="1" style="filter: grayscale(1);">
+            </p>
             <div class="card-body">
-                <h3 class="card-title"><span class="badge-method mr-2">8.1</span> Баланс и типы операций</h3>
+                <h3 class="card-title">Тема 9. Двойная запись и бухгалтерская отчетность</h3>
+
+                <h3 class="text-secondary">Баланс</h3>
+
                 <table class="table table-sm">
-                    <thead>
+                    <tbody>
                         <tr>
                             <th>АКТИВЫ</th>
-                            <th style="text-align:center">ПАССИВЫ</th>
+                            <th scope="col" style="text-align:center">ПАССИВЫ</th>
                         </tr>
-                    </thead>
+                    </tbody>
                     <tbody>
                         <tr>
                             <td>Основные средства</td>
                             <td>Уставный капитал</td>
                         </tr>
                         <tr>
-                            <td>Материалы</td>
+                            <td></td>
                             <td>Нераспределенная прибыль</td>
                         </tr>
                         <tr>
+                            <td>Материалы</td>
+                            <td></td>
+                        </tr>
+                        <tr>
                             <td>Незавершенное производство</td>
-                            <td>Долгосрочный кредит</td>
+                            <td>Долгосрочный банковский кредит</td>
                         </tr>
                         <tr>
                             <td>Готовая продукция</td>
-                            <td>Краткосрочный кредит</td>
+                            <td></td>
                         </tr>
                         <tr>
                             <td>Дебиторская задолженность</td>
-                            <td>Кредиторская задолженность</td>
+                            <td>Краткосрочный банковский кредит</td>
                         </tr>
                         <tr>
                             <td>Деньги</td>
-                            <td></td>
+                            <td>Кредиторская задолженность</td>
                         </tr>
                     </tbody>
                 </table>
-                <p><strong>Типы операций:</strong> А+Х, А-Х; А+Х, П+Х; А-Х, П-Х; П+Х, П-Х.</p>
-                <p>Слева — увеличение активов / уменьшение пассивов. Справа — уменьшение активов / увеличение пассивов.
-                </p>
-                <p><a class="text-danger" href="https://www.gazprom.ru/investors/disclosure/reports/2025/"
-                        target="_blank">Отчетность Газпрома (пример)</a></p>
+
+
+                <br>
+                <p><a href="https://www.gazprom.ru/f/posts/44/479056/gazprom-accounting-report-2024.pdf">Отчетность
+                        Газпрома</a></p>
+
+                <br>
+
+                <p>Что может случиться с балансом?</p>
+
+                <ul>
+                    <li>А+Х, А-Х</li>
+                    <li>А+Х, П+X</li>
+                    <li>А-Х, П-Х</li>
+                    <li>П+Х, П-Х</li>
+                </ul>
+
+               
+                    <div class="card my-1" >
+                        <div class="card-header">
+    Цель
+  </div>
+ 
+  <div class="card-body">
+    
+    <h5 class="card-title">Зачем?</h5>
+    <p class="card-text">Мы составляем баланс для анализа финансового состояния предприятия.</p>
+    <a
+    target="_blank"
+    href="https://econolabs.github.io/company_analyses/" class="btn btn-primary stretched-link">
+        Решим несколько типовых задач по плажеспособности и финансовой устойчивости
+    </a>
+  </div>
+  </div>
+
+
+ <div class="card my-1" >
+      <div class="card-header">
+    Метод
+  </div>
+   <div class="card-body">
+    <h5 class="card-title">Как?</h5>
+    <p class="card-text">Мы составляем баланс на основании двойной записи.</p>
+    <a 
+    target="_blank"
+    href="https://econolabs.github.io/business_budgeting/" class="btn btn-success stretched-link">
+        Решим Тесты по балансовым уравнениям
+    </a>
+  </div>
+  </div>
+
+
+
+ <div class="card my-1" >
+      <div class="card-header">
+    История вопроса
+  </div>
+   <div class="card-body">
+    <h5 class="card-title">Прототип. Развернутые листы. Book keeping</h5>
+    <p class="card-text">Активы (что?) - левая страница,<br> Пассивы (откуда?) - правая страница</p>
+     <p class="card-text">Дебет - левая страница,<br> Кредит - правая страница</p>
+
+     <div class="alert alert-primary" role="alert">
+ Слева (дебет) - увеличение активов, уменьшение пассивов<br>
+ Справа (кредит) - уменьшение активов, увеличение пассивов
+</div>
+
+
+  </div>
+  </div>
+
+              
+
+
+
+                <br>
+
+                <div id="root" class="container"></div>
+
+
+                <h3 class="text-secondary">Прогноз финансовых результатов</h3>
+
+                <p>Обороты за период</p>
+
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Доходы и расходы по обычным видам деятельности</th>
+                            <th>Прочие доходы и расходы</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>регулярные, основные, прогнозируемые</td>
+                            <td>случайность</td>
+                        </tr>
+                        <tr>
+                            <td>Выручка - Себестоимость - Коммерческие расходы - Управленческие расходы</td>
+                            <td>Продажа основных средств, потери по форс-мажорным обстоятельствам, проценты кредиторам
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="text-secondary">Отчет об изменении денежных средств</h3>
+
+                <p>Обороты за период</p>
+
+                <h4 class="text-secondary">Прямой метод анализа</h4>
+
+                <h5 class="text-secondary">Движение денежных средств по текущей деятельности</h5>
+
+
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Приток средств</th>
+                            <th>Отток средств</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Покупатели</td>
+                            <td>Поставщикам оборотных активов</td>
+                        </tr>
+                        <tr>
+                            <td>-</td>
+                            <td>Оплата труда</td>
+                        </tr>
+                        <tr>
+                            <td>-</td>
+                            <td>Налоги...</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h5 class="text-secondary">Движение денежных средств по инвестиционной деятельности</h5>
+
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Приток средств</th>
+                            <th>Отток средств</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Продажа внеоборотных активов</td>
+                            <td>Покупка внеоборотных активов</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h5 class="text-secondary">Движение денежных средств по финансовой деятельности</h5>
+
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Приток средств</th>
+                            <th>Отток средств</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Выпуск акций</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>Получение кредитов</td>
+                            <td>Погашение кредитов</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>Спорные вопросы в классификации денежных средств</p>
+
+                <ul>
+                    <li>Проценты по кредитам</li>
+                    <li>Дивиденды</li>
+                </ul>
+
+                <p>Логика развития компании</p>
+
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Показатели</th>
+                            <th>1</th>
+                            <th>2</th>
+                            <th>3</th>
+                            <th>4</th>
+                            <th>5</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Текущая деятельность</td>
+                            <td>-</td>
+                            <td>+</td>
+                            <td>++</td>
+                            <td>+++</td>
+                            <td>++</td>
+                        </tr>
+                        <tr>
+                            <td>Инвестиционная деятельность</td>
+                            <td>---</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>---</td>
+                        </tr>
+                        <tr>
+                            <td>Финансовая деятельность</td>
+                            <td>++++</td>
+                            <td>0</td>
+                            <td>-</td>
+                            <td>--</td>
+                            <td>--</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="text-secondary">Косвенный метод анализа</h2>
+
+                    <p>Как влияет на изменение денежных средств ceteris paribus?</p>
+
+                    <ul>
+                        <li>Получение прибыли ?</li>
+                        <li>Увеличение одного из активов?</li>
+                        <li>Уменьшение одного из активов?</li>
+                        <li>Увеличение конкретного долга?</li>
+                        <li>Уменьшение конкретного долга?</li>
+                    </ul>
+
+                    <h4 class="text-secondary">Отчет об изменении капитала</h4>
+
+                    <p>Обороты за период</p>
+
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Увеличение капитала</th>
+                                <th>Уменьшение капитала</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Прибыль</td>
+                                <td>Дивиденды</td>
+                            </tr>
+                            <tr>
+                                <td>Выпуск акций</td>
+                                <td>---</td>
+                            </tr>
+                            <tr>
+                                <td>Разница между номинальной и рыночной стоимостью</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>Дооценка основных средств</td>
+                                <td>Уценка основных средств</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+
+
+
+
+
+
             </div>
         </div>
 
@@ -990,16 +1267,10 @@
           <div class="card-body">
 
             <div class="card shadow-sm">
-    <div class="card-header bg-primary text-white">
-        <h5 class="mb-0">Баланс: статьи и счета для их заполнения</h5>
-    </div>
+   
     <div class="card-body">
 
-        <div class="alert alert-info" role="alert">
-            <strong>Правило:</strong> активные счета (01, 10, 20, 43, 50, 51) имеют остаток <strong>слева</strong> — в активе.
-            Пассивные (80, 84, 90, 91, 99, 66, 67, 70, 68, 69) — <strong>справа</strong>, в пассиве.
-            Активно-пассивные (60, 62, 75, 76) показываются по фактическому сальдо: дебетовое — слева, кредитовое — справа.
-        </div>
+       
 
         <table class="table table-sm">
             <thead class="table-light">
@@ -1013,7 +1284,7 @@
             <tbody>
                 <tr>
                     <td>Основные средства</td>
-                    <td>01 (остаточная стоимость: 01 минус 02)</td>
+                    <td>01 (остаточная стоимость: 01 минус 02, 08 - незаконченные вложения)</td>
                     <td>Уставный капитал</td>
                     <td>80</td>
                 </tr>
@@ -1025,7 +1296,7 @@
                 </tr>
                 <tr>
                     <td>Незавершенное производство</td>
-                    <td>20, 08 (незаконченные вложения), 23, 29</td>
+                    <td>20, 23, 29</td>
                     <td>Долгосрочный кредит</td>
                     <td>67</td>
                 </tr>
@@ -1050,25 +1321,7 @@
             </tbody>
         </table>
 
-        <div class="alert alert-warning" role="alert">
-            <strong>Основные средства:</strong> в балансе отражаются по остаточной стоимости — сальдо счета 01 уменьшается на сальдо счета 02 (амортизация). Сам счет 02 в пассиве не показывается, он регулирует актив.
-        </div>
-
-        <div class="alert alert-warning" role="alert">
-            <strong>Счет 08:</strong> если вложения еще не завершены — сальдо 08 попадает в «Незавершенное производство» (или отдельную строку «Незавершенные капитальные вложения»). После ввода объекта в эксплуатацию списывается на 01.
-        </div>
-
-        <div class="alert alert-success" role="alert">
-            <strong>Прибыль — это 90 → 99 → 84.</strong> В течение месяца счет 90 «Продажи» собирает выручку и расходы. В конце месяца он закрывается на 99 «Прибыли и убытки» (прибыль: Дебет 90 – Кредит 99). В течение года сальдо 99 отражается в балансе отдельной строкой, а после реформации закрывается на 84 «Нераспределенная прибыль» (Дебет 99 – Кредит 84). Поэтому для статьи «Нераспределенная прибыль» используются счета <strong>84</strong> (после реформации), <strong>99</strong> (в течение года) и <strong>90</strong> (закрывается на 99 ежемесячно).
-        </div>
-
-        <div class="alert alert-secondary" role="alert">
-            <strong>Счета 60, 62, 75, 76:</strong> активно-пассивные. Дебетовое сальдо показываем слева (дебиторская задолженность), кредитовое — справа (кредиторская). Именно поэтому в тестах важно указывать, в какой ситуации счет выступает как актив, а в какой — как пассив.
-        </div>
-
-        <div class="alert alert-secondary" role="alert">
-            <strong>Счета 70, 68, 69:</strong> пассивные, но в расчетах могут иметь дебетовое сальдо (переплата, выданные авансы) — тогда показываются в активе как дебиторская задолженность.
-        </div>
+      
 
     </div>
 </div>
