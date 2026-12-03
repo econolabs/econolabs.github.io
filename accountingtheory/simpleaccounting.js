@@ -52,13 +52,13 @@
   }
   let defaultProjectData = {
     id: openquizid,
-    title: "Теория БУ",
+    title: "Основы БУ",
     // Задание от " + new Intl.DateTimeFormat("ru", {
     //     year: "numeric",
     //     month: "short",
     //     day: "numeric"
     // }).format(new Date()),
-    theme: "Теория БУ",
+    theme: "Основы БУ",
     answer: "Операции и отчетность",
     comment: "Операции и отчетность",
     type: "accountingwithprofitscash",
