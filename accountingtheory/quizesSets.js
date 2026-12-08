@@ -904,17 +904,44 @@ let quizesSets =  [
     text: `Прямые затраты по мороженому Солнышко {={var1-10}*9} млн. руб., по мороженому Марс {={var1-10}*11} млн. руб. Косвенные затраты предприятия {={var1-10}*3} млн. руб. Выпущено 1 млн. шт. мороженого Солнышко и 2 млн. шт. мороженого Марс.
 Рассчитайте цену мороженого Солнышко для прибыли в {=2*{var1-10}} млн. руб., если косвенные распределяются пропорционально прямым затратам.`,
     answer: "({var1-10}*9+(9*{var1-10}*3/20)+{var1-10}*2)/1",
-    hint: `1. Распределите косвенные затраты по продуктам пропорционально прямым затратам.<br>
-
-Всего прямых затрат {={var1-10}*9+{var1-10}*11} млн. руб., из них  {={var1-10}*9*100/({var1-10}*20)}% приходится на Солнышко и {={var1-10}*11*100/({var1-10}*20)}% приходится на Марс.<br>
-
-Поэтому из {={var1-10}*3} млн. руб. косвенных затрат {=9*{var1-10}*3/20} млн. руб. приходится на Солнышко и {=(11*{var1-10}*3)/20} млн. руб. - на Марс.<br>
-
-2. Сложите прямые и косвенные затраты по продукту.<br>
-
-3. Прибавьте требуемую прибыль.<br>
-
-3. Разделите сумму - выручку - на объем выпуска`
+    hint: `<div class='container-fluid p-0'>
+  <div class='card mb-2'>
+    <div class='card-header bg-light fw-bold'>
+      <i class='bi bi-calculator me-1'></i>Расчёт цены мороженого «Солнышко»
+    </div>
+    <div class='card-body p-2'>
+      <p class='small mb-2'><i class='bi bi-1-circle text-primary me-1'></i><strong>Распределите косвенные затраты</strong> пропорционально прямым затратам.</p>
+      <ul class='list-group list-group-flush small mb-2'>
+        <li class='list-group-item px-2 py-1 d-flex justify-content-between'>
+          <span>Всего прямых затрат</span>
+          <span class='fw-bold'>{={var1-10}*9+{var1-10}*11} млн. руб.</span>
+        </li>
+        <li class='list-group-item px-2 py-1 d-flex justify-content-between'>
+          <span>Доля «Солнышко»</span>
+          <span class='fw-bold'>{={var1-10}*9*100/({var1-10}*20)}%</span>
+        </li>
+        <li class='list-group-item px-2 py-1 d-flex justify-content-between'>
+          <span>Доля «Марс»</span>
+          <span class='fw-bold'>{={var1-10}*11*100/({var1-10}*20)}%</span>
+        </li>
+      </ul>
+      <p class='small mb-2'>Из <strong>{={var1-10}*3} млн. руб.</strong> косвенных затрат:</p>
+      <div class='row g-0 text-center small border rounded overflow-hidden mb-2'>
+        <div class='col-6 border-right border-end'>
+          <div class='bg-light fw-bold py-1'>Солнышко</div>
+          <div class='px-2 py-1'>{=9*{var1-10}*3/20} млн. руб.</div>
+        </div>
+        <div class='col-6'>
+          <div class='bg-light fw-bold py-1'>Марс</div>
+          <div class='px-2 py-1'>{=(11*{var1-10}*3)/20} млн. руб.</div>
+        </div>
+      </div>
+      <p class='small mb-2'><i class='bi bi-2-circle text-primary me-1'></i><strong>Сложите</strong> прямые и косвенные затраты по продукту «Солнышко».</p>
+      <p class='small mb-2'><i class='bi bi-3-circle text-primary me-1'></i><strong>Прибавьте</strong> требуемую прибыль.</p>
+      <p class='small mb-0'><i class='bi bi-4-circle text-primary me-1'></i><strong>Разделите</strong> сумму (выручку) на объём выпуска — 1 млн. шт.</p>
+    </div>
+  </div>
+</div>`
 },
 
 {
@@ -926,17 +953,44 @@ let quizesSets =  [
     text: `Прямые затраты по мороженому Солнышко {={var1-10}*9} млн. руб., по мороженому Марс {={var1-10}*11} млн. руб. Косвенные затраты предприятия {={var1-10}*3} млн. руб. Выпущено 1 млн. шт. мороженого Солнышко и 2 млн. шт. мороженого Марс.
 Рассчитайте цену мороженого Марс для прибыли в {=2*{var1-10}} млн. руб., если косвенные распределяются пропорционально прямым затратам.`,
     answer: "({var1-10}*11+(11*{var1-10}*3/20)+{var1-10}*2)/2",
-    hint: `1. Распределите косвенные затраты по продуктам пропорционально прямым затратам.<br>
-
-Всего прямых затрат {={var1-10}*9+{var1-10}*11} млн. руб., из них  {={var1-10}*9*100/({var1-10}*20)}% приходится на Солнышко и {={var1-10}*11*100/({var1-10}*20)}% приходится на Марс.<br>
-
-Поэтому из {={var1-10}*3} млн. руб. косвенных затрат {=9*{var1-10}*3/20} млн. руб. приходится на Солнышко и {=(11*{var1-10}*3)/20} млн. руб. - на Марс.<br>
-
-2. Сложите прямые и косвенные затраты по продукту.<br>
-
-3. Прибавьте требуемую прибыль.<br>
-
-3. Разделите сумму - выручку - на объем выпуска`
+    hint: `<div class='container-fluid p-0'>
+  <div class='card mb-2'>
+    <div class='card-header bg-light fw-bold'>
+      <i class='bi bi-calculator me-1'></i>Расчёт цены мороженого «Марс»
+    </div>
+    <div class='card-body p-2'>
+      <p class='small mb-2'><i class='bi bi-1-circle text-primary me-1'></i><strong>Распределите косвенные затраты</strong> пропорционально прямым затратам.</p>
+      <ul class='list-group list-group-flush small mb-2'>
+        <li class='list-group-item px-2 py-1 d-flex justify-content-between'>
+          <span>Всего прямых затрат</span>
+          <span class='fw-bold'>{={var1-10}*9+{var1-10}*11} млн. руб.</span>
+        </li>
+        <li class='list-group-item px-2 py-1 d-flex justify-content-between'>
+          <span>Доля «Солнышко»</span>
+          <span class='fw-bold'>{={var1-10}*9*100/({var1-10}*20)}%</span>
+        </li>
+        <li class='list-group-item px-2 py-1 d-flex justify-content-between'>
+          <span>Доля «Марс»</span>
+          <span class='fw-bold'>{={var1-10}*11*100/({var1-10}*20)}%</span>
+        </li>
+      </ul>
+      <p class='small mb-2'>Из <strong>{={var1-10}*3} млн. руб.</strong> косвенных затрат:</p>
+      <div class='row g-0 text-center small border rounded overflow-hidden mb-2'>
+        <div class='col-6 border-right border-end'>
+          <div class='bg-light fw-bold py-1'>Солнышко</div>
+          <div class='px-2 py-1'>{=9*{var1-10}*3/20} млн. руб.</div>
+        </div>
+        <div class='col-6'>
+          <div class='bg-light fw-bold py-1'>Марс</div>
+          <div class='px-2 py-1'>{=(11*{var1-10}*3)/20} млн. руб.</div>
+        </div>
+      </div>
+      <p class='small mb-2'><i class='bi bi-2-circle text-primary me-1'></i><strong>Сложите</strong> прямые и косвенные затраты по продукту «Марс».</p>
+      <p class='small mb-2'><i class='bi bi-3-circle text-primary me-1'></i><strong>Прибавьте</strong> требуемую прибыль.</p>
+      <p class='small mb-0'><i class='bi bi-4-circle text-primary me-1'></i><strong>Разделите</strong> сумму (выручку) на объём выпуска — 2 млн. шт.</p>
+    </div>
+  </div>
+</div>`
 },
 
 ];
