@@ -4316,6 +4316,128 @@ let quizesSets = [
   },
 
   // ==================== ТОП-5 REGEX ====================
+
+  // ==================== ТОП-5 REGEX ====================
+  {
+    id: "regex001",
+    type: "multiplechoices",
+    header: "Тест по регулярным выражениям",
+    title: "Цифры",
+    theme: "Базовые regex",
+    text: `<div class="container-fluid">
+      <div class="alert alert-info mt-3">
+        <strong>Вопрос:</strong>
+        <p class="mb-0">Какое регулярное выражение соответствует одной или более цифрам?</p>
+      </div>
+    </div>`,
+    choices: [
+      "\\d+",
+      "\\w+",
+      "\\s+",
+      "[a-z]+",
+      ".*",
+      "\\D+"
+    ],
+    hint: "d — digit (цифра), + — один или более раз",
+    answers: ["\\d+"]
+  },
+
+  {
+    id: "regex002",
+    type: "multiplechoices",
+    header: "Тест по регулярным выражениям",
+    title: "Email",
+    theme: "Практические regex",
+    text: `<div class="container-fluid">
+      <div class="alert alert-primary mt-3">
+        <strong>Вопрос:</strong>
+        <p class="mb-0">Какое регулярное выражение чаще всего используется для проверки простого email-адреса?</p>
+      </div>
+    </div>`,
+    choices: [
+      "^[\\w.-]+@[\\w.-]+\\.\\w{2,}$",
+      "^\\d+@\\d+\\.\\d+$",
+      "^[a-z]+@[a-z]+$",
+      "^.*@.*$",
+      "^\\w+@\\w+$",
+      "^[A-Z]+@[A-Z]+\\.[A-Z]+$"
+    ],
+    hint: "Начинается с ^, содержит @ и домен с точкой",
+    answers: ["^[\\w.-]+@[\\w.-]+\\.\\w{2,}$"]
+  },
+
+  {
+    id: "regex003",
+    type: "multiplechoices",
+    header: "Тест по регулярным выражениям",
+    title: "Пробелы",
+    theme: "Базовые regex",
+    text: `<div class="container-fluid">
+      <div class="alert alert-warning mt-3">
+        <strong>Вопрос:</strong>
+        <p class="mb-0">Какое регулярное выражение соответствует одному или более пробельным символам (пробел, таб, перенос)?</p>
+      </div>
+    </div>`,
+    choices: [
+      "\\s+",
+      "\\d+",
+      "\\w+",
+      "\\S+",
+      " +",
+      "\\t+"
+    ],
+    hint: "s — space (пробельный символ)",
+    answers: ["\\s+"]
+  },
+
+  {
+    id: "regex004",
+    type: "multiplechoices",
+    header: "Тест по регулярным выражениям",
+    title: "Слово целиком",
+    theme: "Границы слов",
+    text: `<div class="container-fluid">
+      <div class="alert alert-success mt-3">
+        <strong>Вопрос:</strong>
+        <p class="mb-0">Какое регулярное выражение найдёт слово "test" как отдельное слово (не часть другого слова)?</p>
+      </div>
+    </div>`,
+    choices: [
+      "\\btest\\b",
+      "test",
+      "^test$",
+      "\\wtest\\w",
+      "[test]",
+      "test.*"
+    ],
+    hint: "\\b — граница слова (word boundary)",
+    answers: ["\\btest\\b"]
+  },
+
+  {
+    id: "regex005",
+    type: "multiplechoices",
+    header: "Тест по регулярным выражениям",
+    title: "Любой символ",
+    theme: "Базовые regex",
+    text: `<div class="container-fluid">
+      <div class="alert alert-danger mt-3">
+        <strong>Вопрос:</strong>
+        <p class="mb-0">Какое регулярное выражение соответствует любой строке (включая пустую) от начала до конца?</p>
+      </div>
+    </div>`,
+    choices: [
+      "^.*$",
+      "^.+$",
+      "^\\w*$",
+      "^\\d*$",
+      "^.?$",
+      "^.*"
+    ],
+    hint: "Точка — любой символ, звёздочка — ноль или более раз",
+    answers: ["^.*$"]
+  },
+  
   {
   id: "regex001",
   type: "multiplechoices",
