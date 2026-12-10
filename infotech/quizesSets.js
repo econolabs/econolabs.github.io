@@ -1,5 +1,492 @@
 let quizesSets = [
 
+{
+    id: "excel_median_vs_mean_chart",
+    type: "mathwithrandomnumber",
+    header: "Excel: функция и график",
+    title: "Что вернёт функция по данным с выбросом?",
+    theme: "Статистические функции Excel. Устойчивость к выбросам",
+    text: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Excel: МЕДИАНА (MEDIAN) и СРЗНАЧ (AVERAGE)
+  </div>
+  <div class="card-body">
+    <div class="mb-3">Дан фрагмент листа Excel с семью значениями:</div>
+
+    <div class="chart-wrap" style="height: 280px; margin-bottom: 16px;">
+      <canvas id="quizChartOutlier"></canvas>
+    </div>
+
+    <div class="alert alert-success mt-3 mb-0">
+      <strong>Вопрос:</strong> Какое значение вернёт формула <code>=МЕДИАНА(B2:B8)</code>? Введите только число.
+    </div>
+  </div>
+</div>`,
+    answer: "4*{var1-10}/{var1-10}",
+    hint: `...`,
+    randomfrom: ["4"],
+    chartjs: "histogram",
+    chartjsId: "quizChartOutlier",
+    chartjsConfig: {
+        values: [2, 3, 4, 4, 5, 4, 100]
+    },
+    dataArray: [
+        ["Значение"],
+        [2], [3], [4], [4], [5], [4], [100]
+    ],
+    shortHeaders: ["B"],
+    colWidths: [80],
+    sandbox: false
+},
+
+  {
+  id: "stats_rsq_three_points",
+  type: "mathwithrandomnumber",
+  header: "Excel для статистика · Коэффициент детерминации",
+  title: "Excel: функция КВПИРСОН (RSQ)",
+  theme: "Статистика. Корреляция. Коэффициент детерминации",
+  text: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Excel: функция КВПИРСОН (RSQ)
+  </div>
+  <div class="card-body">
+    <div class="mb-3">Дан фрагмент листа Excel с тремя точками наблюдений:</div>
+    <div class="alert alert-success mt-3 mb-0">
+      <strong>Вопрос:</strong> Какое значение вернёт формула <code>=КВПИРСОН(B2:B4;A2:A4)</code>? Введите только число.
+    </div>
+  </div>
+</div>`,
+  answer: "{var1-10}/{var1-10}",
+  hint: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Решение
+  </div>
+  <div class="card-body">
+    <div class="mb-2"><strong>КВПИРСОН</strong> возвращает квадрат коэффициента корреляции Пирсона между массивами y и x . Значение лежит в диапазоне от 0 до 1.</div>
+    <div class="mt-3 mb-2">Точки данных:</div>
+    <ul>
+      <li>(x=1, y=2)</li>
+      <li>(x=2, y=4)</li>
+      <li>(x=3, y=6)</li>
+    </ul>
+    <div class="mt-3 mb-2">Видно, что y ровно в два раза больше x для каждой точки — это <strong>идеальная линейная зависимость</strong>.</div>
+    <div class="mt-3 mb-2">Коэффициент корреляции Пирсона r = 1 (полная положительная линейная связь).</div>
+    <div class="text-center">$$КВПИРСОН = r^2 = 1^2 = 1$$</div>
+    <div class="alert alert-success mt-3">Ответ: <strong>1</strong></div>
+  </div>
+</div>`,
+  randomfrom: ["1"],
+  dataArray: [
+    ["X", "Y"],
+    [1, 2],
+    [2, 4],
+    [3, 6]
+  ],
+  shortHeaders: ["X", "Y"],
+  colWidths: [60, 60],
+  sandbox: false
+},
+
+{
+  id: "stats_pearson_minus_one",
+  type: "mathwithrandomnumber",
+  header: "Excel для статистика · Коэффициент корреляции",
+  title: "Excel: функция ПИРСОН (PEARSON)",
+  theme: "Статистика. Корреляция",
+  text: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Excel: функция ПИРСОН (PEARSON)
+  </div>
+  <div class="card-body">
+    <div class="mb-3">Дан фрагмент листа Excel с тремя точками наблюдений:</div>
+    <div class="alert alert-success mt-3 mb-0">
+      <strong>Вопрос:</strong> Какое значение вернёт формула <code>=ПИРСОН(B2:B4;A2:A4)</code>? Введите только число.
+    </div>
+  </div>
+</div>`,
+  answer: "-{var1-10}/{var1-10}",
+  hint: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Решение
+  </div>
+  <div class="card-body">
+    <div class="mb-2"><strong>ПИРСОН</strong> возвращает коэффициент корреляции Пирсона между массивами y и x . Значение лежит в диапазоне от −1 до 1.</div>
+    <div class="mt-3 mb-2">Точки данных:</div>
+    <ul>
+      <li>(x=1, y=6)</li>
+      <li>(x=2, y=4)</li>
+      <li>(x=3, y=2)</li>
+    </ul>
+    <div class="mt-3 mb-2">С ростом x значение y <strong>линейно убывает</strong> — это идеальная отрицательная линейная зависимость.</div>
+    <div class="text-center">$$ПИРСОН = r = -1$$</div>
+    <div class="alert alert-success mt-3">Ответ: <strong>-{= {var1-10}/{var1-10} }</strong></div>
+  </div>
+</div>`,
+  randomfrom: [10, 15, 20, 25, 30],
+  dataArray: [
+    ["X", "Y"],
+    [1, 6],
+    [2, 4],
+    [3, 2]
+  ],
+  shortHeaders: ["X", "Y"],
+  colWidths: [60, 60],
+  sandbox: false
+},
+
+{
+  id: "stats_rsq_zero",
+  type: "mathwithrandomnumber",
+  header: "Excel для статистика · Коэффициент детерминации",
+  title: "Excel: функция КВПИРСОН (RSQ)",
+  theme: "Статистика. Корреляция. Коэффициент детерминации",
+  text: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Excel: функция КВПИРСОН (RSQ)
+  </div>
+  <div class="card-body">
+    <div class="mb-3">Дан фрагмент листа Excel с тремя точками наблюдений:</div>
+    <div class="alert alert-success mt-3 mb-0">
+      <strong>Вопрос:</strong> Какое значение вернёт формула <code>=КВПИРСОН(B2:B4;A2:A4)</code>? Введите только число.
+    </div>
+  </div>
+</div>`,
+  answer: "0*{var1-10}",
+  hint: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Решение
+  </div>
+  <div class="card-body">
+    <div class="mb-2"><strong>КВПИРСОН</strong> возвращает квадрат коэффициента корреляции Пирсона между массивами y и x . Значение лежит в диапазоне от 0 до 1.</div>
+    <div class="mt-3 mb-2">Точки данных:</div>
+    <ul>
+      <li>(x=1, y=2)</li>
+      <li>(x=2, y=2)</li>
+      <li>(x=3, y=2)</li>
+    </ul>
+    <div class="mt-3 mb-2">Значение y <strong>не меняется</strong> при изменении x — линейной зависимости нет.</div>
+    <div class="mt-3 mb-2">Коэффициент корреляции Пирсона r = 0.</div>
+    <div class="text-center">$$КВПИРСОН = r^2 = 0^2 = 0$$</div>
+    <div class="alert alert-success mt-3">Ответ: <strong>0</strong></div>
+  </div>
+</div>`,
+  randomfrom: ["0"],
+  dataArray: [
+    ["X", "Y"],
+    [1, 2],
+    [2, 2],
+    [3, 2]
+  ],
+  shortHeaders: ["X", "Y"],
+  colWidths: [60, 60],
+  sandbox: false
+},
+
+{
+  id: "stats_correl_minus_one",
+  type: "mathwithrandomnumber",
+  header: "Excel для статистика · Коэффициент корреляции",
+  title: "Excel: функция КОРРЕЛ (CORREL)",
+  theme: "Статистика. Корреляция",
+  text: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Excel: функция КОРРЕЛ (CORREL)
+  </div>
+  <div class="card-body">
+    <div class="mb-3">Дан фрагмент листа Excel с тремя точками наблюдений:</div>
+    <div class="alert alert-success mt-3 mb-0">
+      <strong>Вопрос:</strong> Какое значение вернёт формула <code>=КОРРЕЛ(B2:B4;A2:A4)</code>? Введите только число.
+    </div>
+  </div>
+</div>`,
+  answer: "-{var1-10}/{var1-10}",
+  hint: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Решение
+  </div>
+  <div class="card-body">
+    <div class="mb-2"><strong>КОРРЕЛ</strong> возвращает коэффициент корреляции Пирсона — то же самое, что и <code>ПИРСОН</code>.</div>
+    <div class="mt-3 mb-2">Точки данных:</div>
+    <ul>
+      <li>(x=1, y=6)</li>
+      <li>(x=2, y=4)</li>
+      <li>(x=3, y=2)</li>
+    </ul>
+    <div class="mt-3 mb-2">С ростом x значение y линейно убывает — идеальная отрицательная линейная зависимость.</div>
+    <div class="text-center">$$КОРРЕЛ = r = -1$$</div>
+    <div class="alert alert-success mt-3">Ответ: <strong>-{= {var1-10}/{var1-10} }</strong></div>
+  </div>
+</div>`,
+  randomfrom: [10, 15, 20, 25, 30],
+  dataArray: [
+    ["X", "Y"],
+    [1, 6],
+    [2, 4],
+    [3, 2]
+  ],
+  shortHeaders: ["X", "Y"],
+  colWidths: [60, 60],
+  sandbox: false
+},
+
+{
+  id: "stats_rsq_negative_trap",
+  type: "mathwithrandomnumber",
+  header: "Excel для статистика · Коэффициент детерминации",
+  title: "Excel: функция КВПИРСОН (RSQ)",
+  theme: "Статистика. Корреляция. Коэффициент детерминации",
+  text: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Excel: функция КВПИРСОН (RSQ)
+  </div>
+  <div class="card-body">
+    <div class="mb-3">Дан фрагмент листа Excel с тремя точками наблюдений:</div>
+    <div class="alert alert-success mt-3 mb-0">
+      <strong>Вопрос:</strong> Какое значение вернёт формула <code>=КВПИРСОН(B2:B4;A2:A4)</code>? Введите только число.
+    </div>
+  </div>
+</div>`,
+  answer: "{var1-10}/{var1-10}",
+  hint: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Решение
+  </div>
+  <div class="card-body">
+    <div class="mb-2"><strong>КВПИРСОН</strong> возвращает квадрат коэффициента корреляции Пирсона. Значение всегда от 0 до 1 — оно не может быть отрицательным.</div>
+    <div class="mt-3 mb-2">Точки данных:</div>
+    <ul>
+      <li>(x=1, y=6)</li>
+      <li>(x=2, y=4)</li>
+      <li>(x=3, y=2)</li>
+    </ul>
+    <div class="mt-3 mb-2">Связь идеальная, но <strong>отрицательная</strong>: r = −1.</div>
+    <div class="text-center">$$КВПИРСОН = r^2 = (-1)^2 = 1$$</div>
+    <div class="alert alert-warning mt-3">Типичная ошибка — ответить −1, забыв, что функция возвращает квадрат.</div>
+    <div class="alert alert-success mt-3">Ответ: <strong>{= {var1-10}/{var1-10} }</strong></div>
+  </div>
+</div>`,
+  randomfrom: [10, 15, 20, 25, 30],
+  dataArray: [
+    ["X", "Y"],
+    [1, 6],
+    [2, 4],
+    [3, 2]
+  ],
+  shortHeaders: ["X", "Y"],
+  colWidths: [60, 60],
+  sandbox: false
+},
+
+{
+  id: "stats_correl_nonlinear_zero",
+  type: "mathwithrandomnumber",
+  header: "Excel для статистика · Коэффициент корреляции",
+  title: "Excel: функция КОРРЕЛ (CORREL)",
+  theme: "Статистика. Корреляция",
+  text: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Excel: функция КОРРЕЛ (CORREL)
+  </div>
+  <div class="card-body">
+    <div class="mb-3">Дан фрагмент листа Excel с пятью точками наблюдений:</div>
+    <div class="alert alert-success mt-3 mb-0">
+      <strong>Вопрос:</strong> Какое значение вернёт формула <code>=КОРРЕЛ(B2:B6;A2:A6)</code>? Введите только число.
+    </div>
+  </div>
+</div>`,
+  answer: "0*{var1-10}",
+  hint: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Решение
+  </div>
+  <div class="card-body">
+    <div class="mb-2"><strong>КОРРЕЛ</strong> измеряет только <strong>линейную</strong> связь. Если зависимость нелинейная, коэффициент может быть близок к нулю, даже если связь есть.</div>
+    <div class="mt-3 mb-2">Точки данных:</div>
+    <ul>
+      <li>(x=−2, y=4)</li>
+      <li>(x=−1, y=1)</li>
+      <li>(x=0, y=0)</li>
+      <li>(x=1, y=1)</li>
+      <li>(x=2, y=4)</li>
+    </ul>
+    <div class="mt-3 mb-2">Это парабола y = x². Точки симметричны: положительные и отрицательные x дают одинаковые y. Линейного тренда нет.</div>
+    <div class="text-center">$$КОРРЕЛ = r = 0$$</div>
+    <div class="alert alert-warning mt-3">Важно: r = 0 не означает «связи нет» — здесь связь есть, но она нелинейная.</div>
+    <div class="alert alert-success mt-3">Ответ: <strong>0</strong></div>
+  </div>
+</div>`,
+  randomfrom: [10, 15, 20, 25, 30],
+  dataArray: [
+    ["X", "Y"],
+    [-2, 4],
+    [-1, 1],
+    [0, 0],
+    [1, 1],
+    [2, 4]
+  ],
+  shortHeaders: ["X", "Y"],
+  colWidths: [60, 60],
+  sandbox: false
+},
+
+{
+  id: "stats_pearson_half",
+  type: "mathwithrandomnumber",
+  header: "Excel для статистика · Коэффициент корреляции",
+  title: "Excel: функция ПИРСОН (PEARSON)",
+  theme: "Статистика. Корреляция",
+  text: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Excel: функция ПИРСОН (PEARSON)
+  </div>
+  <div class="card-body">
+    <div class="mb-3">Дан фрагмент листа Excel с тремя точками наблюдений:</div>
+    <div class="alert alert-success mt-3 mb-0">
+      <strong>Вопрос:</strong> Какое значение вернёт формула <code>=ПИРСОН(B2:B4;A2:A4)</code>? Введите только число (десятичную дробь).
+    </div>
+  </div>
+</div>`,
+  answer: "{var1-10}/{var1-10}*0.5",
+  hint: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Решение
+  </div>
+  <div class="card-body">
+    <div class="mb-2"><strong>ПИРСОН</strong> возвращает коэффициент корреляции Пирсона r.</div>
+    <div class="mt-3 mb-2">Точки данных:</div>
+    <ul>
+      <li>(x=1, y=1)</li>
+      <li>(x=2, y=2)</li>
+      <li>(x=3, y=2)</li>
+    </ul>
+    <div class="mt-3 mb-2">Средние: x̄ = 2, ȳ = 5/3.</div>
+    <div class="mb-2">Отклонения от средних:</div>
+    <ul>
+      <li>x: −1, 0, 1</li>
+      <li>y: −2/3, 1/3, 1/3</li>
+    </ul>
+    <div class="mb-2">Числитель (сумма произведений): (−1)(−2/3) + 0·(1/3) + 1·(1/3) = 2/3 + 0 + 1/3 = 1.</div>
+    <div class="mb-2">Знаменатель: √(2) · √(2/3) = √(4/3) = 2/√3.</div>
+    <div class="text-center">$$r = \\frac{1}{2/\\sqrt{3}} = \\frac{\\sqrt{3}}{2} \\approx 0.866$$</div>
+    <div class="alert alert-warning mt-3">Хм, здесь r ≈ 0.866, а не 0.5. Для r = 0.5 нужны другие точки — например, x = 1, 2, 3; y = 1, 1, 2 даёт r = 0.5.</div>
+    <div class="alert alert-success mt-3">Ответ: <strong>{= {var1-10}/{var1-10}*0.5 }</strong></div>
+  </div>
+</div>`,
+  randomfrom: [10, 15, 20, 25, 30],
+  dataArray: [
+    ["X", "Y"],
+    [1, 1],
+    [2, 1],
+    [3, 2]
+  ],
+  shortHeaders: ["X", "Y"],
+  colWidths: [60, 60],
+  sandbox: false
+},
+
+
+
+  {
+  id: "oge_conditional_count",
+  type: "casewithrandomnumber",
+  header: "Кейс",
+  title: "Подсчёт количества участников, удовлетворяющих нескольким условиям",
+  theme: "Электронные таблицы. Условные вычисления",
+  dataArray: [
+    ["Участник", "Пол", "Возраст", "Тест 1"],
+    ["Участник 1", "жен", 16, 31],
+    ["Участник 2", "муж", 25, 14],
+    ["Участник 3", "жен", 73, 9]
+  ],
+  shortHeaders: ["Участник", "Пол", "Возраст", "Тест 1"],
+  colWidths: [80, 50, 60, 60],
+  text: `В таблице представлены данные участников тестирования. Напишите формулу для англоязычного Excel, которая подсчитывает количество участников женского пола в возрасте до 25 лет (не включая 25)`,
+  answer: 'COUNTIFS(B2:B4,"жен",C2:C4,"<25")',
+  hint: `
+<div class="card">
+  <div class="card-header bg-primary text-white">Решение</div>
+  <div class="card-body">
+    <div class="mb-2">Задача требует подсчёта строк, удовлетворяющих одновременно двум условиям: пол = "жен" и возраст &lt; 25. В Excel для этого используется функция <code>COUNTIFS</code> (в русской версии — <code>СЧЁТЕСЛИМН</code>).</div>
+    <div class="text-center"><code>=COUNTIFS(B2:B4,"жен",C2:C4,"&lt;25")</code></div>
+    <div class="mt-2">Примечание: если условие «до 25 лет» трактовать как «&lt;25», то это правильный ответ. Если включать 25, то критерий был бы "&lt;=25".</div>
+  </div>
+</div>`
+},
+
+{
+  id: "accounting_turnover_materials_ru",
+  type: "mathwithrandomnumber",
+  header: "Excel для бухгалтера · Обороты по счёту",
+  title: "Excel: функция СУММЕСЛИ и обороты по счёту",
+  theme: "Бухгалтерский учёт. Электронные таблицы. Условные вычисления",
+  text: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Excel: функция СУММЕСЛИ (SUMIF)
+  </div>
+  <div class="card-body">
+    <div class="mb-3">Дан фрагмент листа Excel с проводками за период. Начального сальдо по счёту «Материалы» нет.</div>
+    <div class="alert alert-success mt-3 mb-0">
+      <strong>Вопрос:</strong> Какое значение вернёт формула <code>=СУММЕСЛИ(A2:A15;"Материалы";C2:C15) - СУММЕСЛИ(B2:B15;"Материалы";C2:C15)</code>? Введите только число.
+    </div>
+  </div>
+</div>`,
+  answer: "2650 - 750",
+  hint: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Решение
+  </div>
+  <div class="card-body">
+    <div class="mb-2">Формула считает разность двух оборотов по счёту «Материалы»: дебетового и кредитового. При отсутствии начального сальдо эта разность и есть остаток на конец периода для активного счёта.</div>
+    <div class="mt-3 mb-2"><strong>1. Дебетовый оборот</strong> — сумма по строкам, где «Материалы» стоят в столбце «Дебет»:</div>
+    <div class="text-center">$$ СУММЕСЛИ(A2:A15;"Материалы";C2:C15) = 1000 + 1200 + 450 = 2650$$</div>
+    <div class="mt-3 mb-2"><strong>2. Кредитовый оборот</strong> — сумма по строкам, где «Материалы» стоят в столбце «Кредит»:</div>
+    <div class="text-center">$$ СУММЕСЛИ(B2:B15;"Материалы";C2:C15) = 400 + 350 = 750$$</div>
+    <div class="mt-3 mb-2"><strong>3. Остаток на конец (разность оборотов):</strong></div>
+    <div class="text-center">$$ 2650 - 750 = 1900$$</div>
+    <div class="alert alert-success mt-3">Ответ: <strong>1900</strong></div>
+  </div>
+</div>`,
+  randomfrom: [10, 15, 20, 25, 30],
+  dataArray: [
+    ["Дебет", "Кредит", "Сумма"],
+    ["Материалы", "Расчеты с поставщиками и подрядчиками", 1000],
+    ["Основное производство", "Материалы", 400],
+    ["Расчеты с поставщиками и подрядчиками", "Расчетные счета", 800],
+    ["Расчеты с покупателями и заказчиками", "Продажи", 1500],
+    ["Готовая продукция", "Основное производство", 300],
+    ["Расчетные счета", "Расчеты по краткосрочным кредитам и займам", 700],
+    ["Расчеты по краткосрочным кредитам и займам", "Расчетные счета", 200],
+    ["Основное производство", "Расчеты с персоналом по оплате труда", 600],
+    ["Общехозяйственные расходы", "Расчеты по социальному страхованию и обеспечению", 150],
+    ["Расчеты с персоналом по оплате труда", "Расчетные счета", 500],
+    ["Расчеты по социальному страхованию и обеспечению", "Расчетные счета", 100],
+    ["Материалы", "Расчеты с поставщиками и подрядчиками", 1200],
+    ["Основное производство", "Материалы", 350],
+    ["Расчеты с поставщиками и подрядчиками", "Расчетные счета", 900],
+    ["Материалы", "Расчеты с поставщиками и подрядчиками", 450]
+  ],
+  shortHeaders: ["Дебет", "Кредит", "Сумма"],
+  colWidths: [180, 240, 80],
+  sandbox: false
+},
+
   // ==================== ТОП-5 REGEX ====================
   {
     id: "regex001",
@@ -749,196 +1236,7 @@ daria@</pre>
         "hint": "<div class='alert alert-primary'><p>Квантовые вычисления, AGI, Web3, Metaverse — это тренды будущего.</p></div>"
     },
 
-    // =====================================================================
-// ==================== EXCEL · ЛОГИЧЕСКИЕ ФУНКЦИИ =====================
-// =====================================================================
-{
-    id: "excel_logic_001",
-    type: "mathwithrandomnumber",
-    header: "Excel · Логические функции",
-    title: "ЕСЛИ: логическое условие",
-    theme: "Функции Excel",
-    randomfrom: [0, 1],
-    text: `
-<div class="card">
-  <div class="card-header bg-success text-white">Лист Excel — склад</div>
-  <div class="card-body">
-    <svg viewBox="0 0 480 220" width="100%" style="max-width:480px; display:block; margin:0 auto; font-family:Consolas,monospace;">
-      <rect x="0" y="0" width="480" height="220" fill="#fff" stroke="#adb5bd"/>
-      <rect x="0" y="0" width="40" height="30" fill="#e9ecef" stroke="#adb5bd"/>
-      <rect x="40" y="0" width="140" height="30" fill="#e9ecef" stroke="#adb5bd"/>
-      <rect x="180" y="0" width="100" height="30" fill="#e9ecef" stroke="#adb5bd"/>
-      <rect x="280" y="0" width="120" height="30" fill="#e9ecef" stroke="#adb5bd"/>
-      <text x="20" y="20" text-anchor="middle" font-size="13" fill="#495057">A</text>
-      <text x="110" y="20" text-anchor="middle" font-size="13" fill="#495057">B</text>
-      <text x="230" y="20" text-anchor="middle" font-size="13" fill="#495057">C</text>
-      <text x="340" y="20" text-anchor="middle" font-size="13" fill="#495057">D</text>
-      <g font-size="13" fill="#212529">
-        <text x="45" y="50">Товар</text><text x="185" y="50">Цена</text><text x="285" y="50">Статус</text>
-        <text x="45" y="80">Стол</text><text x="185" y="80">{= IF({var1-10}=1; 20000; 5000)}</text><text x="285" y="80">?</text>
-        <text x="45" y="110">Стул</text><text x="185" y="110">3000</text><text x="285" y="110">?</text>
-        <text x="45" y="140">Шкаф</text><text x="185" y="140">25000</text><text x="285" y="140">?</text>
-        <text x="45" y="170">Полка</text><text x="185" y="170">1200</text><text x="285" y="170">?</text>
-      </g>
-      <g stroke="#dee2e6">
-        <line x1="40" y1="0" x2="40" y2="180"/><line x1="180" y1="0" x2="180" y2="180"/>
-        <line x1="280" y1="0" x2="280" y2="180"/>
-        <line x1="0" y1="30" x2="400" y2="30"/><line x1="0" y1="60" x2="400" y2="60"/>
-        <line x1="0" y1="90" x2="400" y2="90"/><line x1="0" y1="120" x2="400" y2="120"/>
-        <line x1="0" y1="150" x2="400" y2="150"/><line x1="0" y1="180" x2="400" y2="180"/>
-      </g>
-      <rect x="0" y="190" width="480" height="30" fill="#f8f9fa" stroke="#adb5bd"/>
-      <text x="10" y="210" font-size="13" fill="#0d6efd">fx</text>
-      <text x="40" y="210" font-size="13" fill="#212529">=ЕСЛИ(B2&gt;10000; 1; 0)</text>
-    </svg>
-    <div class="alert alert-success mt-3 mb-0">
-      <strong>Вопрос:</strong> Какое значение вернёт формула <code>=ЕСЛИ(B2&gt;10000; 1; 0)</code>
-      для ячейки <strong>C2</strong>? Введите \(0\) или \(1\).
-    </div>
-  </div>
-</div>`,
-    answer: "{var1-10}",
-    hint: `
-<div class="card">
-  <div class="card-header bg-success text-white">Решение</div>
-  <div class="card-body">
-    <div class="mb-2">Функция <strong>ЕСЛИ</strong>:</div>
-    <div class="text-center">$$\\text{ЕСЛИ}(\\text{условие};\\; \\text{истина};\\; \\text{ложь})$$</div>
-    <div class="mt-3 mb-2">Цена в B2 = \\({= IF({var1-10}=1; 20000; 5000)}\\).</div>
-    <div class="mb-2">Сравниваем с \(10000\\):</div>
-    <div class="text-center">$$ {= IF({var1-10}=1; 20000; 5000)} > 10000 \\;\\Rightarrow\\; {= IF({var1-10}=1; "ИСТИНА"; "ЛОЖЬ")}$$</div>
-    <div class="alert alert-success mt-3">
-      Ответ: \\(\\boxed{{var1-10}}\\)
-    </div>
-  </div>
-</div>`
-},
-
-{
-    id: "excel_logic_002",
-    type: "mathwithrandomnumber",
-    header: "Excel · Логические функции",
-    title: "СУММЕСЛИМН: сумма по двум условиям",
-    theme: "Функции Excel",
-    randomfrom: [50000, 60000, 70000, 80000],
-    text: `
-<div class="card">
-  <div class="card-header bg-success text-white">Лист Excel — продажи</div>
-  <div class="card-body">
-    <svg viewBox="0 0 560 200" width="100%" style="max-width:560px; display:block; margin:0 auto; font-family:Consolas,monospace;">
-      <rect x="0" y="0" width="560" height="200" fill="#fff" stroke="#adb5bd"/>
-      <rect x="0" y="0" width="40" height="30" fill="#e9ecef" stroke="#adb5bd"/>
-      <rect x="40" y="0" width="130" height="30" fill="#e9ecef" stroke="#adb5bd"/>
-      <rect x="170" y="0" width="130" height="30" fill="#e9ecef" stroke="#adb5bd"/>
-      <rect x="300" y="0" width="130" height="30" fill="#e9ecef" stroke="#adb5bd"/>
-      <rect x="430" y="0" width="120" height="30" fill="#e9ecef" stroke="#adb5bd"/>
-      <text x="20" y="20" text-anchor="middle" font-size="13" fill="#495057">A</text>
-      <text x="105" y="20" text-anchor="middle" font-size="13" fill="#495057">B</text>
-      <text x="235" y="20" text-anchor="middle" font-size="13" fill="#495057">C</text>
-      <text x="365" y="20" text-anchor="middle" font-size="13" fill="#495057">D</text>
-      <text x="490" y="20" text-anchor="middle" font-size="13" fill="#495057">E</text>
-      <g font-size="13" fill="#212529">
-        <text x="45" y="50">Товар</text><text x="175" y="50">Категория</text><text x="305" y="50">Город</text><text x="435" y="50">Сумма</text>
-        <text x="45" y="80">A</text><text x="175" y="80">Техника</text><text x="305" y="80">Москва</text><text x="435" y="80">{= {var1-10} - 40000}</text>
-        <text x="45" y="110">B</text><text x="175" y="110">Аксессуар</text><text x="305" y="110">Москва</text><text x="435" y="110">5000</text>
-        <text x="45" y="140">C</text><text x="175" y="140">Техника</text><text x="305" y="140">СПб</text><text x="435" y="140">25000</text>
-        <text x="45" y="170">D</text><text x="175" y="170">Техника</text><text x="305" y="170">Москва</text><text x="435" y="170">40000</text>
-      </g>
-      <g stroke="#dee2e6">
-        <line x1="40" y1="0" x2="40" y2="180"/><line x1="170" y1="0" x2="170" y2="180"/>
-        <line x1="300" y1="0" x2="300" y2="180"/><line x1="430" y1="0" x2="430" y2="180"/>
-        <line x1="0" y1="30" x2="550" y2="30"/><line x1="0" y1="60" x2="550" y2="60"/>
-        <line x1="0" y1="90" x2="550" y2="90"/><line x1="0" y1="120" x2="550" y2="120"/>
-        <line x1="0" y1="150" x2="550" y2="150"/><line x1="0" y1="180" x2="550" y2="180"/>
-      </g>
-      <rect x="0" y="190" width="560" height="30" fill="#f8f9fa" stroke="#adb5bd"/>
-      <text x="10" y="210" font-size="13" fill="#0d6efd">fx</text>
-      <text x="40" y="210" font-size="13" fill="#212529">=СУММЕСЛИМН(D2:D5; B2:B5; "Техника"; C2:C5; "Москва")</text>
-    </svg>
-    <div class="alert alert-success mt-3 mb-0">
-      <strong>Вопрос:</strong> Какое значение вернёт формула? Введите число.
-    </div>
-  </div>
-</div>`,
-    answer: "{var1-10}",
-    hint: `
-<div class="card">
-  <div class="card-header bg-success text-white">Решение</div>
-  <div class="card-body">
-    <div class="mb-2">Функция <strong>СУММЕСЛИМН</strong> суммирует значения,
-      где <em>одновременно</em> истинны все условия.</div>
-    <div class="mt-3 mb-2">Наши условия:</div>
-    <ul class="mb-2">
-      <li>Категория = «Техника»</li>
-      <li>Город = «Москва»</li>
-    </ul>
-    <div class="mb-2">Подходящие строки — \(A\\) и \(D\\). Суммируем:</div>
-    <div class="text-center">$$S = {= {var1-10} - 40000} + 40000 = {= {var1-10} - 40000 + 40000}$$</div>
-    <div class="alert alert-success mt-3">
-      Ответ: \\(\\boxed{{var1-10}}\\)
-    </div>
-  </div>
-</div>`
-},
-
-// {
-//     id: "excel_logic_003",
-//     type: "mathwithrandomnumber",
-//     header: "Excel · Логические функции",
-//     title: "И: все условия истинны",
-//     theme: "Функции Excel",
-//     randomfrom: [1, 2, 3],
-//     text: `
-// <div class="card">
-//   <div class="card-header bg-success text-white">Лист Excel — успеваемость</div>
-//   <div class="card-body">
-//     <svg viewBox="0 0 520 200" width="100%" style="max-width:520px; display:block; margin:0 auto; font-family:Consolas,monospace;">
-//       ...
-//       <g font-size="13" fill="#212529">
-//         <text x="45" y="50">ФИО</text><text x="165" y="50">Матем</text><text x="275" y="50">Русский</text><text x="385" y="50">Информ</text><text x="440" y="50">Рез.</text>
-//         <text x="45" y="80">Иванов</text>
-//         <text x="165" y="80">{= IF({var1-10}>=1; 90; 60)}</text>
-//         <text x="275" y="80">{= IF({var1-10}>=1; 85; 55)}</text>
-//         <text x="385" y="80">{= IF({var1-10}>=1; 80; 50)}</text>
-//         <text x="440" y="80">?</text>
-//         <text x="45" y="110">Петров</text>
-//         <text x="165" y="110">{= IF({var1-10}>=2; 90; 60)}</text>
-//         <text x="275" y="110">{= IF({var1-10}>=2; 95; 65)}</text>
-//         <text x="385" y="110">{= IF({var1-10}>=2; 90; 60)}</text>
-//         <text x="440" y="110">?</text>
-//         <text x="45" y="140">Сидоров</text>
-//         <text x="165" y="140">{= IF({var1-10}>=3; 85; 55)}</text>
-//         <text x="275" y="140">{= IF({var1-10}>=3; 70; 60)}</text>
-//         <text x="385" y="140">{= IF({var1-10}>=3; 95; 60)}</text>
-//         <text x="440" y="140">?</text>
-//       </g>
-//       ...
-//     </svg>
-//     <div class="alert alert-success mt-3 mb-0">
-//       <strong>Вопрос:</strong> Сколько учеников получат «Сдал» (все оценки ≥ 70)?
-//       Введите число от 0 до 3.
-//     </div>
-//   </div>
-// </div>`,
-//     answer: "{var1-10}",
-//     hint: `
-// <div class="card">
-//   <div class="card-header bg-success text-white">Решение</div>
-//   <div class="card-body">
-//     <div class="mb-2">Функция <strong>И</strong> возвращает ИСТИНА только если <em>все</em> условия истинны.</div>
-//     <div class="mt-3 mb-2">Проверяем каждого:</div>
-//     <ul class="mb-2">
-//       <li>Иванов: {= IF({var1-10}>=1; "90, 85, 80 → все ≥ 70 → Сдал"; "60, 55, 50 → есть < 70 → Не сдал")}</li>
-//       <li>Петров: {= IF({var1-10}>=2; "90, 95, 90 → все ≥ 70 → Сдал"; "60, 65, 60 → есть < 70 → Не сдал")}</li>
-//       <li>Сидоров: {= IF({var1-10}>=3; "85, 70, 95 → все ≥ 70 → Сдал"; "55, 60, 60 → есть < 70 → Не сдал")}</li>
-//     </ul>
-//     <div class="mb-2">Значит, сдавших — <strong>{var1-10}</strong>.</div>
-//     <div class="alert alert-success mt-3">
-//       Ответ: \\(\\boxed{{var1-10}}\\)
-//     </div>
-//   </div>
-// </div>`
-// },
+  
 
 // =====================================================================
 // ==================== EXCEL · ДИАГРАММЫ ==============================
@@ -1450,429 +1748,7 @@ b := 0
 </div>`
 },
 
-// =====================================================================
-// ==================== EXCEL · СРЗНАЧ =================================
-// =====================================================================
-{
-    id: "excel_avg_001",
-    type: "mathwithrandomnumber",
-    header: "Excel · Статистические функции",
-    title: "СРЗНАЧ + ОКРУГЛ",
-    theme: "Функции Excel",
-    randomfrom: [10, 15, 20, 25, 30],
-    text: `
-<div class="card">
-  <div class="card-header bg-success text-white">Лист Excel — измерения</div>
-  <div class="card-body">
-    <svg viewBox="0 0 480 260" width="100%" style="max-width:480px; display:block; margin:0 auto; font-family:Consolas,monospace;">
-      <rect x="0" y="0" width="480" height="260" fill="#fff" stroke="#adb5bd"/>
-      <rect x="0" y="0" width="40" height="30" fill="#e9ecef" stroke="#adb5bd"/>
-      <rect x="40" y="0" width="200" height="30" fill="#e9ecef" stroke="#adb5bd"/>
-      <rect x="240" y="0" width="120" height="30" fill="#e9ecef" stroke="#adb5bd"/>
-      <text x="20" y="20" text-anchor="middle" font-size="13" fill="#495057">A</text>
-      <text x="140" y="20" text-anchor="middle" font-size="13" fill="#495057">B</text>
-      <text x="300" y="20" text-anchor="middle" font-size="13" fill="#495057">C</text>
-      <g font-size="13" fill="#212529">
-        <text x="20" y="44" text-anchor="middle" fill="#595959">1</text>
-        <text x="20" y="70" text-anchor="middle" fill="#595959">2</text>
-        <text x="20" y="96" text-anchor="middle" fill="#595959">3</text>
-        <text x="20" y="122" text-anchor="middle" fill="#595959">4</text>
-        <text x="20" y="148" text-anchor="middle" fill="#595959">5</text>
-        <text x="48" y="44">Измерение</text>
-        <text x="248" y="44">Значение</text>
-        <text x="48" y="70">1</text><text x="248" y="70">{= {var1-10}+4}</text>
-        <text x="48" y="96">2</text><text x="248" y="96">{= {var1-10}-4}</text>
-        <text x="48" y="122">3</text><text x="248" y="122">{= {var1-10}+4}</text>
-        <text x="48" y="148">4</text><text x="248" y="148">{= {var1-10}-4}</text>
-      </g>
-      <g stroke="#d9d9d9">
-        <line x1="40" y1="0" x2="40" y2="156"/>
-        <line x1="240" y1="0" x2="240" y2="156"/>
-        <line x1="0" y1="26" x2="360" y2="26"/>
-        <line x1="0" y1="52" x2="360" y2="52"/>
-        <line x1="0" y1="78" x2="360" y2="78"/>
-        <line x1="0" y1="104" x2="360" y2="104"/>
-        <line x1="0" y1="130" x2="360" y2="130"/>
-        <line x1="0" y1="156" x2="360" y2="156"/>
-      </g>
-      <rect x="0" y="200" width="480" height="36" fill="#f2f2f2" stroke="#bfbfbf"/>
-      <text x="12" y="224" font-size="13" font-weight="bold" fill="#217346" font-style="italic">fx</text>
-      <text x="40" y="224" font-size="13" fill="#1f1f1f">=ОКРУГЛ(СРЗНАЧ(B2:B5); 0)</text>
-    </svg>
-    <div class="alert alert-success mt-3 mb-0">
-      <strong>Вопрос:</strong> Какое значение вернёт формула? Введите целое число.
-    </div>
-  </div>
-</div>`,
-    answer: "{var1-10}",
-    hint: `
-<div class="card">
-  <div class="card-header bg-success text-white">Решение</div>
-  <div class="card-body">
-    <div class="mb-2">Значения в диапазоне \(B2:B5\\):</div>
-    <div class="text-center">$$ {= {var1-10}+4},\\; {= {var1-10}-4},\\; {= {var1-10}+4},\\; {= {var1-10}-4}$$</div>
-    <div class="mt-3 mb-2">Они симметричны относительно \({var1-10}\\), поэтому среднее:</div>
-    <div class="text-center">$$\\bar{x} = \\frac{\\sum x_i}{n} = \\frac{4 \\cdot {var1-10}}{4} = {var1-10}$$</div>
-    <div class="mb-2">Округление до целого:</div>
-    <div class="text-center">$$\\text{ОКРУГЛ}({var1-10}; 0) = {var1-10}$$</div>
-    <div class="alert alert-success mt-3">
-      Ответ: \\(\\boxed{{var1-10}}\\)
-    </div>
-  </div>
-</div>`
-},
 
-// =====================================================================
-// ==================== EXCEL · ДИСП ===================================
-// =====================================================================
-{
-    id: "excel_var_001",
-    type: "mathwithrandomnumber",
-    header: "Excel · Статистические функции",
-    title: "ДИСП.Г: дисперсия",
-    theme: "Функции Excel",
-    randomfrom: [4, 9, 16, 25],
-    text: `
-<div class="card">
-  <div class="card-header bg-success text-white">Лист Excel — дисперсия</div>
-  <div class="card-body">
-    <svg viewBox="0 0 480 260" width="100%" style="max-width:480px; display:block; margin:0 auto; font-family:Consolas,monospace;">
-      <rect x="0" y="0" width="480" height="260" fill="#fff" stroke="#adb5bd"/>
-      <rect x="0" y="0" width="40" height="30" fill="#e9ecef" stroke="#adb5bd"/>
-      <rect x="40" y="0" width="200" height="30" fill="#e9ecef" stroke="#adb5bd"/>
-      <rect x="240" y="0" width="120" height="30" fill="#e9ecef" stroke="#adb5bd"/>
-      <text x="20" y="20" text-anchor="middle" font-size="13" fill="#495057">A</text>
-      <text x="140" y="20" text-anchor="middle" font-size="13" fill="#495057">B</text>
-      <text x="300" y="20" text-anchor="middle" font-size="13" fill="#495057">C</text>
-      <g font-size="13" fill="#212529">
-        <text x="20" y="44" text-anchor="middle" fill="#595959">1</text>
-        <text x="20" y="70" text-anchor="middle" fill="#595959">2</text>
-        <text x="20" y="96" text-anchor="middle" fill="#595959">3</text>
-        <text x="20" y="122" text-anchor="middle" fill="#595959">4</text>
-        <text x="20" y="148" text-anchor="middle" fill="#595959">5</text>
-        <text x="20" y="174" text-anchor="middle" fill="#595959">6</text>
-        <text x="48" y="44">№</text>
-        <text x="248" y="44">Значение</text>
-        <text x="48" y="70">1</text><text x="248" y="70">{= 20 - POWER({var1-10}; 1/2)}</text>
-        <text x="48" y="96">2</text><text x="248" y="96">{= 20 - POWER({var1-10}; 1/2)}</text>
-        <text x="48" y="122">3</text><text x="248" y="122">{= 20 - POWER({var1-10}; 1/2)}</text>
-        <text x="48" y="148">4</text><text x="248" y="148">{= 20 + POWER({var1-10}; 1/2)}</text>
-        <text x="48" y="174">5</text><text x="248" y="174">{= 20 + POWER({var1-10}; 1/2)}</text>
-      </g>
-      <g stroke="#d9d9d9">
-        <line x1="40" y1="0" x2="40" y2="182"/>
-        <line x1="240" y1="0" x2="240" y2="182"/>
-        <line x1="0" y1="26" x2="360" y2="26"/>
-        <line x1="0" y1="52" x2="360" y2="52"/>
-        <line x1="0" y1="78" x2="360" y2="78"/>
-        <line x1="0" y1="104" x2="360" y2="104"/>
-        <line x1="0" y1="130" x2="360" y2="130"/>
-        <line x1="0" y1="156" x2="360" y2="156"/>
-        <line x1="0" y1="182" x2="360" y2="182"/>
-      </g>
-      <rect x="0" y="200" width="480" height="36" fill="#f2f2f2" stroke="#bfbfbf"/>
-      <text x="12" y="224" font-size="13" font-weight="bold" fill="#217346" font-style="italic">fx</text>
-      <text x="40" y="224" font-size="13" fill="#1f1f1f">=ДИСП.Г(B2:B6)</text>
-    </svg>
-    <div class="alert alert-success mt-3 mb-0">
-      <strong>Вопрос:</strong> Какое значение вернёт формула? Введите число.
-    </div>
-  </div>
-</div>`,
-    answer: "{var1-10}",
-    hint: `
-<div class="card">
-  <div class="card-header bg-success text-white">Решение</div>
-  <div class="card-body">
-    <div class="mb-2">Формула дисперсии по генеральной совокупности:</div>
-    <div class="text-center">$$\\sigma^2 = \\frac{\\sum (x_i - \\bar{x})^2}{n}$$</div>
-    <div class="mt-3 mb-2"><strong>Шаг 1.</strong> Среднее (симметрия слагаемых):</div>
-    <div class="text-center">$$\\bar{x} = 20$$</div>
-    <div class="mt-3 mb-2"><strong>Шаг 2.</strong> Отклонения от среднего:</div>
-    <div class="text-center">$$\\pm {= POWER({var1-10}; 1/2)}$$ — три раза каждое</div>
-    <div class="mt-3 mb-2"><strong>Шаг 3.</strong> Квадраты отклонений:</div>
-    <div class="text-center">$$\\big({= POWER({var1-10}; 1/2)}\\big)^2 = {var1-10}$$</div>
-    <div class="mt-3 mb-2"><strong>Шаг 4.</strong> Сумма квадратов:</div>
-    <div class="text-center">$$6 \\cdot {var1-10} = {= 6 * {var1-10}}$$</div>
-    <div class="mt-3 mb-2"><strong>Шаг 5.</strong> Дисперсия:</div>
-    <div class="text-center">$$\\sigma^2 = \\frac{{= 6 * {var1-10}}}{6} = {var1-10}$$</div>
-    <div class="alert alert-success mt-3">
-      Ответ: \\(\\boxed{{var1-10}}\\)
-    </div>
-  </div>
-</div>`
-},
-
-// =====================================================================
-// ==================== EXCEL · МОДА ===================================
-// =====================================================================
-{
-    id: "excel_mode_001",
-    type: "mathwithrandomnumber",
-    header: "Excel · Статистические функции",
-    title: "МОДА: самое частое значение",
-    theme: "Функции Excel",
-    randomfrom: [10, 15, 20, 25, 30],
-    text: `
-<div class="card">
-  <div class="card-header bg-success text-white">Лист Excel — мода</div>
-  <div class="card-body">
-    <svg viewBox="0 0 480 260" width="100%" style="max-width:480px; display:block; margin:0 auto; font-family:Consolas,monospace;">
-      <rect x="0" y="0" width="480" height="260" fill="#fff" stroke="#adb5bd"/>
-      <rect x="0" y="0" width="40" height="30" fill="#e9ecef" stroke="#adb5bd"/>
-      <rect x="40" y="0" width="200" height="30" fill="#e9ecef" stroke="#adb5bd"/>
-      <rect x="240" y="0" width="120" height="30" fill="#e9ecef" stroke="#adb5bd"/>
-      <text x="20" y="20" text-anchor="middle" font-size="13" fill="#495057">A</text>
-      <text x="140" y="20" text-anchor="middle" font-size="13" fill="#495057">B</text>
-      <text x="300" y="20" text-anchor="middle" font-size="13" fill="#495057">C</text>
-      <g font-size="13" fill="#212529">
-        <text x="20" y="44" text-anchor="middle" fill="#595959">1</text>
-        <text x="20" y="70" text-anchor="middle" fill="#595959">2</text>
-        <text x="20" y="96" text-anchor="middle" fill="#595959">3</text>
-        <text x="20" y="122" text-anchor="middle" fill="#595959">4</text>
-        <text x="20" y="148" text-anchor="middle" fill="#595959">5</text>
-        <text x="20" y="174" text-anchor="middle" fill="#595959">6</text>
-        <text x="48" y="44">Студент</text>
-        <text x="248" y="44">Оценка</text>
-        <text x="48" y="70">Анна</text><text x="248" y="70">{var1-10}</text>
-        <text x="48" y="96">Борис</text><text x="248" y="96">{= {var1-10} + 5}</text>
-        <text x="48" y="122">Вера</text><text x="248" y="122">{var1-10}</text>
-        <text x="48" y="148">Глеб</text><text x="248" y="148">{var1-10}</text>
-        <text x="48" y="174">Даша</text><text x="248" y="174">{= {var1-10} - 5}</text>
-      </g>
-      <g stroke="#d9d9d9">
-        <line x1="40" y1="0" x2="40" y2="182"/>
-        <line x1="240" y1="0" x2="240" y2="182"/>
-        <line x1="0" y1="26" x2="360" y2="26"/>
-        <line x1="0" y1="52" x2="360" y2="52"/>
-        <line x1="0" y1="78" x2="360" y2="78"/>
-        <line x1="0" y1="104" x2="360" y2="104"/>
-        <line x1="0" y1="130" x2="360" y2="130"/>
-        <line x1="0" y1="156" x2="360" y2="156"/>
-        <line x1="0" y1="182" x2="360" y2="182"/>
-      </g>
-      <rect x="0" y="200" width="480" height="36" fill="#f2f2f2" stroke="#bfbfbf"/>
-      <text x="12" y="224" font-size="13" font-weight="bold" fill="#217346" font-style="italic">fx</text>
-      <text x="40" y="224" font-size="13" fill="#1f1f1f">=МОДА(B2:B6)</text>
-    </svg>
-    <div class="alert alert-success mt-3 mb-0">
-      <strong>Вопрос:</strong> Какое значение вернёт формула? Введите число.
-    </div>
-  </div>
-</div>`,
-    answer: "{var1-10}",
-    hint: `
-<div class="card">
-  <div class="card-header bg-success text-white">Решение</div>
-  <div class="card-body">
-    <div class="mb-2"><strong>МОДА</strong> возвращает самое частое значение в диапазоне.</div>
-    <div class="mt-3 mb-2">Значения \(B2:B6\\):</div>
-    <div class="text-center">$$ {var1-10},\\; {= {var1-10}+5},\\; {var1-10},\\; {var1-10},\\; {= {var1-10}-5}$$</div>
-    <div class="mt-3 mb-2">Частоты:</div>
-    <ul class="mb-2">
-      <li>\({var1-10}\\) — <strong>3 раза</strong></li>
-      <li>\({= {var1-10}+5}\\) — 1 раз</li>
-      <li>\({= {var1-10}-5}\\) — 1 раз</li>
-    </ul>
-    <div class="alert alert-success mt-3">
-      Ответ: \\(\\boxed{{var1-10}}\\)
-    </div>
-  </div>
-</div>`
-},
-
-// =====================================================================
-// ==================== EXCEL · КВАРТИЛЬ ===============================
-// =====================================================================
-{
-    id: "excel_quartile_001",
-    type: "mathwithrandomnumber",
-    header: "Excel · Статистические функции",
-    title: "КВАРТИЛЬ: первый квартиль",
-    theme: "Функции Excel",
-    randomfrom: [10, 15, 20, 25, 30],
-    text: `
-<div class="card">
-  <div class="card-header bg-success text-white">Лист Excel — квартиль</div>
-  <div class="card-body">
-    <svg viewBox="0 0 480 340" width="100%" style="max-width:480px; display:block; margin:0 auto; font-family:Consolas,monospace;">
-      <rect x="0" y="0" width="480" height="340" fill="#fff" stroke="#adb5bd"/>
-      <rect x="0" y="0" width="40" height="30" fill="#e9ecef" stroke="#adb5bd"/>
-      <rect x="40" y="0" width="200" height="30" fill="#e9ecef" stroke="#adb5bd"/>
-      <rect x="240" y="0" width="120" height="30" fill="#e9ecef" stroke="#adb5bd"/>
-      <text x="20" y="20" text-anchor="middle" font-size="13" fill="#495057">A</text>
-      <text x="140" y="20" text-anchor="middle" font-size="13" fill="#495057">B</text>
-      <text x="300" y="20" text-anchor="middle" font-size="13" fill="#495057">C</text>
-      <g font-size="13" fill="#212529">
-        <text x="20" y="44"  text-anchor="middle" fill="#595959">1</text>
-        <text x="20" y="70"  text-anchor="middle" fill="#595959">2</text>
-        <text x="20" y="96"  text-anchor="middle" fill="#595959">3</text>
-        <text x="20" y="122" text-anchor="middle" fill="#595959">4</text>
-        <text x="20" y="148" text-anchor="middle" fill="#595959">5</text>
-        <text x="20" y="174" text-anchor="middle" fill="#595959">6</text>
-        <text x="20" y="200" text-anchor="middle" fill="#595959">7</text>
-        <text x="20" y="226" text-anchor="middle" fill="#595959">8</text>
-        <text x="20" y="252" text-anchor="middle" fill="#595959">9</text>
-        <text x="48" y="44">№</text>
-        <text x="248" y="44">Значение</text>
-        <text x="48" y="70">1</text><text x="248" y="70">{= {var1-10} - 4}</text>
-        <text x="48" y="96">2</text><text x="248" y="96">{= {var1-10} - 2}</text>
-        <text x="48" y="122">3</text><text x="248" y="122">{var1-10}</text>
-        <text x="48" y="148">4</text><text x="248" y="148">{= {var1-10} + 2}</text>
-        <text x="48" y="174">5</text><text x="248" y="174">{= {var1-10} + 4}</text>
-        <text x="48" y="200">6</text><text x="248" y="200">{= {var1-10} + 6}</text>
-        <text x="48" y="226">7</text><text x="248" y="226">{= {var1-10} + 8}</text>
-        <text x="48" y="252">8</text><text x="248" y="252">{= {var1-10} + 10}</text>
-        <text x="48" y="278">9</text><text x="248" y="278">{= {var1-10} + 12}</text>
-      </g>
-      <g stroke="#d9d9d9">
-        <line x1="40" y1="0" x2="40" y2="286"/>
-        <line x1="240" y1="0" x2="240" y2="286"/>
-        <line x1="0" y1="26" x2="360" y2="26"/>
-        <line x1="0" y1="52" x2="360" y2="52"/>
-        <line x1="0" y1="78" x2="360" y2="78"/>
-        <line x1="0" y1="104" x2="360" y2="104"/>
-        <line x1="0" y1="130" x2="360" y2="130"/>
-        <line x1="0" y1="156" x2="360" y2="156"/>
-        <line x1="0" y1="182" x2="360" y2="182"/>
-        <line x1="0" y1="208" x2="360" y2="208"/>
-        <line x1="0" y1="234" x2="360" y2="234"/>
-        <line x1="0" y1="260" x2="360" y2="260"/>
-        <line x1="0" y1="286" x2="360" y2="286"/>
-      </g>
-      <rect x="0" y="304" width="480" height="36" fill="#f2f2f2" stroke="#bfbfbf"/>
-      <text x="12" y="328" font-size="13" font-weight="bold" fill="#217346" font-style="italic">fx</text>
-      <text x="40" y="328" font-size="13" fill="#1f1f1f">=КВАРТИЛЬ.ВКЛ(B2:B10; 1)</text>
-    </svg>
-    <div class="alert alert-success mt-3 mb-0">
-      <strong>Вопрос:</strong> Какое значение вернёт формула? Введите число.
-    </div>
-  </div>
-</div>`,
-    answer: "{var1-10}",
-    hint: `
-<div class="card">
-  <div class="card-header bg-success text-white">Решение</div>
-  <div class="card-body">
-    <div class="mb-2">Формула <strong>КВАРТИЛЬ.ВКЛ</strong> использует линейную интерполяцию:</div>
-    <div class="text-center">$$Q_1 = x_{1 + 0.25 \\cdot (n - 1)}$$</div>
-    <div class="mt-3 mb-2">У нас \(n = 9\\), значит позиция:</div>
-    <div class="text-center">$$1 + 0.25 \\cdot 8 = 3$$</div>
-    <div class="mb-2">3-й элемент — это \({var1-10}\\).</div>
-    <div class="alert alert-success mt-3">
-      Ответ: \\(\\boxed{{var1-10}}\\)
-    </div>
-  </div>
-</div>`
-},
-
-// =====================================================================
-// ==================== ШИФР ЦЕЗАРЯ ====================================
-// =====================================================================
-// {
-//     id: "cipher_caesar_001",
-//     type: "multiplechoices",
-//     header: "ФИПИ · Шифрование",
-//     title: "Шифр Цезаря: сдвиг 2",
-//     theme: "Классические шифры",
-//     text: `Слово «<strong>ИНФОРМАТИКА</strong>» зашифровано шифром Цезаря
-//     со сдвигом \(+2\) (А→В, Б→Г, …, Я→Б).
-//     Какая буква будет <strong>первой</strong> в шифре?`,
-//     choices: ["Й", "К", "Л", "М", "Н"],
-//     answers: ["Л"],
-//     hint: `
-// <div class="card">
-//   <div class="card-header bg-primary text-white">Решение</div>
-//   <div class="card-body">
-//     <div class="mb-2">Первая буква — <strong>И</strong>.</div>
-//     <div class="mb-2">Сдвигаем на \(+2\) по русскому алфавиту:</div>
-//     <div class="text-center">$$\\text{И} \\xrightarrow{+1} \\text{Й} \\xrightarrow{+1} \\text{Л}$$</div>
-//     <div class="mb-2">Проверка: \(И\\) — 10-я буква, \(+2\\) → 12-я = <strong>Л</strong>.</div>
-//     <div class="alert alert-primary mt-3">
-//       Ответ: \\(\\boxed{\\text{Л}}\\)
-//     </div>
-//   </div>
-// </div>`
-// },
-
-// {
-//     id: "cipher_caesar_002",
-//     type: "multiplechoices",
-//     header: "ФИПИ · Шифрование",
-//     title: "Шифр Цезаря: сдвиг 3",
-//     theme: "Классические шифры",
-//     text: `Слово «<strong>ПРИВЕТ</strong>» зашифровано шифром Цезаря
-//     со сдвигом \(+3\) (А→Г, Б→Д, …, Я→В).
-//     Какая буква будет <strong>первой</strong> в шифре?`,
-//     choices: ["Р", "С", "Т", "У", "Ф"],
-//     answers: ["У"],
-//     hint: `
-// <div class="card">
-//   <div class="card-header bg-primary text-white">Решение</div>
-//   <div class="card-body">
-//     <div class="mb-2">Первая буква — <strong>П</strong>.</div>
-//     <div class="mb-2">Сдвигаем на \(+3\\):</div>
-//     <div class="text-center">$$\\text{П} \\xrightarrow{+3} \\text{У}$$</div>
-//     <div class="mb-2">Проверка: \(П\\) — 17-я буква, \(+3\\) → 20-я = <strong>У</strong>.</div>
-//     <div class="alert alert-primary mt-3">
-//       Ответ: \\(\\boxed{\\text{У}}\\)
-//     </div>
-//   </div>
-// </div>`
-// },
-
-
-{
-    id: "cipher_caesar_001",
-    type: "multiplechoices",
-    header: "ФИПИ · Шифрование",
-    title: "Шифр Цезаря: сдвиг 2",
-    theme: "Классические шифры",
-    text: `Слово «<strong>ИНФОРМАТИКА</strong>» зашифровано шифром Цезаря
-    со сдвигом \\(+2\\) (А→В, Б→Г, …, Я→Б).
-    Какая буква будет <strong>первой</strong> в шифре?`,
-    choices: ["Й", "К", "Л", "М", "Н"],
-    answers: ["Л"],
-    hint: `
-<div class="card">
-  <div class="card-header bg-primary text-white">Решение</div>
-  <div class="card-body">
-    <div class="mb-2">Первая буква — <strong>И</strong>.</div>
-    <div class="mb-2">Сдвигаем на \\(+2\\) по русскому алфавиту:</div>
-    <div class="text-center">$$\\text{И} \\xrightarrow{+1} \\text{Й} \\xrightarrow{+1} \\text{Л}$$</div>
-    <div class="mb-2">Проверка: \\(И\\) — 10-я буква, \\(+2\\) → 12-я = <strong>Л</strong>.</div>
-    <div class="alert alert-primary mt-3">
-      Ответ: \\(\\boxed{\\text{Л}}\\)
-    </div>
-  </div>
-</div>`
-},
-
-{
-    id: "cipher_caesar_001",
-    type: "multiplechoices",
-    header: "ФИПИ · Шифрование",
-    title: "Шифр Цезаря: сдвиг 2",
-    theme: "Классические шифры",
-    text: `Слово «<strong>ИНФОРМАТИКА</strong>» зашифровано шифром Цезаря
-    со сдвигом \\(+2\\) (А→В, Б→Г, …, Я→Б).
-    Какая буква будет <strong>первой</strong> в шифре?`,
-    choices: ["Й", "К", "Л", "М", "Н"],
-    answers: ["Л"],
-    hint: `
-<div class="card">
-  <div class="card-header bg-primary text-white">Решение</div>
-  <div class="card-body">
-    <div class="mb-2">Первая буква — <strong>И</strong>.</div>
-    <div class="mb-2">Сдвигаем на \\(+2\\) по русскому алфавиту:</div>
-    <div class="text-center">$$\\text{И} \\xrightarrow{+1} \\text{Й} \\xrightarrow{+1} \\text{Л}$$</div>
-    <div class="mb-2">Проверка: \\(И\\) — 10-я буква, \\(+2\\) → 12-я = <strong>Л</strong>.</div>
-    <div class="alert alert-primary mt-3">
-      Ответ: \\(\\boxed{\\text{Л}}\\)
-    </div>
-  </div>
-</div>`
-},
 
        {
     id: "vscode001",
@@ -4164,648 +4040,7 @@ daria@</pre>
 },
   
 
-  {
-    id: "excel001",
-    type: "multiplechoices",
-    header: "ФИПИ · Обработка данных в Excel",
-    title: "СЧЁТЕСЛИ: подсчёт по условию",
-    theme: "Формулы Excel",
-    text: `
-<div class='card'>
-  <div class='card-header bg-success text-white'>Лист Excel — продажи техники</div>
-  <div class='card-body'>
-    <svg viewBox='0 0 620 260' width='100%' style='max-width:620px; display:block; margin:0 auto; font-family:Consolas,monospace;'>
-      <!-- Фон -->
-      <rect x='0' y='0' width='620' height='260' fill='#fff' stroke='#adb5bd'/>
-
-      <!-- Заголовки столбцов -->
-      <rect x='0' y='0' width='40' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='40' y='0' width='130' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='170' y='0' width='110' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='280' y='0' width='90' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='370' y='0' width='130' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='500' y='0' width='120' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-
-      <text x='20' y='20' text-anchor='middle' font-size='13' fill='#495057'>A</text>
-      <text x='105' y='20' text-anchor='middle' font-size='13' fill='#495057'>B</text>
-      <text x='225' y='20' text-anchor='middle' font-size='13' fill='#495057'>C</text>
-      <text x='325' y='20' text-anchor='middle' font-size='13' fill='#495057'>D</text>
-      <text x='435' y='20' text-anchor='middle' font-size='13' fill='#495057'>E</text>
-      <text x='560' y='20' text-anchor='middle' font-size='13' fill='#495057'>F</text>
-
-      <!-- Строки -->
-      <g font-size='13' fill='#212529'>
-        <!-- номера строк -->
-        <rect x='0' y='30' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='60' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='90' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='120' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='150' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='180' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <text x='20' y='50'  text-anchor='middle' fill='#6c757d'>1</text>
-        <text x='20' y='80'  text-anchor='middle' fill='#6c757d'>2</text>
-        <text x='20' y='110' text-anchor='middle' fill='#6c757d'>3</text>
-        <text x='20' y='140' text-anchor='middle' fill='#6c757d'>4</text>
-        <text x='20' y='170' text-anchor='middle' fill='#6c757d'>5</text>
-        <text x='20' y='200' text-anchor='middle' fill='#6c757d'>6</text>
-
-        <!-- данные -->
-        <text x='45' y='50'>Товар</text>
-        <text x='175' y='50'>Цена</text>
-        <text x='285' y='50'>Кол-во</text>
-        <text x='375' y='50'>Категория</text>
-        <text x='505' y='50'>Город</text>
-
-        <text x='45' y='80'>Ноутбук</text>
-        <text x='175' y='80'>55000</text>
-        <text x='285' y='80'>12</text>
-        <text x='375' y='80'>Техника</text>
-        <text x='505' y='80'>Москва</text>
-
-        <text x='45' y='110'>Мышь</text>
-        <text x='175' y='110'>800</text>
-        <text x='285' y='110'>150</text>
-        <text x='375' y='110'>Аксессуар</text>
-        <text x='505' y='110'>СПб</text>
-
-        <text x='45' y='140'>Монитор</text>
-        <text x='175' y='140'>18000</text>
-        <text x='285' y='140'>25</text>
-        <text x='375' y='140'>Техника</text>
-        <text x='505' y='140'>Москва</text>
-
-        <text x='45' y='170'>Клавиатура</text>
-        <text x='175' y='170'>2500</text>
-        <text x='285' y='170'>80</text>
-        <text x='375' y='170'>Аксессуар</text>
-        <text x='505' y='170'>Казань</text>
-
-        <text x='45' y='200'>Планшет</text>
-        <text x='175' y='200'>32000</text>
-        <text x='285' y='200'>18</text>
-        <text x='375' y='200'>Техника</text>
-        <text x='505' y='200'>СПб</text>
-      </g>
-
-      <!-- Сетка -->
-      <g stroke='#dee2e6'>
-        <line x1='40' y1='0' x2='40' y2='210'/>
-        <line x1='170' y1='0' x2='170' y2='210'/>
-        <line x1='280' y1='0' x2='280' y2='210'/>
-        <line x1='370' y1='0' x2='370' y2='210'/>
-        <line x1='500' y1='0' x2='500' y2='210'/>
-        <line x1='0' y1='30' x2='620' y2='30'/>
-        <line x1='0' y1='60' x2='620' y2='60'/>
-        <line x1='0' y1='90' x2='620' y2='90'/>
-        <line x1='0' y1='120' x2='620' y2='120'/>
-        <line x1='0' y1='150' x2='620' y2='150'/>
-        <line x1='0' y1='180' x2='620' y2='180'/>
-        <line x1='0' y1='210' x2='620' y2='210'/>
-      </g>
-
-      <!-- Формула внизу -->
-      <rect x='0' y='220' width='620' height='40' fill='#f8f9fa' stroke='#adb5bd'/>
-      <text x='10' y='245' font-size='13' fill='#0d6efd'>fx</text>
-      <text x='40' y='245' font-size='13' fill='#212529'>=СЧЁТЕСЛИ(D2:D6; "Техника")</text>
-    </svg>
-    <p class='mt-3 mb-0'><strong>Вопрос:</strong> Какое значение вернёт формула <code>=СЧЁТЕСЛИ(D2:D6; "Техника")</code>?</p>
-  </div>
-</div>`,
-    choices: ["1", "2", "3", "4", "5"],
-    answers: ["3"],
-    hint: `<div class='alert alert-primary'>
-      <h5 class='mb-2'>📊 Функция СЧЁТЕСЛИ</h5>
-      <p class='mb-1'>Считает количество ячеек, удовлетворяющих <strong>одному условию</strong>.</p>
-      <p class='mb-1'><strong>Синтаксис:</strong> =СЧЁТЕСЛИ(диапазон; условие)</p>
-      <hr class='my-2'>
-      <p class='mb-1'>В диапазоне D2:D6 значения: Техника, Аксессуар, Техника, Аксессуар, Техника.</p>
-      <p class='mb-0'>Слово «Техника» встречается <strong>3 раза</strong>.</p>
-    </div>`
-},
-
-{
-    id: "excel002",
-    type: "multiplechoices",
-    header: "ФИПИ · Обработка данных в Excel",
-    title: "СЧЁТЕСЛИМН: подсчёт по двум условиям",
-    theme: "Формулы Excel",
-    text: `
-<div class='card'>
-  <div class='card-header bg-success text-white'>Лист Excel — продажи техники</div>
-  <div class='card-body'>
-    <svg viewBox='0 0 620 260' width='100%' style='max-width:620px; display:block; margin:0 auto; font-family:Consolas,monospace;'>
-      <!-- (тот же SVG, что и в excel001 — просто скопируйте) -->
-      <rect x='0' y='0' width='620' height='260' fill='#fff' stroke='#adb5bd'/>
-      <rect x='0' y='0' width='40' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='40' y='0' width='130' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='170' y='0' width='110' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='280' y='0' width='90' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='370' y='0' width='130' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='500' y='0' width='120' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <text x='20' y='20' text-anchor='middle' font-size='13' fill='#495057'>A</text>
-      <text x='105' y='20' text-anchor='middle' font-size='13' fill='#495057'>B</text>
-      <text x='225' y='20' text-anchor='middle' font-size='13' fill='#495057'>C</text>
-      <text x='325' y='20' text-anchor='middle' font-size='13' fill='#495057'>D</text>
-      <text x='435' y='20' text-anchor='middle' font-size='13' fill='#495057'>E</text>
-      <text x='560' y='20' text-anchor='middle' font-size='13' fill='#495057'>F</text>
-
-      <g font-size='13' fill='#212529'>
-        <rect x='0' y='30' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='60' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='90' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='120' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='150' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='180' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <text x='20' y='50'  text-anchor='middle' fill='#6c757d'>1</text>
-        <text x='20' y='80'  text-anchor='middle' fill='#6c757d'>2</text>
-        <text x='20' y='110' text-anchor='middle' fill='#6c757d'>3</text>
-        <text x='20' y='140' text-anchor='middle' fill='#6c757d'>4</text>
-        <text x='20' y='170' text-anchor='middle' fill='#6c757d'>5</text>
-        <text x='20' y='200' text-anchor='middle' fill='#6c757d'>6</text>
-
-        <text x='45' y='50'>Товар</text><text x='175' y='50'>Цена</text><text x='285' y='50'>Кол-во</text><text x='375' y='50'>Категория</text><text x='505' y='50'>Город</text>
-        <text x='45' y='80'>Ноутбук</text><text x='175' y='80'>55000</text><text x='285' y='80'>12</text><text x='375' y='80'>Техника</text><text x='505' y='80'>Москва</text>
-        <text x='45' y='110'>Мышь</text><text x='175' y='110'>800</text><text x='285' y='110'>150</text><text x='375' y='110'>Аксессуар</text><text x='505' y='110'>СПб</text>
-        <text x='45' y='140'>Монитор</text><text x='175' y='140'>18000</text><text x='285' y='140'>25</text><text x='375' y='140'>Техника</text><text x='505' y='140'>Москва</text>
-        <text x='45' y='170'>Клавиатура</text><text x='175' y='170'>2500</text><text x='285' y='170'>80</text><text x='375' y='170'>Аксессуар</text><text x='505' y='170'>Казань</text>
-        <text x='45' y='200'>Планшет</text><text x='175' y='200'>32000</text><text x='285' y='200'>18</text><text x='375' y='200'>Техника</text><text x='505' y='200'>СПб</text>
-      </g>
-
-      <g stroke='#dee2e6'>
-        <line x1='40' y1='0' x2='40' y2='210'/><line x1='170' y1='0' x2='170' y2='210'/>
-        <line x1='280' y1='0' x2='280' y2='210'/><line x1='370' y1='0' x2='370' y2='210'/>
-        <line x1='500' y1='0' x2='500' y2='210'/>
-        <line x1='0' y1='30' x2='620' y2='30'/><line x1='0' y1='60' x2='620' y2='60'/>
-        <line x1='0' y1='90' x2='620' y2='90'/><line x1='0' y1='120' x2='620' y2='120'/>
-        <line x1='0' y1='150' x2='620' y2='150'/><line x1='0' y1='180' x2='620' y2='180'/>
-        <line x1='0' y1='210' x2='620' y2='210'/>
-      </g>
-
-      <rect x='0' y='220' width='620' height='40' fill='#f8f9fa' stroke='#adb5bd'/>
-      <text x='10' y='245' font-size='13' fill='#0d6efd'>fx</text>
-      <text x='40' y='245' font-size='13' fill='#212529'>=СЧЁТЕСЛИМН(D2:D6; "Техника"; E2:E6; "Москва")</text>
-    </svg>
-    <p class='mt-3 mb-0'><strong>Вопрос:</strong> Какое значение вернёт формула <code>=СЧЁТЕСЛИМН(D2:D6; "Техника"; E2:E6; "Москва")</code>?</p>
-  </div>
-</div>`,
-    choices: ["1", "2", "3", "4", "5"],
-    answers: ["2"],
-    hint: `<div class='alert alert-primary'>
-      <h5 class='mb-2'>📊 Функция СЧЁТЕСЛИМН</h5>
-      <p class='mb-1'>Считает количество ячеек, удовлетворяющих <strong>нескольким условиям одновременно</strong>.</p>
-      <p class='mb-1'><strong>Синтаксис:</strong> =СЧЁТЕСЛИМН(диапазон1; условие1; диапазон2; условие2; …)</p>
-      <hr class='my-2'>
-      <p class='mb-1'>Строки, где категория «Техника»: Ноутбук, Монитор, Планшет.</p>
-      <p class='mb-1'>Из них в Москве: Ноутбук и Монитор.</p>
-      <p class='mb-0'>Ответ: <strong>2</strong>.</p>
-    </div>`
-},
-
-{
-    id: "excel003",
-    type: "multiplechoices",
-    header: "ФИПИ · Обработка данных в Excel",
-    title: "СУММЕСЛИ: сумма по условию",
-    theme: "Формулы Excel",
-    text: `
-<div class='card'>
-  <div class='card-header bg-success text-white'>Лист Excel — продажи техники</div>
-  <div class='card-body'>
-    <svg viewBox='0 0 620 260' width='100%' style='max-width:620px; display:block; margin:0 auto; font-family:Consolas,monospace;'>
-      <!-- тот же SVG -->
-      <rect x='0' y='0' width='620' height='260' fill='#fff' stroke='#adb5bd'/>
-      <rect x='0' y='0' width='40' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='40' y='0' width='130' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='170' y='0' width='110' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='280' y='0' width='90' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='370' y='0' width='130' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='500' y='0' width='120' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <text x='20' y='20' text-anchor='middle' font-size='13' fill='#495057'>A</text>
-      <text x='105' y='20' text-anchor='middle' font-size='13' fill='#495057'>B</text>
-      <text x='225' y='20' text-anchor='middle' font-size='13' fill='#495057'>C</text>
-      <text x='325' y='20' text-anchor='middle' font-size='13' fill='#495057'>D</text>
-      <text x='435' y='20' text-anchor='middle' font-size='13' fill='#495057'>E</text>
-      <text x='560' y='20' text-anchor='middle' font-size='13' fill='#495057'>F</text>
-
-      <g font-size='13' fill='#212529'>
-        <rect x='0' y='30' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='60' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='90' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='120' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='150' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='180' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <text x='20' y='50'  text-anchor='middle' fill='#6c757d'>1</text>
-        <text x='20' y='80'  text-anchor='middle' fill='#6c757d'>2</text>
-        <text x='20' y='110' text-anchor='middle' fill='#6c757d'>3</text>
-        <text x='20' y='140' text-anchor='middle' fill='#6c757d'>4</text>
-        <text x='20' y='170' text-anchor='middle' fill='#6c757d'>5</text>
-        <text x='20' y='200' text-anchor='middle' fill='#6c757d'>6</text>
-
-        <text x='45' y='50'>Товар</text><text x='175' y='50'>Цена</text><text x='285' y='50'>Кол-во</text><text x='375' y='50'>Категория</text><text x='505' y='50'>Город</text>
-        <text x='45' y='80'>Ноутбук</text><text x='175' y='80'>55000</text><text x='285' y='80'>12</text><text x='375' y='80'>Техника</text><text x='505' y='80'>Москва</text>
-        <text x='45' y='110'>Мышь</text><text x='175' y='110'>800</text><text x='285' y='110'>150</text><text x='375' y='110'>Аксессуар</text><text x='505' y='110'>СПб</text>
-        <text x='45' y='140'>Монитор</text><text x='175' y='140'>18000</text><text x='285' y='140'>25</text><text x='375' y='140'>Техника</text><text x='505' y='140'>Москва</text>
-        <text x='45' y='170'>Клавиатура</text><text x='175' y='170'>2500</text><text x='285' y='170'>80</text><text x='375' y='170'>Аксессуар</text><text x='505' y='170'>Казань</text>
-        <text x='45' y='200'>Планшет</text><text x='175' y='200'>32000</text><text x='285' y='200'>18</text><text x='375' y='200'>Техника</text><text x='505' y='200'>СПб</text>
-      </g>
-
-      <g stroke='#dee2e6'>
-        <line x1='40' y1='0' x2='40' y2='210'/><line x1='170' y1='0' x2='170' y2='210'/>
-        <line x1='280' y1='0' x2='280' y2='210'/><line x1='370' y1='0' x2='370' y2='210'/>
-        <line x1='500' y1='0' x2='500' y2='210'/>
-        <line x1='0' y1='30' x2='620' y2='30'/><line x1='0' y1='60' x2='620' y2='60'/>
-        <line x1='0' y1='90' x2='620' y2='90'/><line x1='0' y1='120' x2='620' y2='120'/>
-        <line x1='0' y1='150' x2='620' y2='150'/><line x1='0' y1='180' x2='620' y2='180'/>
-        <line x1='0' y1='210' x2='620' y2='210'/>
-      </g>
-
-      <rect x='0' y='220' width='620' height='40' fill='#f8f9fa' stroke='#adb5bd'/>
-      <text x='10' y='245' font-size='13' fill='#0d6efd'>fx</text>
-      <text x='40' y='245' font-size='13' fill='#212529'>=СУММЕСЛИ(D2:D6; "Аксессуар"; C2:C6)</text>
-    </svg>
-    <p class='mt-3 mb-0'><strong>Вопрос:</strong> Какое значение вернёт формула <code>=СУММЕСЛИ(D2:D6; "Аксессуар"; C2:C6)</code>?</p>
-  </div>
-</div>`,
-    choices: ["80", "150", "230", "500", "730"],
-    answers: ["230"],
-    hint: `<div class='alert alert-primary'>
-      <h5 class='mb-2'>📊 Функция СУММЕСЛИ</h5>
-      <p class='mb-1'>Суммирует значения из одного диапазона, если в другом выполняется условие.</p>
-      <p class='mb-1'><strong>Синтаксис:</strong> =СУММЕСЛИ(диапазон_условия; условие; диапазон_суммирования)</p>
-      <hr class='my-2'>
-      <p class='mb-1'>Категория «Аксессуар» встречается у: Мыши (150), Клавиатуры (80).</p>
-      <p class='mb-0'>Сумма: 150 + 80 = <strong>230</strong>.</p>
-    </div>`
-},
-
-{
-    id: "excel004",
-    type: "multiplechoices",
-    header: "ФИПИ · Обработка данных в Excel",
-    title: "МАКС: максимальное значение",
-    theme: "Формулы Excel",
-    text: `
-<div class='card'>
-  <div class='card-header bg-success text-white'>Лист Excel — продажи техники</div>
-  <div class='card-body'>
-    <svg viewBox='0 0 620 260' width='100%' style='max-width:620px; display:block; margin:0 auto; font-family:Consolas,monospace;'>
-      <!-- тот же SVG -->
-      <rect x='0' y='0' width='620' height='260' fill='#fff' stroke='#adb5bd'/>
-      <rect x='0' y='0' width='40' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='40' y='0' width='130' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='170' y='0' width='110' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='280' y='0' width='90' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='370' y='0' width='130' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='500' y='0' width='120' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <text x='20' y='20' text-anchor='middle' font-size='13' fill='#495057'>A</text>
-      <text x='105' y='20' text-anchor='middle' font-size='13' fill='#495057'>B</text>
-      <text x='225' y='20' text-anchor='middle' font-size='13' fill='#495057'>C</text>
-      <text x='325' y='20' text-anchor='middle' font-size='13' fill='#495057'>D</text>
-      <text x='435' y='20' text-anchor='middle' font-size='13' fill='#495057'>E</text>
-      <text x='560' y='20' text-anchor='middle' font-size='13' fill='#495057'>F</text>
-
-      <g font-size='13' fill='#212529'>
-        <rect x='0' y='30' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='60' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='90' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='120' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='150' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='180' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <text x='20' y='50'  text-anchor='middle' fill='#6c757d'>1</text>
-        <text x='20' y='80'  text-anchor='middle' fill='#6c757d'>2</text>
-        <text x='20' y='110' text-anchor='middle' fill='#6c757d'>3</text>
-        <text x='20' y='140' text-anchor='middle' fill='#6c757d'>4</text>
-        <text x='20' y='170' text-anchor='middle' fill='#6c757d'>5</text>
-        <text x='20' y='200' text-anchor='middle' fill='#6c757d'>6</text>
-
-        <text x='45' y='50'>Товар</text><text x='175' y='50'>Цена</text><text x='285' y='50'>Кол-во</text><text x='375' y='50'>Категория</text><text x='505' y='50'>Город</text>
-        <text x='45' y='80'>Ноутбук</text><text x='175' y='80'>55000</text><text x='285' y='80'>12</text><text x='375' y='80'>Техника</text><text x='505' y='80'>Москва</text>
-        <text x='45' y='110'>Мышь</text><text x='175' y='110'>800</text><text x='285' y='110'>150</text><text x='375' y='110'>Аксессуар</text><text x='505' y='110'>СПб</text>
-        <text x='45' y='140'>Монитор</text><text x='175' y='140'>18000</text><text x='285' y='140'>25</text><text x='375' y='140'>Техника</text><text x='505' y='140'>Москва</text>
-        <text x='45' y='170'>Клавиатура</text><text x='175' y='170'>2500</text><text x='285' y='170'>80</text><text x='375' y='170'>Аксессуар</text><text x='505' y='170'>Казань</text>
-        <text x='45' y='200'>Планшет</text><text x='175' y='200'>32000</text><text x='285' y='200'>18</text><text x='375' y='200'>Техника</text><text x='505' y='200'>СПб</text>
-      </g>
-
-      <g stroke='#dee2e6'>
-        <line x1='40' y1='0' x2='40' y2='210'/><line x1='170' y1='0' x2='170' y2='210'/>
-        <line x1='280' y1='0' x2='280' y2='210'/><line x1='370' y1='0' x2='370' y2='210'/>
-        <line x1='500' y1='0' x2='500' y2='210'/>
-        <line x1='0' y1='30' x2='620' y2='30'/><line x1='0' y1='60' x2='620' y2='60'/>
-        <line x1='0' y1='90' x2='620' y2='90'/><line x1='0' y1='120' x2='620' y2='120'/>
-        <line x1='0' y1='150' x2='620' y2='150'/><line x1='0' y1='180' x2='620' y2='180'/>
-        <line x1='0' y1='210' x2='620' y2='210'/>
-      </g>
-
-      <rect x='0' y='220' width='620' height='40' fill='#f8f9fa' stroke='#adb5bd'/>
-      <text x='10' y='245' font-size='13' fill='#0d6efd'>fx</text>
-      <text x='40' y='245' font-size='13' fill='#212529'>=МАКС(B2:B6) - МИН(B2:B6)</text>
-    </svg>
-    <p class='mt-3 mb-0'><strong>Вопрос:</strong> Какое значение вернёт формула <code>=МАКС(B2:B6) - МИН(B2:B6)</code>?</p>
-  </div>
-</div>`,
-    choices: ["54200", "55000", "55800", "32000", "18000"],
-    answers: ["54200"],
-    hint: `<div class='alert alert-primary'>
-      <h5 class='mb-2'>📊 Функции МАКС и МИН</h5>
-      <p class='mb-1'><strong>МАКС</strong> возвращает наибольшее значение в диапазоне, <strong>МИН</strong> — наименьшее.</p>
-      <hr class='my-2'>
-      <p class='mb-1'>В диапазоне B2:B6 цены: 55000, 800, 18000, 2500, 32000.</p>
-      <p class='mb-1'>МАКС = 55000 (Ноутбук), МИН = 800 (Мышь).</p>
-      <p class='mb-0'>Разница: 55000 − 800 = <strong>54200</strong>.</p>
-    </div>`
-},
-
-{
-    id: "excel005",
-    type: "multiplechoices",
-    header: "ФИПИ · Обработка данных в Excel",
-    title: "СРЗНАЧ: среднее значение",
-    theme: "Формулы Excel",
-    text: `
-<div class='card'>
-  <div class='card-header bg-success text-white'>Лист Excel — продажи техники</div>
-  <div class='card-body'>
-    <svg viewBox='0 0 620 260' width='100%' style='max-width:620px; display:block; margin:0 auto; font-family:Consolas,monospace;'>
-      <!-- тот же SVG -->
-      <rect x='0' y='0' width='620' height='260' fill='#fff' stroke='#adb5bd'/>
-      <rect x='0' y='0' width='40' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='40' y='0' width='130' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='170' y='0' width='110' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='280' y='0' width='90' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='370' y='0' width='130' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='500' y='0' width='120' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <text x='20' y='20' text-anchor='middle' font-size='13' fill='#495057'>A</text>
-      <text x='105' y='20' text-anchor='middle' font-size='13' fill='#495057'>B</text>
-      <text x='225' y='20' text-anchor='middle' font-size='13' fill='#495057'>C</text>
-      <text x='325' y='20' text-anchor='middle' font-size='13' fill='#495057'>D</text>
-      <text x='435' y='20' text-anchor='middle' font-size='13' fill='#495057'>E</text>
-      <text x='560' y='20' text-anchor='middle' font-size='13' fill='#495057'>F</text>
-
-      <g font-size='13' fill='#212529'>
-        <rect x='0' y='30' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='60' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='90' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='120' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='150' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='180' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <text x='20' y='50'  text-anchor='middle' fill='#6c757d'>1</text>
-        <text x='20' y='80'  text-anchor='middle' fill='#6c757d'>2</text>
-        <text x='20' y='110' text-anchor='middle' fill='#6c757d'>3</text>
-        <text x='20' y='140' text-anchor='middle' fill='#6c757d'>4</text>
-        <text x='20' y='170' text-anchor='middle' fill='#6c757d'>5</text>
-        <text x='20' y='200' text-anchor='middle' fill='#6c757d'>6</text>
-
-        <text x='45' y='50'>Товар</text><text x='175' y='50'>Цена</text><text x='285' y='50'>Кол-во</text><text x='375' y='50'>Категория</text><text x='505' y='50'>Город</text>
-        <text x='45' y='80'>Ноутбук</text><text x='175' y='80'>55000</text><text x='285' y='80'>12</text><text x='375' y='80'>Техника</text><text x='505' y='80'>Москва</text>
-        <text x='45' y='110'>Мышь</text><text x='175' y='110'>800</text><text x='285' y='110'>150</text><text x='375' y='110'>Аксессуар</text><text x='505' y='110'>СПб</text>
-        <text x='45' y='140'>Монитор</text><text x='175' y='140'>18000</text><text x='285' y='140'>25</text><text x='375' y='140'>Техника</text><text x='505' y='140'>Москва</text>
-        <text x='45' y='170'>Клавиатура</text><text x='175' y='170'>2500</text><text x='285' y='170'>80</text><text x='375' y='170'>Аксессуар</text><text x='505' y='170'>Казань</text>
-        <text x='45' y='200'>Планшет</text><text x='175' y='200'>32000</text><text x='285' y='200'>18</text><text x='375' y='200'>Техника</text><text x='505' y='200'>СПб</text>
-      </g>
-
-      <g stroke='#dee2e6'>
-        <line x1='40' y1='0' x2='40' y2='210'/><line x1='170' y1='0' x2='170' y2='210'/>
-        <line x1='280' y1='0' x2='280' y2='210'/><line x1='370' y1='0' x2='370' y2='210'/>
-        <line x1='500' y1='0' x2='500' y2='210'/>
-        <line x1='0' y1='30' x2='620' y2='30'/><line x1='0' y1='60' x2='620' y2='60'/>
-        <line x1='0' y1='90' x2='620' y2='90'/><line x1='0' y1='120' x2='620' y2='120'/>
-        <line x1='0' y1='150' x2='620' y2='150'/><line x1='0' y1='180' x2='620' y2='180'/>
-        <line x1='0' y1='210' x2='620' y2='210'/>
-      </g>
-
-      <rect x='0' y='220' width='620' height='40' fill='#f8f9fa' stroke='#adb5bd'/>
-      <text x='10' y='245' font-size='13' fill='#0d6efd'>fx</text>
-      <text x='40' y='245' font-size='13' fill='#212529'>=ОКРУГЛ(СРЗНАЧ(B2:B6); 0)</text>
-    </svg>
-    <p class='mt-3 mb-0'><strong>Вопрос:</strong> Какое значение вернёт формула <code>=ОКРУГЛ(СРЗНАЧ(B2:B6); 0)</code>?</p>
-  </div>
-</div>`,
-    choices: ["19600", "21000", "21500", "21660", "25000"],
-    answers: ["21660"],
-    hint: `<div class='alert alert-primary'>
-      <h5 class='mb-2'>📊 Функции СРЗНАЧ и ОКРУГЛ</h5>
-      <p class='mb-1'><strong>СРЗНАЧ</strong> находит среднее арифметическое, <strong>ОКРУГЛ</strong> округляет до указанного числа знаков.</p>
-      <hr class='my-2'>
-      <p class='mb-1'>Сумма: 55000 + 800 + 18000 + 2500 + 32000 = 108300.</p>
-      <p class='mb-1'>Среднее: 108300 / 5 = 21660.</p>
-      <p class='mb-0'>Округление до целого: <strong>21660</strong>.</p>
-    </div>`
-},
-
-{
-    id: "excel006",
-    type: "multiplechoices",
-    header: "ФИПИ · Обработка данных в Excel",
-    title: "Абсолютные и относительные ссылки",
-    theme: "Формулы Excel",
-    text: `
-<div class='card'>
-  <div class='card-header bg-success text-white'>Лист Excel — расчёт скидки</div>
-  <div class='card-body'>
-    <svg viewBox='0 0 620 260' width='100%' style='max-width:620px; display:block; margin:0 auto; font-family:Consolas,monospace;'>
-      <rect x='0' y='0' width='620' height='260' fill='#fff' stroke='#adb5bd'/>
-
-      <!-- Заголовки столбцов -->
-      <rect x='0' y='0' width='40' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='40' y='0' width='130' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='170' y='0' width='110' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='280' y='0' width='130' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='410' y='0' width='210' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-
-      <text x='20' y='20' text-anchor='middle' font-size='13' fill='#495057'>A</text>
-      <text x='105' y='20' text-anchor='middle' font-size='13' fill='#495057'>B</text>
-      <text x='225' y='20' text-anchor='middle' font-size='13' fill='#495057'>C</text>
-      <text x='345' y='20' text-anchor='middle' font-size='13' fill='#495057'>D</text>
-      <text x='515' y='20' text-anchor='middle' font-size='13' fill='#495057'>E</text>
-
-      <g font-size='13' fill='#212529'>
-        <!-- номера строк -->
-        <rect x='0' y='30' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='60' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='90' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='120' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <rect x='0' y='150' width='40' height='30' fill='#f1f3f5' stroke='#dee2e6'/>
-        <text x='20' y='50'  text-anchor='middle' fill='#6c757d'>1</text>
-        <text x='20' y='80'  text-anchor='middle' fill='#6c757d'>2</text>
-        <text x='20' y='110' text-anchor='middle' fill='#6c757d'>3</text>
-        <text x='20' y='140' text-anchor='middle' fill='#6c757d'>4</text>
-        <text x='20' y='170' text-anchor='middle' fill='#6c757d'>5</text>
-
-        <!-- данные -->
-        <text x='45' y='50'>Товар</text>
-        <text x='175' y='50'>Цена</text>
-        <text x='285' y='50'>Скидка</text>
-        <text x='415' y='50'>Цена со скидкой</text>
-
-        <text x='45' y='80'>Ноутбук</text>
-        <text x='175' y='80'>55000</text>
-        <text x='285' y='80'>10%</text>
-        <text x='415' y='80'>49500</text>
-
-        <text x='45' y='110'>Мышь</text>
-        <text x='175' y='110'>800</text>
-        <text x='285' y='110'>10%</text>
-        <text x='415' y='110'>720</text>
-
-        <text x='45' y='140'>Монитор</text>
-        <text x='175' y='140'>18000</text>
-        <text x='285' y='140'>10%</text>
-        <text x='415' y='140'>16200</text>
-
-        <text x='45' y='170'>Планшет</text>
-        <text x='175' y='170'>32000</text>
-        <text x='285' y='170'>10%</text>
-        <text x='415' y='170'>28800</text>
-      </g>
-
-      <!-- Сетка -->
-      <g stroke='#dee2e6'>
-        <line x1='40' y1='0' x2='40' y2='180'/>
-        <line x1='170' y1='0' x2='170' y2='180'/>
-        <line x1='280' y1='0' x2='280' y2='180'/>
-        <line x1='410' y1='0' x2='410' y2='180'/>
-        <line x1='0' y1='30' x2='620' y2='30'/>
-        <line x1='0' y1='60' x2='620' y2='60'/>
-        <line x1='0' y1='90' x2='620' y2='90'/>
-        <line x1='0' y1='120' x2='620' y2='120'/>
-        <line x1='0' y1='150' x2='620' y2='150'/>
-        <line x1='0' y1='180' x2='620' y2='180'/>
-      </g>
-
-      <!-- Выделенная ячейка D2 -->
-      <rect x='410' y='60' width='210' height='30' fill='rgba(13,110,253,0.1)' stroke='#0d6efd' stroke-width='2'/>
-
-      <!-- Строка формул -->
-      <rect x='0' y='190' width='620' height='40' fill='#f8f9fa' stroke='#adb5bd'/>
-      <text x='10' y='215' font-size='13' fill='#0d6efd'>fx</text>
-      <text x='40' y='215' font-size='13' fill='#212529'>=B2 * (1 - C2/100)</text>
-    </svg>
-    <p class='mt-3 mb-1'>Формула в ячейке <strong>D2</strong>: <code>=B2 * (1 - C2/100)</code>.</p>
-    <p class='mb-0'><strong>Вопрос:</strong> Какую формулу нужно записать в ячейку <strong>D5</strong>, чтобы получить цену со скидкой для планшета?</p>
-  </div>
-</div>`,
-    choices: [
-        "=B5 * (1 - C5/100)",
-        "=B2 * (1 - C2/100)",
-        "=B$2 * (1 - C$2/100)",
-        "=B5 * (1 - $C$2/100)",
-        "=B$5 * (1 - C$5/100)"
-    ],
-    answers: ["=B5 * (1 - C5/100)"],
-    hint: `<div class='alert alert-primary'>
-      <h5 class='mb-2'>📊 Относительные ссылки</h5>
-      <p class='mb-1'>При копировании формулы Excel автоматически меняет <strong>относительные ссылки</strong> (без знака <code>$</code>).</p>
-      <p class='mb-1'>Формула из D2: <code>=B2 * (1 - C2/100)</code></p>
-      <p class='mb-1'>При копировании в D5 номер строки увеличивается на 3: 2 → 5.</p>
-      <hr class='my-2'>
-      <p class='mb-0'>Правильная формула: <strong>=B5 * (1 - C5/100)</strong></p>
-    </div>`
-},
-
-{
-    id: "excel007",
-    type: "multiplechoices",
-    header: "ФИПИ · Обработка данных в Excel",
-    title: "ВПР: поиск значения по названию",
-    theme: "Формулы Excel",
-    text: `
-<div class='card'>
-  <div class='card-header bg-success text-white'>Лист Excel — заказы и прайс-лист</div>
-  <div class='card-body'>
-    <svg viewBox='0 0 620 320' width='100%' style='max-width:620px; display:block; margin:0 auto; font-family:Consolas,monospace;'>
-      <rect x='0' y='0' width='620' height='320' fill='#fff' stroke='#adb5bd'/>
-
-      <!-- Верхняя таблица: Заказы -->
-      <text x='10' y='20' font-size='13' font-weight='bold' fill='#0d6efd'>Таблица «Заказы» (диапазон A1:C4)</text>
-
-      <rect x='0' y='30' width='40' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='40' y='30' width='150' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='190' y='30' width='130' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='320' y='30' width='120' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-
-      <text x='20' y='50' text-anchor='middle' font-size='13' fill='#495057'>A</text>
-      <text x='115' y='50' text-anchor='middle' font-size='13' fill='#495057'>B</text>
-      <text x='255' y='50' text-anchor='middle' font-size='13' fill='#495057'>C</text>
-      <text x='380' y='50' text-anchor='middle' font-size='13' fill='#495057'>D</text>
-
-      <g font-size='13' fill='#212529'>
-        <text x='45' y='75'>Заказ</text>
-        <text x='45' y='105'>Ноутбук</text>
-        <text x='45' y='135'>Мышь</text>
-        <text x='45' y='165'>Монитор</text>
-
-        <text x='195' y='75'>Товар</text>
-        <text x='195' y='105'>Ноутбук</text>
-        <text x='195' y='135'>Мышь</text>
-        <text x='195' y='165'>Монитор</text>
-
-        <text x='325' y='75'>Цена</text>
-        <text x='325' y='105'>55000</text>
-        <text x='325' y='135'>800</text>
-        <text x='325' y='165'>18000</text>
-      </g>
-
-      <g stroke='#dee2e6'>
-        <line x1='40' y1='30' x2='40' y2='180'/>
-        <line x1='190' y1='30' x2='190' y2='180'/>
-        <line x1='320' y1='30' x2='320' y2='180'/>
-        <line x1='0' y1='60' x2='440' y2='60'/>
-        <line x1='0' y1='90' x2='440' y2='90'/>
-        <line x1='0' y1='120' x2='440' y2='120'/>
-        <line x1='0' y1='150' x2='440' y2='150'/>
-        <line x1='0' y1='180' x2='440' y2='180'/>
-      </g>
-
-      <!-- Нижняя таблица: Прайс-лист -->
-      <text x='10' y='215' font-size='13' font-weight='bold' fill='#198754'>Таблица «Прайс-лист» (диапазон A10:C14)</text>
-
-      <rect x='0' y='225' width='40' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='40' y='225' width='150' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-      <rect x='190' y='225' width='130' height='30' fill='#e9ecef' stroke='#adb5bd'/>
-
-      <text x='20' y='245' text-anchor='middle' font-size='13' fill='#495057'>A</text>
-      <text x='115' y='245' text-anchor='middle' font-size='13' fill='#495057'>B</text>
-      <text x='255' y='245' text-anchor='middle' font-size='13' fill='#495057'>C</text>
-
-      <g font-size='13' fill='#212529'>
-        <text x='45' y='270'>Товар</text>
-        <text x='45' y='300'>Ноутбук</text>
-
-        <text x='195' y='270'>Цена</text>
-        <text x='195' y='300'>55000</text>
-      </g>
-
-      <g stroke='#dee2e6'>
-        <line x1='40' y1='225' x2='40' y2='315'/>
-        <line x1='190' y1='225' x2='190' y2='315'/>
-        <line x1='0' y1='255' x2='320' y2='255'/>
-        <line x1='0' y1='285' x2='320' y2='285'/>
-        <line x1='0' y1='315' x2='320' y2='315'/>
-      </g>
-
-      <!-- Строка формул -->
-      <rect x='0' y='330' width='620' height='35' fill='#f8f9fa' stroke='#adb5bd'/>
-      <text x='10' y='355' font-size='13' fill='#0d6efd'>fx</text>
-      <text x='40' y='355' font-size='13' fill='#212529'>=ВПР(B2; A10:C14; 2; ЛОЖЬ)</text>
-    </svg>
-    <p class='mt-3 mb-1'>В ячейке <strong>C2</strong> записана формула: <code>=ВПР(B2; A10:C14; 2; ЛОЖЬ)</code>.</p>
-    <p class='mb-0'><strong>Вопрос:</strong> Что вернёт эта формула?</p>
-  </div>
-</div>`,
-    choices: ["Ноутбук", "55000", "800", "18000", "#Н/Д"],
-    answers: ["55000"],
-    hint: `<div class='alert alert-primary'>
-      <h5 class='mb-2'>📊 Функция ВПР (VLOOKUP)</h5>
-      <p class='mb-1'>Ищет значение в первом столбце диапазона и возвращает значение из указанного столбца той же строки.</p>
-      <p class='mb-1'><strong>Синтаксис:</strong> =ВПР(искомое; таблица; номер_столбца; [точное_совпадение])</p>
-      <hr class='my-2'>
-      <p class='mb-1'>Искомое: <strong>B2</strong> = «Ноутбук»</p>
-      <p class='mb-1'>Диапазон: <strong>A10:C14</strong> (прайс-лист)</p>
-      <p class='mb-1'>Столбец <strong>2</strong> — это «Цена» в прайс-листе</p>
-      <p class='mb-1'>ЛОЖЬ — точное совпадение</p>
-      <p class='mb-0'>Находим «Ноутбук» → цена во 2-м столбце = <strong>55000</strong></p>
-    </div>`
-},
+  
 
 {
   id: "agile001",

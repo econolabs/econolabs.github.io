@@ -260,6 +260,69 @@
     return chart;
   }
 
+
+  function buildHistData(values) {
+  const labels = values.map((_, i) => i + 1);
+  return { labels, data: values };
+}
+
+function histogram(canvasId, params) {
+  const values = (params.values || []).map(Number);
+  const ctx = getCtx(canvasId);
+  if (!ctx) return null;
+
+  const { labels, data } = buildHistData(values);
+
+  const existing = getOrDestroy(canvasId);
+  if (existing) {
+    existing.data.labels = labels;
+    existing.data.datasets[0].data = data;
+    existing.update("none");
+    return existing;
+  }
+
+  const chart = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels,
+      datasets: [{
+        label: "Значение",
+        data,
+        backgroundColor: chartColors.green,
+        borderColor: chartColors.greenBorder,
+        borderWidth: 1,
+        borderRadius: 3,
+      }],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 300 },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (c) => `Значение ${c.label}: ${c.parsed.y}`,
+          },
+        },
+      },
+      scales: {
+        x: {
+          title: { display: true, text: "Номер наблюдения", color: "#6c757d" },
+          grid: { display: false },
+        },
+        y: {
+          title: { display: true, text: "Значение", color: "#6c757d" },
+          beginAtZero: true,
+          grid: { color: "#eef1f3" },
+        },
+      },
+    },
+  });
+  charts.set(canvasId, chart);
+  return chart;
+}
+
   // ============================================================
   //  НОРМАЛЬНОЕ
   // ============================================================
@@ -854,6 +917,7 @@
         case "exponential":  return exponential(canvasId, config);
     case "logarithm":    return logarithm(canvasId, config);
     case "expLogFamily": return expLogFamily(canvasId, config);  
+    case "histogram": return histogram(canvasId, config);
       default:
         console.warn("charts.renderChart: неизвестный тип", config.type);
         return null;
@@ -957,6 +1021,7 @@
     normal,
     normalArea,
     shewhartChart,
+    histogram,
     shewhart: shewhartChart, // синоним для удобства
       exponential,
     logarithm,

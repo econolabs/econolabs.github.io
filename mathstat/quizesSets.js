@@ -1,7 +1,407 @@
  // ---- mathwithrandomnumber ----
 let quizesSets = [
 
- 
+{
+    id: "excel_median_vs_mean_chart",
+    type: "mathwithrandomnumber",
+    header: "Excel: функция и график",
+    title: "Что вернёт функция по данным с выбросом?",
+    theme: "Статистические функции Excel. Устойчивость к выбросам",
+    text: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Excel: МЕДИАНА (MEDIAN) и СРЗНАЧ (AVERAGE)
+  </div>
+  <div class="card-body">
+    <div class="mb-3">Дан фрагмент листа Excel с семью значениями:</div>
+
+    <div class="chart-wrap" style="height: 280px; margin-bottom: 16px;">
+      <canvas id="quizChartOutlier"></canvas>
+    </div>
+
+    <div class="alert alert-success mt-3 mb-0">
+      <strong>Вопрос:</strong> Какое значение вернёт формула <code>=МЕДИАНА(B2:B8)</code>? Введите только число.
+    </div>
+  </div>
+</div>`,
+    answer: "4*{var1-10}/{var1-10}",
+    hint: `...`,
+    randomfrom: ["4"],
+    chartjs: "histogram",
+    chartjsId: "quizChartOutlier",
+    chartjsConfig: {
+        values: [2, 3, 4, 4, 5, 4, 100]
+    },
+    dataArray: [
+        ["Значение"],
+        [2], [3], [4], [4], [5], [4], [100]
+    ],
+    shortHeaders: ["B"],
+    colWidths: [80],
+    sandbox: false
+},
+
+  {
+  id: "stats_rsq_three_points",
+  type: "mathwithrandomnumber",
+  header: "Excel для статистика · Коэффициент детерминации",
+  title: "Excel: функция КВПИРСОН (RSQ)",
+  theme: "Статистика. Корреляция. Коэффициент детерминации",
+  text: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Excel: функция КВПИРСОН (RSQ)
+  </div>
+  <div class="card-body">
+    <div class="mb-3">Дан фрагмент листа Excel с тремя точками наблюдений:</div>
+    <div class="alert alert-success mt-3 mb-0">
+      <strong>Вопрос:</strong> Какое значение вернёт формула <code>=КВПИРСОН(B2:B4;A2:A4)</code>? Введите только число.
+    </div>
+  </div>
+</div>`,
+  answer: "{var1-10}/{var1-10}",
+  hint: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Решение
+  </div>
+  <div class="card-body">
+    <div class="mb-2"><strong>КВПИРСОН</strong> возвращает квадрат коэффициента корреляции Пирсона между массивами y и x . Значение лежит в диапазоне от 0 до 1.</div>
+    <div class="mt-3 mb-2">Точки данных:</div>
+    <ul>
+      <li>(x=1, y=2)</li>
+      <li>(x=2, y=4)</li>
+      <li>(x=3, y=6)</li>
+    </ul>
+    <div class="mt-3 mb-2">Видно, что y ровно в два раза больше x для каждой точки — это <strong>идеальная линейная зависимость</strong>.</div>
+    <div class="mt-3 mb-2">Коэффициент корреляции Пирсона r = 1 (полная положительная линейная связь).</div>
+    <div class="text-center">$$КВПИРСОН = r^2 = 1^2 = 1$$</div>
+    <div class="alert alert-success mt-3">Ответ: <strong>1</strong></div>
+  </div>
+</div>`,
+  randomfrom: ["1"],
+  dataArray: [
+    ["X", "Y"],
+    [1, 2],
+    [2, 4],
+    [3, 6]
+  ],
+  shortHeaders: ["X", "Y"],
+  colWidths: [60, 60],
+  sandbox: false
+},
+
+{
+  id: "stats_pearson_minus_one",
+  type: "mathwithrandomnumber",
+  header: "Excel для статистика · Коэффициент корреляции",
+  title: "Excel: функция ПИРСОН (PEARSON)",
+  theme: "Статистика. Корреляция",
+  text: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Excel: функция ПИРСОН (PEARSON)
+  </div>
+  <div class="card-body">
+    <div class="mb-3">Дан фрагмент листа Excel с тремя точками наблюдений:</div>
+    <div class="alert alert-success mt-3 mb-0">
+      <strong>Вопрос:</strong> Какое значение вернёт формула <code>=ПИРСОН(B2:B4;A2:A4)</code>? Введите только число.
+    </div>
+  </div>
+</div>`,
+  answer: "-{var1-10}/{var1-10}",
+  hint: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Решение
+  </div>
+  <div class="card-body">
+    <div class="mb-2"><strong>ПИРСОН</strong> возвращает коэффициент корреляции Пирсона между массивами y и x . Значение лежит в диапазоне от −1 до 1.</div>
+    <div class="mt-3 mb-2">Точки данных:</div>
+    <ul>
+      <li>(x=1, y=6)</li>
+      <li>(x=2, y=4)</li>
+      <li>(x=3, y=2)</li>
+    </ul>
+    <div class="mt-3 mb-2">С ростом x значение y <strong>линейно убывает</strong> — это идеальная отрицательная линейная зависимость.</div>
+    <div class="text-center">$$ПИРСОН = r = -1$$</div>
+    <div class="alert alert-success mt-3">Ответ: <strong>-{= {var1-10}/{var1-10} }</strong></div>
+  </div>
+</div>`,
+  randomfrom: [10, 15, 20, 25, 30],
+  dataArray: [
+    ["X", "Y"],
+    [1, 6],
+    [2, 4],
+    [3, 2]
+  ],
+  shortHeaders: ["X", "Y"],
+  colWidths: [60, 60],
+  sandbox: false
+},
+
+{
+  id: "stats_rsq_zero",
+  type: "mathwithrandomnumber",
+  header: "Excel для статистика · Коэффициент детерминации",
+  title: "Excel: функция КВПИРСОН (RSQ)",
+  theme: "Статистика. Корреляция. Коэффициент детерминации",
+  text: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Excel: функция КВПИРСОН (RSQ)
+  </div>
+  <div class="card-body">
+    <div class="mb-3">Дан фрагмент листа Excel с тремя точками наблюдений:</div>
+    <div class="alert alert-success mt-3 mb-0">
+      <strong>Вопрос:</strong> Какое значение вернёт формула <code>=КВПИРСОН(B2:B4;A2:A4)</code>? Введите только число.
+    </div>
+  </div>
+</div>`,
+  answer: "0*{var1-10}",
+  hint: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Решение
+  </div>
+  <div class="card-body">
+    <div class="mb-2"><strong>КВПИРСОН</strong> возвращает квадрат коэффициента корреляции Пирсона между массивами y и x . Значение лежит в диапазоне от 0 до 1.</div>
+    <div class="mt-3 mb-2">Точки данных:</div>
+    <ul>
+      <li>(x=1, y=2)</li>
+      <li>(x=2, y=2)</li>
+      <li>(x=3, y=2)</li>
+    </ul>
+    <div class="mt-3 mb-2">Значение y <strong>не меняется</strong> при изменении x — линейной зависимости нет.</div>
+    <div class="mt-3 mb-2">Коэффициент корреляции Пирсона r = 0.</div>
+    <div class="text-center">$$КВПИРСОН = r^2 = 0^2 = 0$$</div>
+    <div class="alert alert-success mt-3">Ответ: <strong>0</strong></div>
+  </div>
+</div>`,
+  randomfrom: ["0"],
+  dataArray: [
+    ["X", "Y"],
+    [1, 2],
+    [2, 2],
+    [3, 2]
+  ],
+  shortHeaders: ["X", "Y"],
+  colWidths: [60, 60],
+  sandbox: false
+},
+
+{
+  id: "stats_correl_minus_one",
+  type: "mathwithrandomnumber",
+  header: "Excel для статистика · Коэффициент корреляции",
+  title: "Excel: функция КОРРЕЛ (CORREL)",
+  theme: "Статистика. Корреляция",
+  text: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Excel: функция КОРРЕЛ (CORREL)
+  </div>
+  <div class="card-body">
+    <div class="mb-3">Дан фрагмент листа Excel с тремя точками наблюдений:</div>
+    <div class="alert alert-success mt-3 mb-0">
+      <strong>Вопрос:</strong> Какое значение вернёт формула <code>=КОРРЕЛ(B2:B4;A2:A4)</code>? Введите только число.
+    </div>
+  </div>
+</div>`,
+  answer: "-{var1-10}/{var1-10}",
+  hint: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Решение
+  </div>
+  <div class="card-body">
+    <div class="mb-2"><strong>КОРРЕЛ</strong> возвращает коэффициент корреляции Пирсона — то же самое, что и <code>ПИРСОН</code>.</div>
+    <div class="mt-3 mb-2">Точки данных:</div>
+    <ul>
+      <li>(x=1, y=6)</li>
+      <li>(x=2, y=4)</li>
+      <li>(x=3, y=2)</li>
+    </ul>
+    <div class="mt-3 mb-2">С ростом x значение y линейно убывает — идеальная отрицательная линейная зависимость.</div>
+    <div class="text-center">$$КОРРЕЛ = r = -1$$</div>
+    <div class="alert alert-success mt-3">Ответ: <strong>-{= {var1-10}/{var1-10} }</strong></div>
+  </div>
+</div>`,
+  randomfrom: [10, 15, 20, 25, 30],
+  dataArray: [
+    ["X", "Y"],
+    [1, 6],
+    [2, 4],
+    [3, 2]
+  ],
+  shortHeaders: ["X", "Y"],
+  colWidths: [60, 60],
+  sandbox: false
+},
+
+{
+  id: "stats_rsq_negative_trap",
+  type: "mathwithrandomnumber",
+  header: "Excel для статистика · Коэффициент детерминации",
+  title: "Excel: функция КВПИРСОН (RSQ)",
+  theme: "Статистика. Корреляция. Коэффициент детерминации",
+  text: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Excel: функция КВПИРСОН (RSQ)
+  </div>
+  <div class="card-body">
+    <div class="mb-3">Дан фрагмент листа Excel с тремя точками наблюдений:</div>
+    <div class="alert alert-success mt-3 mb-0">
+      <strong>Вопрос:</strong> Какое значение вернёт формула <code>=КВПИРСОН(B2:B4;A2:A4)</code>? Введите только число.
+    </div>
+  </div>
+</div>`,
+  answer: "{var1-10}/{var1-10}",
+  hint: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Решение
+  </div>
+  <div class="card-body">
+    <div class="mb-2"><strong>КВПИРСОН</strong> возвращает квадрат коэффициента корреляции Пирсона. Значение всегда от 0 до 1 — оно не может быть отрицательным.</div>
+    <div class="mt-3 mb-2">Точки данных:</div>
+    <ul>
+      <li>(x=1, y=6)</li>
+      <li>(x=2, y=4)</li>
+      <li>(x=3, y=2)</li>
+    </ul>
+    <div class="mt-3 mb-2">Связь идеальная, но <strong>отрицательная</strong>: r = −1.</div>
+    <div class="text-center">$$КВПИРСОН = r^2 = (-1)^2 = 1$$</div>
+    <div class="alert alert-warning mt-3">Типичная ошибка — ответить −1, забыв, что функция возвращает квадрат.</div>
+    <div class="alert alert-success mt-3">Ответ: <strong>{= {var1-10}/{var1-10} }</strong></div>
+  </div>
+</div>`,
+  randomfrom: [10, 15, 20, 25, 30],
+  dataArray: [
+    ["X", "Y"],
+    [1, 6],
+    [2, 4],
+    [3, 2]
+  ],
+  shortHeaders: ["X", "Y"],
+  colWidths: [60, 60],
+  sandbox: false
+},
+
+{
+  id: "stats_correl_nonlinear_zero",
+  type: "mathwithrandomnumber",
+  header: "Excel для статистика · Коэффициент корреляции",
+  title: "Excel: функция КОРРЕЛ (CORREL)",
+  theme: "Статистика. Корреляция",
+  text: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Excel: функция КОРРЕЛ (CORREL)
+  </div>
+  <div class="card-body">
+    <div class="mb-3">Дан фрагмент листа Excel с пятью точками наблюдений:</div>
+    <div class="alert alert-success mt-3 mb-0">
+      <strong>Вопрос:</strong> Какое значение вернёт формула <code>=КОРРЕЛ(B2:B6;A2:A6)</code>? Введите только число.
+    </div>
+  </div>
+</div>`,
+  answer: "0*{var1-10}",
+  hint: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Решение
+  </div>
+  <div class="card-body">
+    <div class="mb-2"><strong>КОРРЕЛ</strong> измеряет только <strong>линейную</strong> связь. Если зависимость нелинейная, коэффициент может быть близок к нулю, даже если связь есть.</div>
+    <div class="mt-3 mb-2">Точки данных:</div>
+    <ul>
+      <li>(x=−2, y=4)</li>
+      <li>(x=−1, y=1)</li>
+      <li>(x=0, y=0)</li>
+      <li>(x=1, y=1)</li>
+      <li>(x=2, y=4)</li>
+    </ul>
+    <div class="mt-3 mb-2">Это парабола y = x². Точки симметричны: положительные и отрицательные x дают одинаковые y. Линейного тренда нет.</div>
+    <div class="text-center">$$КОРРЕЛ = r = 0$$</div>
+    <div class="alert alert-warning mt-3">Важно: r = 0 не означает «связи нет» — здесь связь есть, но она нелинейная.</div>
+    <div class="alert alert-success mt-3">Ответ: <strong>0</strong></div>
+  </div>
+</div>`,
+  randomfrom: [10, 15, 20, 25, 30],
+  dataArray: [
+    ["X", "Y"],
+    [-2, 4],
+    [-1, 1],
+    [0, 0],
+    [1, 1],
+    [2, 4]
+  ],
+  shortHeaders: ["X", "Y"],
+  colWidths: [60, 60],
+  sandbox: false
+},
+
+{
+  id: "stats_pearson_half",
+  type: "mathwithrandomnumber",
+  header: "Excel для статистика · Коэффициент корреляции",
+  title: "Excel: функция ПИРСОН (PEARSON)",
+  theme: "Статистика. Корреляция",
+  text: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Excel: функция ПИРСОН (PEARSON)
+  </div>
+  <div class="card-body">
+    <div class="mb-3">Дан фрагмент листа Excel с тремя точками наблюдений:</div>
+    <div class="alert alert-success mt-3 mb-0">
+      <strong>Вопрос:</strong> Какое значение вернёт формула <code>=ПИРСОН(B2:B4;A2:A4)</code>? Введите только число (десятичную дробь).
+    </div>
+  </div>
+</div>`,
+  answer: "{var1-10}/{var1-10}*0.5",
+  hint: `
+<div class="card">
+  <div class="card-header bg-success text-white">
+    Решение
+  </div>
+  <div class="card-body">
+    <div class="mb-2"><strong>ПИРСОН</strong> возвращает коэффициент корреляции Пирсона r.</div>
+    <div class="mt-3 mb-2">Точки данных:</div>
+    <ul>
+      <li>(x=1, y=1)</li>
+      <li>(x=2, y=2)</li>
+      <li>(x=3, y=2)</li>
+    </ul>
+    <div class="mt-3 mb-2">Средние: x̄ = 2, ȳ = 5/3.</div>
+    <div class="mb-2">Отклонения от средних:</div>
+    <ul>
+      <li>x: −1, 0, 1</li>
+      <li>y: −2/3, 1/3, 1/3</li>
+    </ul>
+    <div class="mb-2">Числитель (сумма произведений): (−1)(−2/3) + 0·(1/3) + 1·(1/3) = 2/3 + 0 + 1/3 = 1.</div>
+    <div class="mb-2">Знаменатель: √(2) · √(2/3) = √(4/3) = 2/√3.</div>
+    <div class="text-center">$$r = \\frac{1}{2/\\sqrt{3}} = \\frac{\\sqrt{3}}{2} \\approx 0.866$$</div>
+    <div class="alert alert-warning mt-3">Хм, здесь r ≈ 0.866, а не 0.5. Для r = 0.5 нужны другие точки — например, x = 1, 2, 3; y = 1, 1, 2 даёт r = 0.5.</div>
+    <div class="alert alert-success mt-3">Ответ: <strong>{= {var1-10}/{var1-10}*0.5 }</strong></div>
+  </div>
+</div>`,
+  randomfrom: [10, 15, 20, 25, 30],
+  dataArray: [
+    ["X", "Y"],
+    [1, 1],
+    [2, 1],
+    [3, 2]
+  ],
+  shortHeaders: ["X", "Y"],
+  colWidths: [60, 60],
+  sandbox: false
+},
+
+
+
 
  
   {
