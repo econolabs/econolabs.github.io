@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <script src="../dist/formula-parser.min.js"></script>
+  <script src="../dist/chart.umd.min.js"></script>
+  <script src="../dist/jsxgraphcore.js"></script>
+  <link rel="stylesheet" href="../dist/jsxgraph.css" />
+  <script src="../dist/katex.min.js"></script>
+  <script defer src="../dist/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../dist/original.css" />
+  <link rel="stylesheet" href="../dist/katex.min.css" />
+
+        <script src="../dist/charts.js"></script>
+      <script src="../dist/jsxgraphs.js"></script>
+
+   <script src="./quizesSets.js"></script>
+
+   <script src="https://cdn.jsdelivr.net/gh/StefanieStoppel/d3ML@develop/lib/d3ml.min.js"></script>
+   
+  <title>Теория вероятностей и математическая статистика</title>
+
+  <style>
+    /* Небольшое улучшение отображения формул KaTeX */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 4px 0;
+    }
+
+    .katex {
+      font-size: 1.05em;
+    }
+
+    /* Графики распределений */
+    .chart-card {
+      background: #fff;
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      margin-bottom: 1.5rem;
+      border: 1px solid #e9ecef;
+    }
+
+    .chart-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0d6efd;
+      margin-bottom: 0.25rem;
+    }
+
+    .chart-card .chart-desc {
+      font-size: 0.88rem;
+      color: #6c757d;
+      margin-bottom: 1rem;
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 300px;
+      width: 100%;
+    }
+
+    .param-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .param-row label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #495057;
+      margin-bottom: 0.15rem;
+      display: block;
+    }
+
+    .param-row input[type="range"] {
+      width: 130px;
+      vertical-align: middle;
+    }
+
+    .param-value {
+      display: inline-block;
+      min-width: 2.5rem;
+      font-weight: 700;
+      color: #0d6efd;
+      font-size: 0.9rem;
+    }
+
+    .howto-box {
+      background: #eef7ff;
+      border-left: 4px solid #0d6efd;
+      border-radius: 0.5rem;
+      padding: 0.9rem 1.1rem;
+      margin: 1rem 0 1.25rem;
+      font-size: 0.93rem;
+      color: #1a3a5c;
+    }
+
+    .howto-box .howto-title {
+      font-weight: 700;
+      color: #0d6efd;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    .howto-box ul {
+      margin: 0;
+      padding-left: 1.1rem;
+    }
+
+    .howto-box li {
+      margin-bottom: 0.2rem;
+    }
+
+
+
+    /* ============================================================
+   Excel-стиль для кейсов (casewithrandomnumber)
+   ============================================================ */
+    .excel-case {
+      --excel-green: #217346;
+      /* фирменный зелёный Excel */
+      --excel-green-dark: #185c37;
+      --excel-green-light: #e6f4ea;
+      --excel-header: #f3f3f3;
+      /* серый заголовков столбцов */
+      --excel-header-border: #d0d7de;
+      --excel-grid: #d9d9d9;
+      /* сетка ячеек */
+      --excel-grid-strong: #bfbfbf;
+      --excel-row-hover: #f5faf7;
+      --excel-cell-active: #ffffff;
+      --excel-text: #1f1f1f;
+      --excel-muted: #605e5c;
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      color: var(--excel-text);
+    }
+
+    /* Рамка «листа» */
+    .excel-case .excel-sheet {
+      border: 1px solid var(--excel-grid-strong);
+      border-radius: 4px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+    }
+
+    /* Заголовок листа (как зелёная полоса в Excel) */
+    .excel-case .excel-sheet-title {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--excel-green);
+      color: #fff;
+      padding: .45rem .75rem;
+      font-size: .9rem;
+      font-weight: 600;
+    }
+
+    .excel-case .excel-sheet-title .excel-icon {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      background: #fff;
+      color: var(--excel-green);
+      font-weight: 700;
+      text-align: center;
+      line-height: 18px;
+      border-radius: 2px;
+      font-size: 12px;
+    }
+
+    /* Таблица */
+    .excel-case .excel-table-wrap {
+      overflow: auto;
+      max-height: 460px;
+      background: #fff;
+    }
+
+    .excel-case table.excel-table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 0;
+      font-size: .88rem;
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+    }
+
+    .excel-case table.excel-table th,
+    .excel-case table.excel-table td {
+      border: 1px solid var(--excel-grid);
+      padding: .3rem .5rem;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    /* Уголок-пустышка в левом верхнем углу */
+    .excel-case table.excel-table thead th.excel-corner {
+      background: var(--excel-header);
+      border-color: var(--excel-header-border);
+      width: 36px;
+      height: 26px;
+      position: sticky;
+      top: 0;
+      left: 0;
+      z-index: 3;
+    }
+
+    /* Заголовки столбцов A, B, C… */
+    .excel-case table.excel-table thead th.excel-col-header {
+      background: var(--excel-header);
+      border-color: var(--excel-header-border);
+      color: var(--excel-muted);
+      font-weight: 600;
+      text-align: center;
+      height: 26px;
+      min-width: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    /* Номера строк 1, 2, 3… */
+    .excel-case table.excel-table tbody th.excel-row-header {
+      background: var(--excel-header);
+      border-color: var(--excel-header-border);
+      color: var(--excel-muted);
+      font-weight: 600;
+      text-align: center;
+      width: 36px;
+      position: sticky;
+      left: 0;
+      z-index: 1;
+    }
+
+    /* Первая строка данных (шапка) — чуть выделена */
+    .excel-case table.excel-table tbody tr.excel-header-row td {
+      background: #fafafa;
+      font-weight: 600;
+    }
+
+    /* Hover по строке — как в Excel */
+    .excel-case table.excel-table tbody tr:hover td,
+    .excel-case table.excel-table tbody tr:hover th.excel-row-header {
+      background: var(--excel-row-hover);
+    }
+
+    /* Числовые ячейки — выравнивание вправо, как в Excel */
+    .excel-case table.excel-table td.excel-num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Панель формул (fx) */
+    .excel-case .excel-formula-bar {
+      display: flex;
+      align-items: stretch;
+      border-top: 1px solid var(--excel-grid-strong);
+      background: #fff;
+    }
+
+    .excel-case .excel-fx {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      background: var(--excel-header);
+      border-right: 1px solid var(--excel-header-border);
+      color: var(--excel-green);
+      font-style: italic;
+      font-weight: 700;
+      font-size: .95rem;
+      user-select: none;
+    }
+
+    /* Поле ввода формулы в стиле Excel */
+    .excel-case #feedback.excel-formula-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: .5rem .75rem;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: .9rem;
+      background: #fff;
+      color: var(--excel-text);
+      box-shadow: none;
+    }
+
+    .excel-case #feedback.excel-formula-input:focus {
+      background: #fff;
+      box-shadow: inset 0 0 0 2px var(--excel-green-light);
+    }
+
+    /* Песочница — тоже в стиле Excel */
+    .excel-case #formulaSandbox {
+      border-radius: 0;
+      border-left: 3px solid var(--excel-grid-strong);
+      margin-top: 0 !important;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: .85rem;
+    }
+
+    .excel-case #formulaSandbox.alert-success {
+      background: var(--excel-green-light);
+      border-left-color: var(--excel-green);
+      color: var(--excel-green-dark);
+    }
+
+    .excel-case #formulaSandbox.alert-danger {
+      border-left-color: #c42b1c;
+    }
+
+    .excel-case #formulaSandbox.alert-secondary {
+      background: #fafafa;
+      border-left-color: var(--excel-grid-strong);
+      color: var(--excel-muted);
+    }
+
+    /* Подпись «ответ» под таблицей */
+    .excel-case .excel-answer-label {
+      font-size: .82rem;
+      color: var(--excel-muted);
+      margin: .5rem 0 .15rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+  </style>
+</head>
+
+<body data-api="AIzaSyDUamZR2aXuP2rFG1AFpb1Ni8aZA5uhSj4" data-base="fincalculations"
+  data-app="1:892270777573:web:bdc13e9b47334b4319700c">
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <a target="_blank" class="navbar-brand" href="/">Econolabs</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav mr-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="#"><span class="sr-only"></span></a>
+        </li>
+      </ul>
+      <form class="form-inline my-2 my-lg-0">
+        <a href="https://vk.com/dmglvn">
+          <img loading="lazy" src="https://sun9-37.userapi.com/c317630/v317630439/76a0/Bz6QTfBog0I.jpg?ava=1" alt=""
+            style="
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                filter: grayscale(100%);
+                object-fit: cover;
+              " />
+        </a>
+      </form>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 style="color: #217346">
+      Типы тестов и графиков
+    </h1>
+
+        <!-- Блок с тестами -->
+        <div class="card mb-1" style="max-width: 800px">
+          <img src="../quiz.avif" class="card-img-top" style="filter: grayscale(1)" alt="quiz" />
+          <div class="card-body">
+            <div class="container" id="formcontainer" style="display: none">
+              <form>
+                <div class="mb-3">
+                  <label for="emailInput" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="emailInput" aria-describedby="emailHelp" />
+                  <div id="emailHelp" class="form-text">
+                    Email может быть фиктивный. Пароль НЕ требуется
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label for="user" class="form-label">ФИО Группа</label>
+                  <input type="text" class="form-control" id="userInput" />
+                </div>
+
+                <button type="submit" class="btn btn-outline-secondary btn-sm m-2 align-text-bottom" id="loginbutton">
+                  Сохранить
+                </button>
+              </form>
+            </div>
+            <div class="container my-1 d-flex flex-wrap" id="quizbuttonslist"></div>
+            <div class="container" id="quizcontainer" style="display: none">
+              <div class="card" style="min-height: 100px">
+                <div class="card-header" id="quizHeader"></div>
+                <div class="card-body">
+                  <h5 class="card-title fade-in-div" id="quizTitle">
+                    Выберите тестовое задание
+                  </h5>
+                  <div class="card-text fade-in-div" id="quizString"></div>
+                  <div id="box" class="jxgbox" style="width: 500px; aspect-ratio: 1/1; display: none"></div>
+                  <form id="quizform">
+                    <div id="quizChecks" class="m-1 p-1"></div>
+                    <div id="quizHint" class="m-1 p-1"></div>
+                    <div class="container p-1 m-1" id="accountingblock" style="display: none"></div>
+                    <div id="quizformdataarray"></div>
+                    <input type="text" class="form-control form-control-sm" id="feedback" placeholder="Числовой ответ"
+                      style="display: none" />
+                    <div id="usercalculations" style="display: none">
+                      <label for="inputFormula" class="col-form-label" id="resformula">Калькулятор</label>
+                      <input type="text" class="form-control form-control-sm" id="inputFormula" />
+                    </div>
+                    <textarea class="form-control my-3" id="userComment" rows="2" style="display: none">
+Мой комментарий</textarea>
+                    <button type="submit" class="btn btn-outline-primary m-3" id="answerButton" style="display: none">
+                      Ответить
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
+        integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+        crossorigin="anonymous"></script>
+      >
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js"
+        integrity="sha384-+sLIOodYLS7CIrQpBjl+C7nPvqq+FbNUBDunl/OZv93DB7Ln/533i8e/mZXLi/P+"
+        crossorigin="anonymous"></script>
+
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+
+      <script src="../dist/basicfirebasecrudauthservices.js"></script>
+      <script src="../dist/vanillajsquizcardwithstorage2026.js"></script>
+
+      <!-- KaTeX autorender: рендеринг формул после загрузки DOM -->
+      <script>
+        document.addEventListener("DOMContentLoaded", function () {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "\\[", right: "\\]", display: true },
+              { left: "\\(", right: "\\)", display: false },
+            ],
+            throwOnError: false,
+            errorColor: "#cc0000",
+            macros: {
+              "\\N": "\\mathbb{N}",
+              "\\R": "\\mathbb{R}",
+              "\\Z": "\\mathbb{Z}",
+              "\\E": "\\mathbb{E}",
+              "\\Var": "\\mathrm{Var}",
+              "\\Cov": "\\mathrm{Cov}",
+            },
+          });
+        });
+      </script>
+
+
+
+      
+
+    
+</body>
+
+</html>
