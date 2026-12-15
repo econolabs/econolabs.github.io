@@ -15,10 +15,7 @@ let quizesSets = [
   <div class="card-body">
     <div class="mb-3">Дан фрагмент листа Excel с семью значениями:</div>
 
-    <div class="chart-wrap" style="height: 280px; margin-bottom: 16px;">
-      <canvas id="quizChartOutlier"></canvas>
-    </div>
-
+    
     <div class="alert alert-success mt-3 mb-0">
       <strong>Вопрос:</strong> Какое значение вернёт формула <code>=МЕДИАНА(B2:B8)</code>? Введите только число.
     </div>
@@ -27,11 +24,6 @@ let quizesSets = [
     answer: "4*{var1-10}/{var1-10}",
     hint: `...`,
     randomfrom: ["4"],
-    chartjs: "histogram",
-    chartjsId: "quizChartOutlier",
-    chartjsConfig: {
-        values: [2, 3, 4, 4, 5, 4, 100]
-    },
     dataArray: [
         ["Значение"],
         [2], [3], [4], [4], [5], [4], [100]
