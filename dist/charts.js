@@ -114,6 +114,84 @@
     return el.getContext("2d");
   }
 
+
+  // ============================================================
+  //  ПРОСТОЙ СТОЛБЧАТЫЙ ГРАФИК ПО МАССИВУ ЗНАЧЕНИЙ
+  //  params: { values: [..], labels: [..]?, titleY?, color? }
+  // ============================================================
+  function buildBarData(values, labels) {
+    const data = values.map(Number);
+    const lbl = Array.isArray(labels) && labels.length === data.length
+      ? labels
+      : data.map((_, i) => i + 1);
+    console.log(data)
+    return { labels: lbl, data };
+  }
+
+  function barchart(canvasId, params) {
+    console.log(params)
+    const ctx = getCtx(canvasId);
+    if (!ctx) return null;
+
+
+
+    const { labels, data } = buildBarData(
+      params.values || [],
+      params.labels
+    );
+
+    console.log(data)
+
+    const existing = getOrDestroy(canvasId);
+    if (existing) {
+      existing.data.labels = labels;
+      existing.data.datasets[0].data = data;
+      existing.update("none");
+      return existing;
+    }
+
+    const chart = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels,
+        datasets: [{
+          label: params.titleY || "Значение",
+          data,
+          backgroundColor: params.color || chartColors.green,
+          borderColor: chartColors.greenBorder,
+          borderWidth: 1,
+          borderRadius: 3,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 300 },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (c) => `${c.label}: ${c.parsed.y}`,
+            },
+          },
+        },
+        scales: {
+          x: {
+            title: { display: true, text: params.titleX || "Номер наблюдения", color: "#6c757d" },
+            grid: { display: false },
+          },
+          y: {
+            title: { display: true, text: params.titleY || "Значение", color: "#6c757d" },
+            beginAtZero: true,
+            grid: { color: "#eef1f3" },
+          },
+        },
+      },
+    });
+    charts.set(canvasId, chart);
+    return chart;
+  }
+
   // ============================================================
   //  БИНОМИАЛЬНОЕ
   // ============================================================
@@ -128,6 +206,7 @@
   }
 
   function binom(canvasId, params) {
+    console.log(params)
     const n = parseInt(params.n, 10);
     const p = parseFloat(params.p);
     const ctx = getCtx(canvasId);
@@ -202,6 +281,7 @@
   }
 
   function poisson(canvasId, params) {
+       console.log(params)
     const lambda = parseFloat(params.lambda);
     const ctx = getCtx(canvasId);
     if (!ctx) return null;
@@ -261,67 +341,7 @@
   }
 
 
-  function buildHistData(values) {
-  const labels = values.map((_, i) => i + 1);
-  return { labels, data: values };
-}
 
-function histogram(canvasId, params) {
-  const values = (params.values || []).map(Number);
-  const ctx = getCtx(canvasId);
-  if (!ctx) return null;
-
-  const { labels, data } = buildHistData(values);
-
-  const existing = getOrDestroy(canvasId);
-  if (existing) {
-    existing.data.labels = labels;
-    existing.data.datasets[0].data = data;
-    existing.update("none");
-    return existing;
-  }
-
-  const chart = new Chart(ctx, {
-    type: "bar",
-    data: {
-      labels,
-      datasets: [{
-        label: "Значение",
-        data,
-        backgroundColor: chartColors.green,
-        borderColor: chartColors.greenBorder,
-        borderWidth: 1,
-        borderRadius: 3,
-      }],
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      animation: { duration: 300 },
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          callbacks: {
-            label: (c) => `Значение ${c.label}: ${c.parsed.y}`,
-          },
-        },
-      },
-      scales: {
-        x: {
-          title: { display: true, text: "Номер наблюдения", color: "#6c757d" },
-          grid: { display: false },
-        },
-        y: {
-          title: { display: true, text: "Значение", color: "#6c757d" },
-          beginAtZero: true,
-          grid: { color: "#eef1f3" },
-        },
-      },
-    },
-  });
-  charts.set(canvasId, chart);
-  return chart;
-}
 
   // ============================================================
   //  НОРМАЛЬНОЕ
@@ -342,6 +362,7 @@ function histogram(canvasId, params) {
   }
 
   function normal(canvasId, params) {
+       console.log(params)
     const mu = parseFloat(params.mu);
     const sigma = parseFloat(params.sigma);
     const ctx = getCtx(canvasId);
@@ -407,7 +428,7 @@ function histogram(canvasId, params) {
   }
 
 
-    // ============================================================
+  // ============================================================
   //  ПОКАЗАТЕЛЬНАЯ ФУНКЦИЯ  y = a^(b·x + c) + d
   //  params: { a, b, c, d, xMin, xMax, color }
   // ============================================================
@@ -432,6 +453,7 @@ function histogram(canvasId, params) {
   }
 
   function exponential(canvasId, params) {
+       console.log(params)
     const ctx = getCtx(canvasId);
     if (!ctx) return null;
 
@@ -520,6 +542,7 @@ function histogram(canvasId, params) {
   }
 
   function logarithm(canvasId, params) {
+       console.log(params)
     const ctx = getCtx(canvasId);
     if (!ctx) return null;
 
@@ -587,6 +610,7 @@ function histogram(canvasId, params) {
   //  params: { bases: [2, 0.5], xMin, xMax }
   // ============================================================
   function expLogFamily(canvasId, params) {
+       console.log(params)
     const ctx = getCtx(canvasId);
     if (!ctx) return null;
 
@@ -651,6 +675,7 @@ function histogram(canvasId, params) {
   //  НОРМАЛЬНОЕ С ЗАКРАШЕННОЙ ПЛОЩАДЬЮ
   // ============================================================
   function normalArea(canvasId, params, onUpdate) {
+       console.log(params)
     const mu = parseFloat(params.mu);
     const sigma = parseFloat(params.sigma);
     const a = parseFloat(params.a);
@@ -753,6 +778,7 @@ function histogram(canvasId, params) {
   //  }
   // ============================================================
   function shewhartChart(canvasId, params) {
+       console.log(params)
     const mean = parseFloat(params.mean);
     const sigma = parseFloat(params.sigma);
     const k = params.k !== undefined ? parseFloat(params.k) : 3;
@@ -903,6 +929,18 @@ function histogram(canvasId, params) {
   // ============================================================
   function renderChart(canvasId, config, onUpdate) {
     if (!config || !config.type) return null;
+
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) return;
+
+    // Обычный график Chart.js — рендерим напрямую
+    if (config && config.data && Array.isArray(config.data.datasets)) {
+        const old = Chart.getChart(canvas);
+        if (old) old.destroy();
+        new Chart(canvas, config);
+        return;
+    }
+    
     switch (config.type) {
       case "binom":
         return binom(canvasId, config);
@@ -914,10 +952,10 @@ function histogram(canvasId, params) {
         return normalArea(canvasId, config, onUpdate);
       case "shewhart":
         return shewhartChart(canvasId, config);
-        case "exponential":  return exponential(canvasId, config);
-    case "logarithm":    return logarithm(canvasId, config);
-    case "expLogFamily": return expLogFamily(canvasId, config);  
-    case "histogram": return histogram(canvasId, config);
+      case "exponential": return exponential(canvasId, config);
+      case "logarithm": return logarithm(canvasId, config);
+      case "expLogFamily": return expLogFamily(canvasId, config);
+      case "barchart": return barchart(canvasId, config);
       default:
         console.warn("charts.renderChart: неизвестный тип", config.type);
         return null;
@@ -1021,9 +1059,9 @@ function histogram(canvasId, params) {
     normal,
     normalArea,
     shewhartChart,
-    histogram,
+    barchart,
     shewhart: shewhartChart, // синоним для удобства
-      exponential,
+    exponential,
     logarithm,
     expLogFamily,
     renderChart,

@@ -71,46 +71,7 @@ $$(x-2)(x+3) > 0$$`,
       </div>
     </div>`
   },
-  {
-    id: "var1-task2",
-    type: "multiplechoices",
-    header: "1. Числа. Уравнения. Система уравнений",
-    title: "Квадратное уравнение",
-    theme: "Уравнения",
-    text: `Решите уравнение:
-$$x^2 - 5x + 6 = 0$$`,
-    choices: [
-      `$x = 2$ и $x = 3$`,
-      `$x = -2$ и $x = -3$`,
-      `$x = 2$ и $x = -3$`,
-      `$x = -2$ и $x = 3$`,
-      `$x = 1$ и $x = 6$`
-    ],
-    answers: [`$x = 2$ и $x = 3$`],
-    hint: `<div class="container">
-      <div class="alert alert-primary">
-        <h5>📌 Решение квадратного уравнения</h5>
-        <p><strong>1. Записываем коэффициенты:</strong></p>
-        <p>$$a = 1, \\quad b = -5, \\quad c = 6$$</p>
-        
-        <p><strong>2. Вычисляем дискриминант:</strong></p>
-        <p>$$D = b^2 - 4ac = (-5)^2 - 4 \\cdot 1 \\cdot 6 = 25 - 24 = 1$$</p>
-        
-        <p><strong>3. Находим корни:</strong></p>
-        <p>$$x_{1,2} = \\frac{-b \\pm \\sqrt{D}}{2a} = \\frac{5 \\pm \\sqrt{1}}{2} = \\frac{5 \\pm 1}{2}$$</p>
-        <p>$$x_1 = \\frac{5-1}{2} = \\frac{4}{2} = 2, \\quad x_2 = \\frac{5+1}{2} = \\frac{6}{2} = 3$$</p>
-        
-        <div class="card border-primary mt-2">
-          <div class="card-header bg-primary text-white">
-            <strong>✅ Ответ</strong>
-          </div>
-          <div class="card-body">
-            $$x = 2 \\quad \\text{и} \\quad x = 3$$
-          </div>
-        </div>
-      </div>
-    </div>`
-  },
+ 
   {
     id: "var1-task3",
     type: "multiplechoices",
@@ -167,91 +128,8 @@ $$f(x) = x^3 - 3x$$`,
       </div>
     </div>`
   },
-  {
-    id: "var1-task4",
-    type: "multiplechoices",
-    header: "10. Уравнения, неравенства и их системы. Логарифмические. Показательные",
-    title: "Логарифмическое уравнение",
-    theme: "Логарифмы",
-    text: `Решите уравнение:
-$$\\log_2(x+1) = 3$$`,
-    choices: [
-      `$x = 7$`,
-      `$x = 8$`,
-      `$x = 5$`,
-      `$x = 9$`,
-      `$x = 6$`
-    ],
-    answers: [`$x = 7$`],
-    hint: `<div class="container">
-      <div class="alert alert-primary">
-        <h5>📚 Решение логарифмического уравнения</h5>
-        
-        <p><strong>1. Используем определение логарифма:</strong></p>
-        <p>$$\\log_a b = c \\quad \\Leftrightarrow \\quad b = a^c \\quad (a>0, a \\neq 1, b>0)$$</p>
-        
-        <p><strong>2. Применяем к нашему уравнению:</strong></p>
-        <p>$$\\log_2(x+1) = 3 \\quad \\Rightarrow \\quad x+1 = 2^3$$</p>
-        
-        <p><strong>3. Вычисляем:</strong></p>
-        <p>$$2^3 = 2 \\cdot 2 \\cdot 2 = 8$$</p>
-        <p>$$x+1 = 8 \\quad \\Rightarrow \\quad x = 8 - 1 = 7$$</p>
-        
-        <p><strong>4. Проверяем ОДЗ:</strong></p>
-        <p>$$x+1 > 0 \\quad \\Rightarrow \\quad 7+1 = 8 > 0 \\quad \\text{— выполнено}$$</p>
-        
-        <div class="card border-primary mt-2">
-          <div class="card-header bg-primary text-white">
-            <strong>✅ Ответ</strong>
-          </div>
-          <div class="card-body">
-            $$x = 7$$
-          </div>
-        </div>
-      </div>
-    </div>`
-  },
-  {
-    id: "var1-task5",
-    type: "multiplechoices",
-    header: "10. Уравнения, неравенства и их системы. Логарифмические. Показательные",
-    title: "Показательное уравнение",
-    theme: "Показательная функция",
-    text: `Решите уравнение:
-$$2^{x} = 16$$`,
-    choices: [
-      `$x = 4$`,
-      `$x = 8$`,
-      `$x = 3$`,
-      `$x = 5$`,
-      `$x = 2$`
-    ],
-    answers: [`$x = 4$`],
-    hint: `<div class="container">
-      <div class="alert alert-primary">
-        <h5>⚡ Решение показательного уравнения</h5>
-        
-        <p><strong>1. Представляем правую часть как степень с основанием 2:</strong></p>
-        <p>$$16 = 2^4 \\quad \\text{(так как } 2 \\cdot 2 \\cdot 2 \\cdot 2 = 16\\text{)}$$</p>
-        
-        <p><strong>2. Записываем уравнение:</strong></p>
-        <p>$$2^{x} = 2^{4}$$</p>
-        
-        <p><strong>3. Используем свойство:</strong></p>
-        <p>Если $a > 0$, $a \\neq 1$ и $a^{f(x)} = a^{g(x)}$, то $f(x) = g(x)$</p>
-        <p>$$x = 4$$</p>
-        
-        <div class="card border-primary mt-2">
-          <div class="card-header bg-primary text-white">
-            <strong>✅ Ответ</strong>
-          </div>
-          <div class="card-body">
-            $$x = 4$$
-          </div>
-        </div>
-      </div>
-    </div>`
-  },
+  
+
   {
     id: "var1-task6",
     type: "multiplechoices",
@@ -437,49 +315,7 @@ $$(x-1)(x+4) \\le 0$$`,
       </div>
     </div>`
   },
-  {
-    id: "var2-task2",
-    type: "multiplechoices",
-    header: "1. Числа. Уравнения. Система уравнений",
-    title: "Квадратное уравнение",
-    theme: "Уравнения",
-    text: `Решите уравнение:
-$$x^2 + 4x - 5 = 0$$`,
-    choices: [
-      `$x = -5$ и $x = 1$`,
-      `$x = 5$ и $x = -1$`,
-      `$x = -5$ и $x = -1$`,
-      `$x = 5$ и $x = 1$`,
-      `$x = 0$ и $x = -4$`
-    ],
-    answers: [`$x = -5$ и $x = 1$`],
-    hint: `<div class="container">
-      <div class="alert alert-primary">
-        <h5>📌 Решение квадратного уравнения</h5>
-        <p><strong>1. Записываем коэффициенты:</strong></p>
-        <p>$$a = 1, \\quad b = 4, \\quad c = -5$$</p>
-        
-        <p><strong>2. Вычисляем дискриминант:</strong></p>
-        <p>Формула дискриминанта: $$D = b^2 - 4ac$$</p>
-        <p>$$D = 4^2 - 4 \\cdot 1 \\cdot (-5) = 16 + 20 = 36$$</p>
-        <p>$$\\sqrt{D} = \\sqrt{36} = 6$$</p>
-        
-        <p><strong>3. Находим корни:</strong></p>
-        <p>Формула корней: $$x_{1,2} = \\frac{-b \\pm \\sqrt{D}}{2a}$$</p>
-        <p>$$x_{1,2} = \\frac{-4 \\pm 6}{2}$$</p>
-        <p>$$x_1 = \\frac{-4-6}{2} = \\frac{-10}{2} = -5, \\quad x_2 = \\frac{-4+6}{2} = \\frac{2}{2} = 1$$</p>
-        
-        <div class="card border-primary mt-2">
-          <div class="card-header bg-primary text-white">
-            <strong>✅ Ответ</strong>
-          </div>
-          <div class="card-body">
-            $$x = -5 \\quad \\text{и} \\quad x = 1$$
-          </div>
-        </div>
-      </div>
-    </div>`
-  },
+ 
   {
     id: "var2-task3",
     type: "multiplechoices",
@@ -532,93 +368,8 @@ $$f(x) = -x^2 + 4x$$`,
       </div>
     </div>`
   },
-  {
-    id: "var2-task4",
-    type: "multiplechoices",
-    header: "10. Уравнения, неравенства и их системы. Логарифмические. Показательные",
-    title: "Логарифмическое уравнение",
-    theme: "Логарифмы",
-    text: `Решите уравнение:
-$$\\log_3(2x-1) = 2$$`,
-    choices: [
-      `$x = 5$`,
-      `$x = 4$`,
-      `$x = 6$`,
-      `$x = 3$`,
-      `$x = 7$`
-    ],
-    answers: [`$x = 5$`],
-    hint: `<div class="container">
-      <div class="alert alert-primary">
-        <h5>📚 Решение логарифмического уравнения</h5>
-        
-        <p><strong>1. Находим ОДЗ:</strong></p>
-        <p>$$2x-1 > 0 \\quad \\Rightarrow \\quad 2x > 1 \\quad \\Rightarrow \\quad x > 0.5$$</p>
-        
-        <p><strong>2. Используем определение логарифма:</strong></p>
-        <p>$$\\log_a b = c \\quad \\Leftrightarrow \\quad b = a^c \\quad (a>0, a \\neq 1, b>0)$$</p>
-        <p>$$\\log_3(2x-1) = 2 \\quad \\Rightarrow \\quad 2x-1 = 3^2$$</p>
-        
-        <p><strong>3. Вычисляем:</strong></p>
-        <p>$$3^2 = 9$$</p>
-        <p>$$2x-1 = 9 \\quad \\Rightarrow \\quad 2x = 10 \\quad \\Rightarrow \\quad x = 5$$</p>
-        
-        <p><strong>4. Проверяем ОДЗ:</strong></p>
-        <p>$$5 > 0.5 \\quad \\text{— выполнено}$$</p>
-        
-        <div class="card border-primary mt-2">
-          <div class="card-header bg-primary text-white">
-            <strong>✅ Ответ</strong>
-          </div>
-          <div class="card-body">
-            $$x = 5$$
-          </div>
-        </div>
-      </div>
-    </div>`
-  },
-  {
-    id: "var2-task5",
-    type: "multiplechoices",
-    header: "10. Уравнения, неравенства и их системы. Логарифмические. Показательные",
-    title: "Показательное уравнение",
-    theme: "Показательная функция",
-    text: `Решите уравнение:
-$$3^{x-1} = 27$$`,
-    choices: [
-      `$x = 4$`,
-      `$x = 3$`,
-      `$x = 5$`,
-      `$x = 2$`,
-      `$x = 6$`
-    ],
-    answers: [`$x = 4$`],
-    hint: `<div class="container">
-      <div class="alert alert-primary">
-        <h5>⚡ Решение показательного уравнения</h5>
-        
-        <p><strong>1. Представляем правую часть как степень с основанием 3:</strong></p>
-        <p>$$27 = 3^3 \\quad \\text{(так как } 3 \\cdot 3 \\cdot 3 = 27\\text{)}$$</p>
-        
-        <p><strong>2. Записываем уравнение:</strong></p>
-        <p>$$3^{x-1} = 3^{3}$$</p>
-        
-        <p><strong>3. Используем свойство:</strong></p>
-        <p>Если $a > 0$, $a \\neq 1$ и $a^{f(x)} = a^{g(x)}$, то $f(x) = g(x)$</p>
-        <p>$$x-1 = 3$$</p>
-        <p>$$x = 4$$</p>
-        
-        <div class="card border-primary mt-2">
-          <div class="card-header bg-primary text-white">
-            <strong>✅ Ответ</strong>
-          </div>
-          <div class="card-body">
-            $$x = 4$$
-          </div>
-        </div>
-      </div>
-    </div>`
-  },
+
+
   {
     id: "var2-task6",
     type: "multiplechoices",
@@ -814,49 +565,7 @@ $$(x+2)(x-5) < 0$$`,
       </div>
     </div>`
   },
-  {
-    id: "var3-task2",
-    type: "multiplechoices",
-    header: "1. Числа. Уравнения. Система уравнений",
-    title: "Квадратное уравнение",
-    theme: "Уравнения",
-    text: `Решите уравнение:
-$$x^2 - 3x - 4 = 0$$`,
-    choices: [
-      `$x = -1$ и $x = 4$`,
-      `$x = 1$ и $x = -4$`,
-      `$x = 2$ и $x = -2$`,
-      `$x = 4$ и $x = 1$`,
-      `$x = -4$ и $x = -1$`
-    ],
-    answers: [`$x = -1$ и $x = 4$`],
-    hint: `<div class="container">
-      <div class="alert alert-primary">
-        <h5>📌 Решение квадратного уравнения</h5>
-        <p><strong>1. Записываем коэффициенты:</strong></p>
-        <p>$$a = 1, \\quad b = -3, \\quad c = -4$$</p>
-        
-        <p><strong>2. Вычисляем дискриминант:</strong></p>
-        <p>Формула дискриминанта: $$D = b^2 - 4ac$$</p>
-        <p>$$D = (-3)^2 - 4 \\cdot 1 \\cdot (-4) = 9 + 16 = 25$$</p>
-        <p>$$\\sqrt{D} = \\sqrt{25} = 5$$</p>
-        
-        <p><strong>3. Находим корни:</strong></p>
-        <p>Формула корней: $$x_{1,2} = \\frac{-b \\pm \\sqrt{D}}{2a}$$</p>
-        <p>$$x_{1,2} = \\frac{3 \\pm 5}{2}$$</p>
-        <p>$$x_1 = \\frac{3-5}{2} = \\frac{-2}{2} = -1, \\quad x_2 = \\frac{3+5}{2} = \\frac{8}{2} = 4$$</p>
-        
-        <div class="card border-primary mt-2">
-          <div class="card-header bg-primary text-white">
-            <strong>✅ Ответ</strong>
-          </div>
-          <div class="card-body">
-            $$x = -1 \\quad \\text{и} \\quad x = 4$$
-          </div>
-        </div>
-      </div>
-    </div>`
-  },
+ 
   {
     id: "var3-task3",
     type: "multiplechoices",
@@ -914,91 +623,8 @@ $$f(x) = x^3 - 12x$$`,
       </div>
     </div>`
   },
-  {
-    id: "var3-task4",
-    type: "multiplechoices",
-    header: "10. Уравнения, неравенства и их системы. Логарифмические. Показательные",
-    title: "Логарифмическое уравнение",
-    theme: "Логарифмы",
-    text: `Решите уравнение:
-$$\\log_5(3x+1) = 2$$`,
-    choices: [
-      `$x = 8$`,
-      `$x = 7$`,
-      `$x = 9$`,
-      `$x = 6$`,
-      `$x = 10$`
-    ],
-    answers: [`$x = 8$`],
-    hint: `<div class="container">
-      <div class="alert alert-primary">
-        <h5>📚 Решение логарифмического уравнения</h5>
-        
-        <p><strong>1. Находим ОДЗ:</strong></p>
-        <p>$$3x+1 > 0 \\quad \\Rightarrow \\quad 3x > -1 \\quad \\Rightarrow \\quad x > -\\frac{1}{3}$$</p>
-        
-        <p><strong>2. Используем определение логарифма:</strong></p>
-        <p>$$\\log_5(3x+1) = 2 \\quad \\Rightarrow \\quad 3x+1 = 5^2$$</p>
-        
-        <p><strong>3. Вычисляем:</strong></p>
-        <p>$$5^2 = 25$$</p>
-        <p>$$3x+1 = 25 \\quad \\Rightarrow \\quad 3x = 24 \\quad \\Rightarrow \\quad x = 8$$</p>
-        
-        <p><strong>4. Проверяем ОДЗ:</strong></p>
-        <p>$$8 > -\\frac{1}{3} \\quad \\text{— выполнено}$$</p>
-        
-        <div class="card border-primary mt-2">
-          <div class="card-header bg-primary text-white">
-            <strong>✅ Ответ</strong>
-          </div>
-          <div class="card-body">
-            $$x = 8$$
-          </div>
-        </div>
-      </div>
-    </div>`
-  },
-  {
-    id: "var3-task5",
-    type: "multiplechoices",
-    header: "10. Уравнения, неравенства и их системы. Логарифмические. Показательные",
-    title: "Показательное уравнение",
-    theme: "Показательная функция",
-    text: `Решите уравнение:
-$$4^{x} = 64$$`,
-    choices: [
-      `$x = 3$`,
-      `$x = 2$`,
-      `$x = 4$`,
-      `$x = 5$`,
-      `$x = 1$`
-    ],
-    answers: [`$x = 3$`],
-    hint: `<div class="container">
-      <div class="alert alert-primary">
-        <h5>⚡ Решение показательного уравнения</h5>
-        
-        <p><strong>1. Представляем правую часть как степень с основанием 4:</strong></p>
-        <p>$$64 = 4^3 \\quad \\text{(так как } 4 \\cdot 4 \\cdot 4 = 64\\text{)}$$</p>
-        
-        <p><strong>2. Записываем уравнение:</strong></p>
-        <p>$$4^{x} = 4^{3}$$</p>
-        
-        <p><strong>3. Используем свойство:</strong></p>
-        <p>Если $a > 0$, $a \\neq 1$ и $a^{f(x)} = a^{g(x)}$, то $f(x) = g(x)$</p>
-        <p>$$x = 3$$</p>
-        
-        <div class="card border-primary mt-2">
-          <div class="card-header bg-primary text-white">
-            <strong>✅ Ответ</strong>
-          </div>
-          <div class="card-body">
-            $$x = 3$$
-          </div>
-        </div>
-      </div>
-    </div>`
-  },
+
+ 
   {
     id: "var3-task6",
     type: "multiplechoices",
@@ -1204,49 +830,7 @@ $$(x-3)(x+1) \\ge 0$$`,
       </div>
     </div>`
   },
-  {
-    id: "var4-task2",
-    type: "multiplechoices",
-    header: "1. Числа. Уравнения. Система уравнений",
-    title: "Квадратное уравнение",
-    theme: "Уравнения",
-    text: `Решите уравнение:
-$$x^2 + 6x + 8 = 0$$`,
-    choices: [
-      `$x = -4$ и $x = -2$`,
-      `$x = 4$ и $x = 2$`,
-      `$x = -4$ и $x = 2$`,
-      `$x = 4$ и $x = -2$`,
-      `$x = 8$ и $x = -2$`
-    ],
-    answers: [`$x = -4$ и $x = -2$`],
-    hint: `<div class="container">
-      <div class="alert alert-primary">
-        <h5>📌 Решение квадратного уравнения</h5>
-        <p><strong>1. Записываем коэффициенты:</strong></p>
-        <p>$$a = 1, \\quad b = 6, \\quad c = 8$$</p>
-        
-        <p><strong>2. Вычисляем дискриминант:</strong></p>
-        <p>Формула дискриминанта: $$D = b^2 - 4ac$$</p>
-        <p>$$D = 6^2 - 4 \\cdot 1 \\cdot 8 = 36 - 32 = 4$$</p>
-        <p>$$\\sqrt{D} = \\sqrt{4} = 2$$</p>
-        
-        <p><strong>3. Находим корни:</strong></p>
-        <p>Формула корней: $$x_{1,2} = \\frac{-b \\pm \\sqrt{D}}{2a}$$</p>
-        <p>$$x_{1,2} = \\frac{-6 \\pm 2}{2}$$</p>
-        <p>$$x_1 = \\frac{-6-2}{2} = \\frac{-8}{2} = -4, \\quad x_2 = \\frac{-6+2}{2} = \\frac{-4}{2} = -2$$</p>
-        
-        <div class="card border-primary mt-2">
-          <div class="card-header bg-primary text-white">
-            <strong>✅ Ответ</strong>
-          </div>
-          <div class="card-body">
-            $$x = -4 \\quad \\text{и} \\quad x = -2$$
-          </div>
-        </div>
-      </div>
-    </div>`
-  },
+ 
   {
     id: "var4-task3",
     type: "multiplechoices",
@@ -1305,92 +889,8 @@ $$f(x) = -x^3 + 3x$$`,
       </div>
     </div>`
   },
-  {
-    id: "var4-task4",
-    type: "multiplechoices",
-    header: "10. Уравнения, неравенства и их системы. Логарифмические. Показательные",
-    title: "Логарифмическое уравнение",
-    theme: "Логарифмы",
-    text: `Решите уравнение:
-$$\\log_2(5-x) = 3$$`,
-    choices: [
-      `$x = -3$`,
-      `$x = 3$`,
-      `$x = -2$`,
-      `$x = 2$`,
-      `$x = -4$`
-    ],
-    answers: [`$x = -3$`],
-    hint: `<div class="container">
-      <div class="alert alert-primary">
-        <h5>📚 Решение логарифмического уравнения</h5>
-        
-        <p><strong>1. Находим ОДЗ:</strong></p>
-        <p>$$5-x > 0 \\quad \\Rightarrow \\quad -x > -5 \\quad \\Rightarrow \\quad x < 5$$</p>
-        
-        <p><strong>2. Используем определение логарифма:</strong></p>
-        <p>$$\\log_2(5-x) = 3 \\quad \\Rightarrow \\quad 5-x = 2^3$$</p>
-        
-        <p><strong>3. Вычисляем:</strong></p>
-        <p>$$2^3 = 8$$</p>
-        <p>$$5-x = 8 \\quad \\Rightarrow \\quad -x = 3 \\quad \\Rightarrow \\quad x = -3$$</p>
-        
-        <p><strong>4. Проверяем ОДЗ:</strong></p>
-        <p>$$-3 < 5 \\quad \\text{— выполнено}$$</p>
-        
-        <div class="card border-primary mt-2">
-          <div class="card-header bg-primary text-white">
-            <strong>✅ Ответ</strong>
-          </div>
-          <div class="card-body">
-            $$x = -3$$
-          </div>
-        </div>
-      </div>
-    </div>`
-  },
-  {
-    id: "var4-task5",
-    type: "multiplechoices",
-    header: "10. Уравнения, неравенства и их системы. Логарифмические. Показательные",
-    title: "Показательное уравнение",
-    theme: "Показательная функция",
-    text: `Решите уравнение:
-$$5^{x+1} = 125$$`,
-    choices: [
-      `$x = 2$`,
-      `$x = 3$`,
-      `$x = 1$`,
-      `$x = 4$`,
-      `$x = 0$`
-    ],
-    answers: [`$x = 2$`],
-    hint: `<div class="container">
-      <div class="alert alert-primary">
-        <h5>⚡ Решение показательного уравнения</h5>
-        
-        <p><strong>1. Представляем правую часть как степень с основанием 5:</strong></p>
-        <p>$$125 = 5^3 \\quad \\text{(так как } 5 \\cdot 5 \\cdot 5 = 125\\text{)}$$</p>
-        
-        <p><strong>2. Записываем уравнение:</strong></p>
-        <p>$$5^{x+1} = 5^{3}$$</p>
-        
-        <p><strong>3. Используем свойство:</strong></p>
-        <p>Если $a > 0$, $a \\neq 1$ и $a^{f(x)} = a^{g(x)}$, то $f(x) = g(x)$</p>
-        <p>$$x+1 = 3$$</p>
-        <p>$$x = 2$$</p>
-        
-        <div class="card border-primary mt-2">
-          <div class="card-header bg-primary text-white">
-            <strong>✅ Ответ</strong>
-          </div>
-          <div class="card-body">
-            $$x = 2$$
-          </div>
-        </div>
-      </div>
-    </div>`
-  },
+
+
   {
     id: "var4-task6",
     type: "multiplechoices",
@@ -1582,49 +1082,7 @@ $$(x+5)(x-2) > 0$$`,
       </div>
     </div>`
   },
-  {
-    id: "var5-task2",
-    type: "multiplechoices",
-    header: "1. Числа. Уравнения. Система уравнений",
-    title: "Квадратное уравнение",
-    theme: "Уравнения",
-    text: `Решите уравнение:
-$$x^2 - 2x - 8 = 0$$`,
-    choices: [
-      `$x = -2$ и $x = 4$`,
-      `$x = 2$ и $x = -4$`,
-      `$x = -2$ и $x = -4$`,
-      `$x = 2$ и $x = 4$`,
-      `$x = -8$ и $x = 1$`
-    ],
-    answers: [`$x = -2$ и $x = 4$`],
-    hint: `<div class="container">
-      <div class="alert alert-primary">
-        <h5>📌 Решение квадратного уравнения</h5>
-        <p><strong>1. Записываем коэффициенты:</strong></p>
-        <p>$$a = 1, \\quad b = -2, \\quad c = -8$$</p>
-        
-        <p><strong>2. Вычисляем дискриминант:</strong></p>
-        <p>Формула дискриминанта: $$D = b^2 - 4ac$$</p>
-        <p>$$D = (-2)^2 - 4 \\cdot 1 \\cdot (-8) = 4 + 32 = 36$$</p>
-        <p>$$\\sqrt{D} = \\sqrt{36} = 6$$</p>
-        
-        <p><strong>3. Находим корни:</strong></p>
-        <p>Формула корней: $$x_{1,2} = \\frac{-b \\pm \\sqrt{D}}{2a}$$</p>
-        <p>$$x_{1,2} = \\frac{2 \\pm 6}{2}$$</p>
-        <p>$$x_1 = \\frac{2-6}{2} = \\frac{-4}{2} = -2, \\quad x_2 = \\frac{2+6}{2} = \\frac{8}{2} = 4$$</p>
-        
-        <div class="card border-primary mt-2">
-          <div class="card-header bg-primary text-white">
-            <strong>✅ Ответ</strong>
-          </div>
-          <div class="card-body">
-            $$x = -2 \\quad \\text{и} \\quad x = 4$$
-          </div>
-        </div>
-      </div>
-    </div>`
-  },
+  
   {
     id: "var5-task3",
     type: "multiplechoices",
@@ -1677,92 +1135,8 @@ $$f(x) = x^2 - 4x + 3$$`,
       </div>
     </div>`
   },
-  {
-    id: "var5-task4",
-    type: "multiplechoices",
-    header: "10. Уравнения, неравенства и их системы. Логарифмические. Показательные",
-    title: "Логарифмическое уравнение",
-    theme: "Логарифмы",
-    text: `Решите уравнение:
-$$\\log_{0.5}(x+4) = -2$$`,
-    choices: [
-      `$x = 0$`,
-      `$x = 4$`,
-      `$x = -4$`,
-      `$x = 2$`,
-      `$x = -2$`
-    ],
-    answers: [`$x = 0$`],
-    hint: `<div class="container">
-      <div class="alert alert-primary">
-        <h5>📚 Решение логарифмического уравнения</h5>
-        
-        <p><strong>1. Находим ОДЗ:</strong></p>
-        <p>$$x+4 > 0 \\quad \\Rightarrow \\quad x > -4$$</p>
-        
-        <p><strong>2. Используем определение логарифма:</strong></p>
-        <p>$$\\log_{0.5}(x+4) = -2 \\quad \\Rightarrow \\quad x+4 = (0.5)^{-2}$$</p>
-        
-        <p><strong>3. Вычисляем:</strong></p>
-        <p>$$0.5 = \\frac{1}{2} \\quad \\Rightarrow \\quad \\left(\\frac{1}{2}\\right)^{-2} = 2^2 = 4$$</p>
-        <p>$$x+4 = 4 \\quad \\Rightarrow \\quad x = 0$$</p>
-        
-        <p><strong>4. Проверяем ОДЗ:</strong></p>
-        <p>$$0 > -4 \\quad \\text{— выполнено}$$</p>
-        
-        <div class="card border-primary mt-2">
-          <div class="card-header bg-primary text-white">
-            <strong>✅ Ответ</strong>
-          </div>
-          <div class="card-body">
-            $$x = 0$$
-          </div>
-        </div>
-      </div>
-    </div>`
-  },
-  {
-    id: "var5-task5",
-    type: "multiplechoices",
-    header: "10. Уравнения, неравенства и их системы. Логарифмические. Показательные",
-    title: "Показательное уравнение",
-    theme: "Показательная функция",
-    text: `Решите уравнение:
-$$2^{x-2} = 32$$`,
-    choices: [
-      `$x = 7$`,
-      `$x = 6$`,
-      `$x = 5$`,
-      `$x = 8$`,
-      `$x = 4$`
-    ],
-    answers: [`$x = 7$`],
-    hint: `<div class="container">
-      <div class="alert alert-primary">
-        <h5>⚡ Решение показательного уравнения</h5>
-        
-        <p><strong>1. Представляем правую часть как степень с основанием 2:</strong></p>
-        <p>$$32 = 2^5 \\quad \\text{(так как } 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 = 32\\text{)}$$</p>
-        
-        <p><strong>2. Записываем уравнение:</strong></p>
-        <p>$$2^{x-2} = 2^{5}$$</p>
-        
-        <p><strong>3. Используем свойство:</strong></p>
-        <p>Если $a > 0$, $a \\neq 1$ и $a^{f(x)} = a^{g(x)}$, то $f(x) = g(x)$</p>
-        <p>$$x-2 = 5$$</p>
-        <p>$$x = 7$$</p>
-        
-        <div class="card border-primary mt-2">
-          <div class="card-header bg-primary text-white">
-            <strong>✅ Ответ</strong>
-          </div>
-          <div class="card-body">
-            $$x = 7$$
-          </div>
-        </div>
-      </div>
-    </div>`
-  },
+
+
   {
     id: "var5-task6",
     type: "multiplechoices",
@@ -2452,29 +1826,7 @@ $$(x+3)(x-4) \\le 0$$`,
       </div>
     </div>`
   },
-  {
-    id: "var6-task2",
-    type: "multiplechoices",
-    header: "1. Числа. Уравнения. Система уравнений",
-    title: "Квадратное уравнение",
-    theme: "Уравнения",
-    text: `Решите уравнение:
-$$x^2 + 2x - 3 = 0$$`,
-    choices: [
-      `$x = -3$ и $x = 1$`,
-      `$x = 3$ и $x = -1$`,
-      `$x = -3$ и $x = -1$`,
-      `$x = 3$ и $x = 1$`,
-      `$x = 0$ и $x = -2$`
-    ],
-    answers: [`$x = -3$ и $x = 1$`],
-    hint: `<div class="container">
-      <div class="alert alert-info">
-        <p>D = 4 + 12 = 16, √D=4</p>
-        <p>x₁ = (-2-4)/2 = -3, x₂ = (-2+4)/2 = 1</p>
-      </div>
-    </div>`
-  },
+
   {
     id: "var6-task3",
     type: "multiplechoices",
@@ -2499,51 +1851,8 @@ $$f(x) = -x^2 + 2x + 3$$`,
       </div>
     </div>`
   },
-  {
-    id: "var6-task4",
-    type: "multiplechoices",
-    header: "10. Уравнения, неравенства и их системы. Логарифмические. Показательные",
-    title: "Логарифмическое уравнение",
-    theme: "Логарифмы",
-    text: `Решите уравнение:
-$$\\log_4(2x-1) = 2$$`,
-    choices: [
-      `$x = 8.5$`,
-      `$x = 8$`,
-      `$x = 9$`,
-      `$x = 7.5$`,
-      `$x = 10$`
-    ],
-    answers: [`$x = 8.5$`],
-    hint: `<div class="container">
-      <div class="alert alert-info">
-        <p>ОДЗ: 2x-1 > 0 ⇒ x > 0.5</p>
-        <p>$2x-1 = 4^2 = 16$ ⇒ $2x=17$ ⇒ $x=8.5$</p>
-      </div>
-    </div>`
-  },
-  {
-    id: "var6-task5",
-    type: "multiplechoices",
-    header: "10. Уравнения, неравенства и их системы. Логарифмические. Показательные",
-    title: "Показательное уравнение",
-    theme: "Показательная функция",
-    text: `Решите уравнение:
-$$3^{2x} = 81$$`,
-    choices: [
-      `$x = 2$`,
-      `$x = 4$`,
-      `$x = 3$`,
-      `$x = 1$`,
-      `$x = 0$`
-    ],
-    answers: [`$x = 2$`],
-    hint: `<div class="container">
-      <div class="alert alert-info">
-        <p>$3^{2x} = 81 = 3^4$ ⇒ 2x=4 ⇒ x=2</p>
-      </div>
-    </div>`
-  },
+
+ 
   {
     id: "var6-task6",
     type: "multiplechoices",
