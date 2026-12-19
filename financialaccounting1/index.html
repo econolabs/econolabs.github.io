@@ -5,7 +5,7 @@
     <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-   <link rel="stylesheet" href="../dist/original.css" />
+    <link rel="stylesheet" href="../dist/original.css" />
 
     <script src="../dist/formula-parser.min.js"></script>
     <script src="../dist/react18.3.1.production.min.js"></script>
@@ -14,10 +14,41 @@
     <script src="../dist/react-bootstrap1.6.8.min.js"></script>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 
-     <script src="./quizesSets.js"></script>
+    <script src="./quizesSets.js"></script>
 
     <title>Бухгалтерский финансовый учет 1</title>
+
+    <style>
+        .badge-method {
+            background-color: #217346;
+            color: white;
+            font-size: 0.8rem;
+            padding: 0.3rem 0.6rem;
+            border-radius: 20px;
+        }
+
+        .keyword {
+            background-color: #e9ecef;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+
+        .list-group-item-action {
+            cursor: pointer;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .toc-card .card-header h4 {
+            font-weight: 600;
+        }
+    </style>
 </head>
 
 <body data-api="AIzaSyDUamZR2aXuP2rFG1AFpb1Ni8aZA5uhSj4" data-base="fincalculations"
@@ -53,21 +84,140 @@
         </div>
     </nav>
 
-    <div class="container">
+    <div class="container my-4">
 
-        <h1 class="text-secondary">Бухгалтерский финансовый учет 1</h1>
-        <h5 class="text-secondary">Лекции 2 часа</h5>
+        <h1 style="color: #217346; font-weight: 600" class="mb-4">
+            <i class="bi bi-calculator mr-2"></i>
+            Бухгалтерский финансовый учет 1
+        </h1>
+        <h5 class="text-secondary mb-4">Лекции 2 часа</h5>
 
+        <h1 class="text-primary">Оглавление</h1>
 
-        <div class="card my-3" style="max-width:800px;">
+        <!-- ==================== ОГЛАВЛЕНИЕ ==================== -->
+        <div class="card my-3 toc-card" style="max-width: 900px">
+            <img loading="lazy" class="card-img-top" src="../h1title.jpg" alt="Оглавление дисциплины"
+                style="filter: grayscale(1);">
+            <div class="card-body">
+                <h3 class="card-title">Основы организации финансового учета и отчетность</h3>
+
+                <!-- Тема 1 -->
+                <div class="card mt-3 border-primary">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0"><i class="bi bi-diagram-3 mr-2"></i> Тема 1. Основы организации финансового учета</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group list-group-flush">
+                            <a href="#theme1_1" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                1.1 Методический этап организации учета
+                                <span class="badge badge-primary badge-pill">theme1_1</span>
+                            </a>
+                            <a href="#theme1_2" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                1.2 Классификация счетов: активные и пассивные
+                                <span class="badge badge-primary badge-pill">theme1_2</span>
+                            </a>
+                            <a href="#theme1_3" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                1.3 Активно-пассивные счета
+                                <span class="badge badge-primary badge-pill">theme1_3</span>
+                            </a>
+                            <a href="#theme1_4" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                1.4 Иерархия счетов: синтетический → аналитический
+                                <span class="badge badge-primary badge-pill">theme1_4</span>
+                            </a>
+                            <a href="#theme1_5" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                1.5 Субконто (аналитические признаки)
+                                <span class="badge badge-primary badge-pill">theme1_5</span>
+                            </a>
+                            <a href="#theme1_6" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                1.6 Контрарные (регулирующие) счета
+                                <span class="badge badge-primary badge-pill">theme1_6</span>
+                            </a>
+                            <a href="#theme1_7" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                1.7 Сопоставляющие (результатные) счета
+                                <span class="badge badge-primary badge-pill">theme1_7</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Тема 2 -->
+                <div class="card mt-3 border-success">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0"><i class="bi bi-file-earmark-bar-graph mr-2"></i> Тема 2. Бухгалтерская отчетность как конечная цель финансового учета</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group list-group-flush">
+                            <a href="#theme2_1" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                2.1 Баланс: активы и пассивы
+                                <span class="badge badge-success badge-pill">theme2_1</span>
+                            </a>
+                            <a href="#theme2_2" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                2.2 Прогноз финансовых результатов
+                                <span class="badge badge-success badge-pill">theme2_2</span>
+                            </a>
+                            <a href="#theme2_3" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                2.3 Отчет о движении денежных средств (прямой и косвенный методы)
+                                <span class="badge badge-success badge-pill">theme2_3</span>
+                            </a>
+                            <a href="#theme2_4" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                2.4 Отчет об изменении капитала
+                                <span class="badge badge-success badge-pill">theme2_4</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Тема 3 -->
+                <div class="card mt-3 border-warning">
+                    <div class="card-header bg-warning text-dark">
+                        <h4 class="mb-0"><i class="bi bi-cash-coin mr-2"></i> Тема 3. Расчетные операции и налогообложение (НДС, налог на прибыль)</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group list-group-flush">
+                            <a href="#theme3_1" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                3.1 Кейс: ВВП, НДС, налог с продаж
+                                <span class="badge badge-warning badge-pill">theme3_1</span>
+                            </a>
+                            <a href="#theme3_2" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                3.2 Виды расчетных операций
+                                <span class="badge badge-warning badge-pill">theme3_2</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Тема 4 -->
+                <div class="card mt-3 border-info">
+                    <div class="card-header bg-info text-white">
+                        <h4 class="mb-0"><i class="bi bi-patch-question mr-2"></i> Тесты и интерактивная работа</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group list-group-flush">
+                            <a href="#theme12_2" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                12.2 Тесты: соответствие счетов разделам баланса
+                                <span class="badge badge-info badge-pill">theme12_2</span>
+                            </a>
+                            <a href="#theme12_3" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                12.3 Интерактивная работа
+                                <span class="badge badge-info badge-pill">theme12_3</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== ТЕМА 1 ==================== -->
+        <div class="card my-3" style="max-width:800px;" id="theme1_1">
             <p>
                 <img loading="lazy" class="card-img-top" src="../h1title.jpg" alt="Система счетов бухгалтерского учета"
                     style="filter: grayscale(1);">
             </p>
 
-
             <div class="card-body">
-                <h3 class="card-title">Тема 1. Основы организации финансового учета</h3>
+                <h3 class="card-title">
+                    <span class="badge-method mr-2">1.1</span> Основы организации финансового учета
+                </h3>
 
 
                 1. Методический этап — на нем выбирают определенные способы и приемы бухгалтерского учета, которые
@@ -109,8 +259,13 @@
                     Всегда иметь с собой на занятиях <br>
                     Знать близко к тексту<br>
                 </div>
+            </div>
+        </div>
 
-                <h5>1. Классификация счетов по экономическому содержанию</h5>
+        <!-- ==================== 1.2 ==================== -->
+        <div class="card my-3" style="max-width:800px;" id="theme1_2">
+            <div class="card-body">
+                <h5><span class="badge-method mr-2">1.2</span> Классификация счетов по экономическому содержанию</h5>
                 <div class="row">
                     <div class="col-md-6">
                         <div class="card mb-2">
@@ -139,8 +294,13 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
 
-                <h5 class="mt-3">2. Активно-пассивные счета</h5>
+        <!-- ==================== 1.3 ==================== -->
+        <div class="card my-3" style="max-width:800px;" id="theme1_3">
+            <div class="card-body">
+                <h5><span class="badge-method mr-2">1.3</span> Активно-пассивные счета</h5>
                 <p>Учитывают как активы, так и обязательства. Могут иметь два сальдо.</p>
 
                 <div class="table-responsive">
@@ -179,8 +339,13 @@
                         </tbody>
                     </table>
                 </div>
+            </div>
+        </div>
 
-                <h5 class="mt-3">3. Иерархия счетов: от синтетического к аналитическому</h5>
+        <!-- ==================== 1.4 ==================== -->
+        <div class="card my-3" style="max-width:800px;" id="theme1_4">
+            <div class="card-body">
+                <h5><span class="badge-method mr-2">1.4</span> Иерархия счетов: от синтетического к аналитическому</h5>
 
                 <div class="row align-items-center mb-3">
                     <div class="col-md-4 text-center">
@@ -205,8 +370,13 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
 
-                <h5>4. Субконто (аналитические признаки)</h5>
+        <!-- ==================== 1.5 ==================== -->
+        <div class="card my-3" style="max-width:800px;" id="theme1_5">
+            <div class="card-body">
+                <h5><span class="badge-method mr-2">1.5</span> Субконто (аналитические признаки)</h5>
                 <p>Современные системы учета (1С и аналоги) используют измерения "субконто":</p>
                 <ul>
                     <li><strong>Виды субконто:</strong>
@@ -225,8 +395,13 @@
                         </ul>
                     </li>
                 </ul>
+            </div>
+        </div>
 
-                <h5 class="mt-3">5. Контрарные (регулирующие) счета</h5>
+        <!-- ==================== 1.6 ==================== -->
+        <div class="card my-3" style="max-width:800px;" id="theme1_6">
+            <div class="card-body">
+                <h5><span class="badge-method mr-2">1.6</span> Контрарные (регулирующие) счета</h5>
                 <p>Корректируют оценку основных счетов. Уменьшают стоимость активов.</p>
 
                 <div class="table-responsive">
@@ -261,8 +436,13 @@
                         </tbody>
                     </table>
                 </div>
+            </div>
+        </div>
 
-                <h5 class="mt-3">6. Сопоставляющие (результатные) счета</h5>
+        <!-- ==================== 1.7 ==================== -->
+        <div class="card my-3" style="max-width:800px;" id="theme1_7">
+            <div class="card-body">
+                <h5><span class="badge-method mr-2">1.7</span> Сопоставляющие (результатные) счета</h5>
                 <div class="row">
                     <div class="col-md-6">
                         <div class="card">
@@ -298,16 +478,18 @@
                         механизм "субконто", что позволяет получать детализированные отчеты по любому измерению: по
                         контрагентам, номенклатуре, проектам и т.д.</small>
                 </div>
-
             </div>
         </div>
 
-        <div class="card my-3" style="max-width:800px;">
+        <!-- ==================== ТЕМА 2 ==================== -->
+        <div class="card my-3" style="max-width:800px;" id="theme2_1">
             <p>
                 <img loading="lazy" class="card-img-top" src="../h1title2.jpg" alt="1" style="filter: grayscale(1);">
             </p>
             <div class="card-body">
-                <h3 class="card-title">Тема 2. Бухгалтерская отчетность как конечная цель финансового учета</h3>
+                <h3 class="card-title">
+                    <span class="badge-method mr-2">2.1</span> Бухгалтерская отчетность как конечная цель финансового учета
+                </h3>
 
 
                 Отчетность в финансовом учете обычно делят на бухгалтерскую (финансовую), внутрихозяйственную
@@ -395,14 +577,13 @@
                     </div>
 
                 </div>
+            </div>
+        </div>
 
-
-                <br>
-
-       
-
-
-                <h3 class="text-secondary">Прогноз финансовых результатов</h3>
+        <!-- ==================== 2.2 ==================== -->
+        <div class="card my-3" style="max-width:800px;" id="theme2_2">
+            <div class="card-body">
+                <h3 class="text-secondary"><span class="badge-method mr-2">2.2</span> Прогноз финансовых результатов</h3>
 
                 <p>Обороты за период</p>
 
@@ -425,8 +606,13 @@
                         </tr>
                     </tbody>
                 </table>
+            </div>
+        </div>
 
-                <h3 class="text-secondary">Отчет об изменении денежных средств</h3>
+        <!-- ==================== 2.3 ==================== -->
+        <div class="card my-3" style="max-width:800px;" id="theme2_3">
+            <div class="card-body">
+                <h3 class="text-secondary"><span class="badge-method mr-2">2.3</span> Отчет об изменении денежных средств</h3>
 
                 <p>Обороты за период</p>
 
@@ -544,7 +730,7 @@
                     </tbody>
                 </table>
 
-                <h4 class="text-secondary">Косвенный метод анализа</h2>
+                <h4 class="text-secondary">Косвенный метод анализа</h4>
 
                     <p>Как влияет на изменение денежных средств ceteris paribus?</p>
 
@@ -555,9 +741,13 @@
                         <li>Увеличение конкретного долга?</li>
                         <li>Уменьшение конкретного долга?</li>
                     </ul>
+            </div>
+        </div>
 
-                    <h3 class="text-secondary">Отчет об изменении капитала
-                </h4>
+        <!-- ==================== 2.4 ==================== -->
+        <div class="card my-3" style="max-width:800px;" id="theme2_4">
+            <div class="card-body">
+                <h3 class="text-secondary"><span class="badge-method mr-2">2.4</span> Отчет об изменении капитала</h3>
 
                 <p>Обороты за период</p>
 
@@ -590,14 +780,16 @@
             </div>
         </div>
 
-
-       <!-- Карточка 1: Виды расчетных операций в малом бизнесе -->
-        <div class="card my-3" style="max-width:800px;">
+        <!-- ==================== ТЕМА 3 ==================== -->
+        <!-- Карточка 1: Виды расчетных операций в малом бизнесе -->
+        <div class="card my-3" style="max-width:800px;" id="theme3_1">
             <p>
                 <img loading="lazy" class="card-img-top" src="../h1title.jpg" alt="Расчетные операции" style="filter: grayscale(1);">
             </p>
             <div class="card-body">
-                <h3 class="card-title">Расчетные операции и налогообложение по НДС и налогу на прибыль</h3>
+                <h3 class="card-title">
+                    <span class="badge-method mr-2">3.1</span> Расчетные операции и налогообложение по НДС и налогу на прибыль
+                </h3>
 
 <div><div class="card bg-light" style="width: 95%; margin: 1rem;"><div class="card-header">Кейс</div>
 <div class="card-body"><img class="card-img-top" src="/vat.jpg"><div class="card-title h5">ВВП, НДС, Налог с продаж</div><p class="card-text"></p><div class="table-responsive-md"><table class="table table-sm table-striped  table-hover"><thead><tr><th>НДС</th><th>Предприятие</th><th>Налог с продаж</th></tr></thead><tbody><tr><td><input type="text" class="form-control form-control-sm"  ></td><td>Нарубили лес на 100 ден. ед.</td><td><input type="text" class="form-control form-control-sm"  ></td></tr><tr><td><input type="text" class="form-control form-control-sm" ></td><td style="padding: 1">Изготовили из леса ДСП и продали за 500 ден. ед.</td><td><input type="text" class="form-control form-control-sm"  ></td></tr><tr><td><input type="text" class="form-control form-control-sm"  ></td><td>Изготовили из ДСП мебель и продали за 1000 ден. ед.</td><td><input type="text" class="form-control form-control-sm"  ></td></tr></tbody></table></div></div></div></div>
@@ -614,7 +806,13 @@
                     Подробнее про системы налогообложения
                    </a><br>                   
                 </div>
+            </div>
+        </div>
 
+        <!-- ==================== 3.2 ==================== -->
+        <div class="card my-3" style="max-width:800px;" id="theme3_2">
+            <div class="card-body">
+                <h4><span class="badge-method mr-2">3.2</span> Виды расчетных операций</h4>
                 <div>
                     <p><strong>Расчетные операции</strong> — это движение денежных средств и оформление обязательств между участниками хозяйственной деятельности.</p>
                     <p><strong>Основные виды расчетов:</strong></p>
@@ -633,73 +831,66 @@
             </div>
         </div>
 
-
-
-
-      <!-- Блок с тестами -->
+        <!-- ==================== Блок с тестами ==================== -->
         <div class="card mb-1" style="max-width: 800px" id="theme12_2">
           <img src="../quiz.avif" class="card-img-top" style="filter: grayscale(1)" alt="quiz" />
           <div class="card-body">
-<h3 class="card-title"><span class="badge-method mr-2">12.2</span> Тесты</h3>
+            <h3 class="card-title"><span class="badge-method mr-2">12.2</span> Тесты</h3>
             <div class="card shadow-sm">
    
-    <div class="card-body">
+              <div class="card-body">
 
-       
+                <table class="table table-sm">
+                    <thead class="table-light">
+                        <tr>
+                            <th>АКТИВЫ (слева)</th>
+                            <th>Счета</th>
+                            <th style="text-align:center">ПАССИВЫ (справа)</th>
+                            <th>Счета</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Основные средства</td>
+                            <td>01 (остаточная стоимость: 01 минус 02, 08 - незаконченные вложения)</td>
+                            <td>Уставный капитал</td>
+                            <td>80</td>
+                        </tr>
+                        <tr>
+                            <td>Материалы</td>
+                            <td>10</td>
+                            <td>Нераспределенная прибыль</td>
+                            <td>84 (кредитовое сальдо); 99 — в течение года; 90 — закрывается на 99 ежемесячно</td>
+                        </tr>
+                        <tr>
+                            <td>Незавершенное производство</td>
+                            <td>20, 23, 29</td>
+                            <td>Долгосрочный кредит</td>
+                            <td>67</td>
+                        </tr>
+                        <tr>
+                            <td>Готовая продукция</td>
+                            <td>43</td>
+                            <td>Краткосрочный кредит</td>
+                            <td>66</td>
+                        </tr>
+                        <tr>
+                            <td>Дебиторская задолженность</td>
+                            <td>62 (дебет), 60 (дебет — авансы выданные), 75 (дебет), 76 (дебет), 71 (дебет)</td>
+                            <td>Кредиторская задолженность</td>
+                            <td>60 (кредит), 62 (кредит — авансы полученные), 70, 68, 69, 75 (кредит), 76 (кредит)</td>
+                        </tr>
+                        <tr>
+                            <td>Деньги</td>
+                            <td>50, 51, 52, 55</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
 
-        <table class="table table-sm">
-            <thead class="table-light">
-                <tr>
-                    <th>АКТИВЫ (слева)</th>
-                    <th>Счета</th>
-                    <th style="text-align:center">ПАССИВЫ (справа)</th>
-                    <th>Счета</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Основные средства</td>
-                    <td>01 (остаточная стоимость: 01 минус 02, 08 - незаконченные вложения)</td>
-                    <td>Уставный капитал</td>
-                    <td>80</td>
-                </tr>
-                <tr>
-                    <td>Материалы</td>
-                    <td>10</td>
-                    <td>Нераспределенная прибыль</td>
-                    <td>84 (кредитовое сальдо); 99 — в течение года; 90 — закрывается на 99 ежемесячно</td>
-                </tr>
-                <tr>
-                    <td>Незавершенное производство</td>
-                    <td>20, 23, 29</td>
-                    <td>Долгосрочный кредит</td>
-                    <td>67</td>
-                </tr>
-                <tr>
-                    <td>Готовая продукция</td>
-                    <td>43</td>
-                    <td>Краткосрочный кредит</td>
-                    <td>66</td>
-                </tr>
-                <tr>
-                    <td>Дебиторская задолженность</td>
-                    <td>62 (дебет), 60 (дебет — авансы выданные), 75 (дебет), 76 (дебет), 71 (дебет)</td>
-                    <td>Кредиторская задолженность</td>
-                    <td>60 (кредит), 62 (кредит — авансы полученные), 70, 68, 69, 75 (кредит), 76 (кредит)</td>
-                </tr>
-                <tr>
-                    <td>Деньги</td>
-                    <td>50, 51, 52, 55</td>
-                    <td></td>
-                    <td></td>
-                </tr>
-            </tbody>
-        </table>
-
-      
-
-    </div>
-</div>
+              </div>
+            </div>
             <div class="container" id="formcontainer" style="display: none">
               <form>
                 <div class="mb-3">
@@ -752,22 +943,16 @@
           </div>
         </div>
 
-
-
-        <div class="card my-3" id="theme12_3">
+        <div class="card my-3" id="theme12_3" style="max-width: 800px">
             <p>
                 <img loading="lazy" class="card-img-top" src="../h1title5.jpg" alt="1" style="filter: grayscale(1);">
             </p>
             <div class="card-body">
-<h3 class="card-title"><span class="badge-method mr-2">12.3</span> Интерактивная работа</h3>
+                <h3 class="card-title"><span class="badge-method mr-2">12.3</span> Интерактивная работа</h3>
                 <div id="simpleaccounting" class="container" 
                 data-openquizid="financialaccounting1"></div>
             </div>
         </div>
-
-
-
-
 
     </div>
 

@@ -1,0 +1,2179 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <link rel="stylesheet" href="../dist/original.css" />
+
+    <script src="../dist/formula-parser.min.js"></script>
+    <script src="../dist/react18.3.1.production.min.js"></script>
+    <script src="../dist/react-dom18.3.1.production.min.js"></script>
+    <script src="../dist/redux-toolkit.umd.min.js"></script>
+    <script src="../dist/react-bootstrap1.6.8.min.js"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <script src="./quizesSets.js"></script>
+
+    <!-- highlight.js CSS (тема) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github.min.css"
+    />
+    <!-- highlight.js JS -->
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+    <!-- нужные языки (html/xml, css, javascript, sql, json) -->
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/languages/sql.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/languages/json.min.js"></script>
+
+    <title>
+      Компьютерные информационные технологии в документоведении и архивном деле
+    </title>
+
+    <style>
+      .badge-method {
+        background-color: #217346;
+        color: white;
+        font-size: 0.8rem;
+        padding: 0.3rem 0.6rem;
+        border-radius: 20px;
+      }
+
+      .keyword {
+        background-color: #e9ecef;
+        padding: 0.2rem 0.5rem;
+        border-radius: 4px;
+        font-family: monospace;
+        font-size: 0.9rem;
+      }
+
+      .list-group-item-action {
+        cursor: pointer;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .toc-card .card-header h4 {
+        font-weight: 600;
+      }
+    </style>
+  </head>
+
+  <body
+    data-api="AIzaSyDUamZR2aXuP2rFG1AFpb1Ni8aZA5uhSj4"
+    data-base="fincalculations"
+    data-app="1:892270777573:web:bdc13e9b47334b4319700c"
+  >
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <a target="_blank" class="navbar-brand" href="/">Econolabs</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-toggle="collapse"
+        data-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="#"><span class="sr-only"></span></a>
+          </li>
+        </ul>
+        <form class="form-inline my-2 my-lg-0">
+          <a href="https://vk.com/dmglvn">
+            <img
+              loading="lazy"
+              src="https://sun9-37.userapi.com/c317630/v317630439/76a0/Bz6QTfBog0I.jpg?ava=1"
+              alt=""
+              style="
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                filter: grayscale(100%);
+                object-fit: cover;
+              "
+            />
+          </a>
+        </form>
+      </div>
+    </nav>
+
+    <div class="container my-4">
+      <h1 style="color: #217346; font-weight: 600" class="mb-4">
+        <i class="bi bi-calculator mr-2"></i>
+        Компьютерные информационные технологии в документоведении и архивном
+        деле
+      </h1>
+      <h5 class="text-secondary mb-4">
+        Практическая работа · CRUD-приложение на основе браузерных технологий
+      </h5>
+
+      <h1 class="text-primary">Оглавление</h1>
+
+      <!-- ==================== ОГЛАВЛЕНИЕ ==================== -->
+      <div class="card my-3 toc-card" style="max-width: 900px">
+        <img
+          loading="lazy"
+          class="card-img-top"
+          src="../h1title.jpg"
+          alt="Оглавление дисциплины"
+          style="filter: grayscale(1)"
+        />
+        <div class="card-body">
+          <h3 class="card-title">
+            CRUD-приложение: localStorage, SQLite.js, Supabase, Firebase
+          </h3>
+
+          <!-- Тема 1 -->
+          <div class="card mt-3 border-primary">
+            <div class="card-header bg-primary text-white">
+              <h4 class="mb-0">
+                <i class="bi bi-diagram-3 mr-2"></i> Тема 1. Постановка задачи и
+                CRUD-архитектура
+              </h4>
+            </div>
+            <div class="card-body">
+              <div class="list-group list-group-flush">
+                <a
+                  href="#theme1_1"
+                  class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                >
+                  1.1 Что такое CRUD и модель данных архива
+                  <span class="badge badge-primary badge-pill">theme1_1</span>
+                </a>
+                <a
+                  href="#theme1_2"
+                  class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                >
+                  1.2 Схема документа: поля, идентификаторы, связи
+                  <span class="badge badge-primary badge-pill">theme1_2</span>
+                </a>
+                <a
+                  href="#theme1_3"
+                  class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                >
+                  1.3 Интерфейс на Bootstrap: таблица, формы, модальные окна
+                  <span class="badge badge-primary badge-pill">theme1_3</span>
+                </a>
+                <a
+                  href="#theme1_4"
+                  class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                >
+                  1.4 Валидация и обработка ошибок
+                  <span class="badge badge-primary badge-pill">theme1_4</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Тема 2 -->
+          <div class="card mt-3 border-success">
+            <div class="card-header bg-success text-white">
+              <h4 class="mb-0">
+                <i class="bi bi-hdd-stack mr-2"></i> Тема 2. Хранение данных в
+                браузере
+              </h4>
+            </div>
+            <div class="card-body">
+              <div class="list-group list-group-flush">
+                <a
+                  href="#theme2_1"
+                  class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                >
+                  2.1 localStorage: CRUD без сервера
+                  <span class="badge badge-success badge-pill">theme2_1</span>
+                </a>
+                <a
+                  href="#theme2_2"
+                  class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                >
+                  2.2 SQLite.js (sql.js / wa-sqlite): SQL в браузере
+                  <span class="badge badge-success badge-pill">theme2_2</span>
+                </a>
+                <a
+                  href="#theme2_3"
+                  class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                >
+                  2.3 Экспорт и импорт базы (файл, JSON)
+                  <span class="badge badge-success badge-pill">theme2_3</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Тема 3 -->
+          <div class="card mt-3 border-warning">
+            <div class="card-header bg-warning text-dark">
+              <h4 class="mb-0">
+                <i class="bi bi-cloud-arrow-up mr-2"></i> Тема 3. Облачные
+                бэкенды: Supabase и Firebase
+              </h4>
+            </div>
+            <div class="card-body">
+              <div class="list-group list-group-flush">
+                <a
+                  href="#theme3_1"
+                  class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                >
+                  3.1 Supabase: таблицы, REST/JS SDK, RLS
+                  <span class="badge badge-warning badge-pill">theme3_1</span>
+                </a>
+                <a
+                  href="#theme3_2"
+                  class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                >
+                  3.2 Firebase: Firestore, коллекции, правила
+                  <span class="badge badge-warning badge-pill">theme3_2</span>
+                </a>
+                <a
+                  href="#theme3_3"
+                  class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                >
+                  3.3 Сравнение подходов и выбор хранилища
+                  <span class="badge badge-warning badge-pill">theme3_3</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Тема 4 -->
+          <div class="card mt-3 border-info">
+            <div class="card-header bg-info text-white">
+              <h4 class="mb-0">
+                <i class="bi bi-patch-question mr-2"></i> Тесты и интерактивная
+                работа
+              </h4>
+            </div>
+            <div class="card-body">
+              <div class="list-group list-group-flush">
+                <a
+                  href="#theme12_2"
+                  class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                >
+                  Тесты: CRUD, хранилища, SQL, облака
+                  <span class="badge badge-info badge-pill">theme12_2</span>
+                </a>
+                <a
+                  href="#theme12_3"
+                  class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                >
+                  Интерактивная работа
+                  <span class="badge badge-info badge-pill">theme12_3</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== ТЕМА 1 ==================== -->
+      <div class="card my-3" style="max-width: 800px" id="theme1_1">
+        <p>
+          <img
+            loading="lazy"
+            class="card-img-top"
+            src="../h1title.jpg"
+            alt="CRUD-архитектура"
+            style="filter: grayscale(1)"
+          />
+        </p>
+
+        <div class="card-body">
+          <h3 class="card-title">
+            <span class="badge-method mr-2">1.1</span> Что такое CRUD и модель
+            данных архива
+          </h3>
+
+          <p><strong>CRUD</strong> — четыре базовые операции над данными:</p>
+          <ul>
+            <li>
+              <strong>Create</strong> — создать запись (документ, дело, опись);
+            </li>
+            <li>
+              <strong>Read</strong> — прочитать / найти запись (поиск, фильтр,
+              сортировка);
+            </li>
+            <li><strong>Update</strong> — изменить запись;</li>
+            <li><strong>Delete</strong> — удалить запись.</li>
+          </ul>
+
+          <p>
+            В документоведении и архивном деле CRUD-приложение удобно строить
+            вокруг сущности <span class="keyword">Документ</span> или
+            <span class="keyword">Дело</span>:
+          </p>
+
+          <div class="table-responsive">
+            <table class="table table-sm">
+              <thead class="table-light">
+                <tr>
+                  <th>Поле</th>
+                  <th>Тип</th>
+                  <th>Назначение</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>id</strong></td>
+                  <td>UUID / integer</td>
+                  <td>Уникальный идентификатор записи</td>
+                </tr>
+                <tr>
+                  <td><strong>title</strong></td>
+                  <td>string</td>
+                  <td>Заголовок документа / название дела</td>
+                </tr>
+                <tr>
+                  <td><strong>doc_type</strong></td>
+                  <td>string</td>
+                  <td>Вид документа (приказ, письмо, акт)</td>
+                </tr>
+                <tr>
+                  <td><strong>date</strong></td>
+                  <td>date</td>
+                  <td>Дата документа</td>
+                </tr>
+                <tr>
+                  <td><strong>storage</strong></td>
+                  <td>string</td>
+                  <td>Место хранения (фонд, опись, дело)</td>
+                </tr>
+                <tr>
+                  <td><strong>notes</strong></td>
+                  <td>text</td>
+                  <td>Примечания</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="alert alert-primary m-3">
+            <strong>Задание:</strong> спроектируйте свою схему для сущности
+            «Дело» (номер, заголовок, крайние даты, количество листов, фонд,
+            опись) и обоснуйте выбор типов полей.
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 1.2 ==================== -->
+      <div class="card my-3" style="max-width: 800px" id="theme1_2">
+        <div class="card-body">
+          <h5>
+            <span class="badge-method mr-2">1.2</span> Схема документа: поля,
+            идентификаторы, связи
+          </h5>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="card mb-2">
+                <div class="card-body p-2">
+                  <h6 class="card-title mb-1">Идентификатор</h6>
+                  <ul class="small mb-0">
+                    <li>
+                      <strong>Автоинкремент</strong> — просто, но конфликтует
+                      при синхронизации;
+                    </li>
+                    <li>
+                      <strong>UUID</strong> — глобально уникален, удобен для
+                      облака;
+                    </li>
+                    <li>
+                      <strong>Шифр дела</strong> — человекочитаемый, но требует
+                      проверки уникальности.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card mb-2">
+                <div class="card-body p-2">
+                  <h6 class="card-title mb-1">Связи</h6>
+                  <ul class="small mb-0">
+                    <li>
+                      <strong>Фонд → Опись → Дело → Документ</strong> —
+                      иерархия;
+                    </li>
+                    <li>
+                      в SQLite.js — внешние ключи и
+                      <span class="keyword">JOIN</span>;
+                    </li>
+                    <li>
+                      в localStorage — вложенные массивы или ссылки по id;
+                    </li>
+                    <li>
+                      в Supabase/Firebase — ссылки на документы и подколлекции.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+     
+      <!-- ==================== 1.3 ==================== -->
+      <div class="card my-3" style="max-width: 800px" id="theme1_3">
+        <div class="card-body">
+          <h5>
+            <span class="badge-method mr-2">1.3</span> Интерфейс на Bootstrap:
+            таблица, формы, модальные окна
+          </h5>
+
+          <p>Минимальный набор компонентов Bootstrap для CRUD-интерфейса:</p>
+
+          <div class="table-responsive">
+            <table class="table table-sm">
+              <thead class="table-light">
+                <tr>
+                  <th>Операция</th>
+                  <th>Компонент Bootstrap</th>
+                  <th>Пример</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Read</strong></td>
+                  <td>Table + Input group (поиск)</td>
+                  <td>
+                    <span class="keyword">table table-striped</span>,
+                    <span class="keyword">input-group</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Create</strong></td>
+                  <td>Modal + Form</td>
+                  <td>
+                    <span class="keyword">modal fade</span>,
+                    <span class="keyword">form-control</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Update</strong></td>
+                  <td>Modal с предзаполнением</td>
+                  <td>та же форма, режим редактирования</td>
+                </tr>
+                <tr>
+                  <td><strong>Delete</strong></td>
+                  <td>Confirm Modal / Toast</td>
+                  <td>
+                    <span class="keyword">alert-warning</span>,
+                    <span class="keyword">toast</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="alert alert-secondary mt-2">
+            <small
+              ><strong>Совет:</strong> держите одну форму для Create и Update —
+              переключайте режим флагом <span class="keyword">editingId</span>.
+              Это уменьшает дублирование кода.</small
+            >
+          </div>
+
+          <h6 class="mt-3">Шаблон HTML-страницы (Bootstrap 5)</h6>
+          <pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+          crossorigin="anonymous"&gt;
+    &lt;title&gt;Hello, world!&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello, world!&lt;/h1&gt;
+    &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+            crossorigin="anonymous"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+          <h6 class="mt-3">Пример CRUD-формы (Bootstrap 5)</h6>
+          <pre><code class="language-html">&lt;form id="docForm" class="row g-2"&gt;
+  &lt;div class="col-md-4"&gt;
+    &lt;input type="text" class="form-control" id="title" placeholder="Заголовок" required&gt;
+  &lt;/div&gt;
+  &lt;div class="col-md-3"&gt;
+    &lt;input type="date" class="form-control" id="docDate" required&gt;
+  &lt;/div&gt;
+  &lt;div class="col-md-3"&gt;
+    &lt;select class="form-select" id="docType"&gt;
+      &lt;option value="приказ"&gt;Приказ&lt;/option&gt;
+      &lt;option value="письмо"&gt;Письмо&lt;/option&gt;
+      &lt;option value="акт"&gt;Акт&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+  &lt;div class="col-md-2"&gt;
+    &lt;button type="submit" class="btn btn-primary w-100"&gt;Сохранить&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre>
+
+       
+        </div>
+      </div>
+
+      <!-- ==================== 1.4 ==================== -->
+      <div class="card my-3" style="max-width: 800px" id="theme1_4">
+        <div class="card-body">
+          <h5>
+            <span class="badge-method mr-2">1.4</span> Валидация и обработка
+            ошибок
+          </h5>
+          <ul>
+            <li>
+              <strong>Обязательные поля</strong> —
+              <span class="keyword">required</span> + проверка в JS;
+            </li>
+            <li>
+              <strong>Формат даты</strong> —
+              <span class="keyword">input type="date"</span> и проверка
+              диапазона;
+            </li>
+            <li>
+              <strong>Уникальность</strong> — проверка id/шифра перед вставкой;
+            </li>
+            <li>
+              <strong>Ошибки хранилища</strong> —
+              <span class="keyword">try/catch</span> вокруг
+              <span class="keyword">JSON.parse</span>,
+              <span class="keyword">localStorage.setItem</span>, запросов к
+              Supabase/Firebase;
+            </li>
+            <li>
+              <strong>Пользовательские сообщения</strong> — Bootstrap
+              Alert/Toast, а не <span class="keyword">alert()</span>.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ==================== ТЕМА 2 ==================== -->
+<!-- ==================== 2.1 ==================== -->
+<div class="card my-3" style="max-width:800px;" id="theme2_1">
+    <p>
+        <img loading="lazy" class="card-img-top" src="../h1title2.jpg" alt="localStorage" style="filter: grayscale(1);">
+    </p>
+    <div class="card-body">
+        <h3 class="card-title">
+            <span class="badge-method mr-2">2.1</span> localStorage: CRUD без сервера
+        </h3>
+
+        <p><strong>localStorage</strong> — синхронное хранилище «ключ → строка» в браузере. Объекты
+            сериализуют через <span class="keyword">JSON.stringify</span> / <span class="keyword">JSON.parse</span>.</p>
+
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th>Свойство</th>
+                        <th>Значение</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Объём</td><td>~5–10 МБ на origin (домен + протокол + порт)</td></tr>
+                    <tr><td>Формат</td><td>только строки (объекты — через JSON)</td></tr>
+                    <tr><td>Время жизни</td><td>бессрочно, пока пользователь не очистит</td></tr>
+                    <tr><td>Область видимости</td><td>привязан к origin: <span class="keyword">localhost:5500</span> ≠ <span class="keyword">localhost:3000</span></td></tr>
+                    <tr><td>Синхронность</td><td>блокирует главный поток при больших объёмах</td></tr>
+                    <tr><td>Доступ</td><td>только JS того же origin; на <span class="keyword">file://</span> работает нестабильно — запускайте через локальный сервер</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h5 class="mt-4">Как открыть и посмотреть в браузере</h5>
+
+        <h6 class="mt-3">Chrome / Edge / Яндекс.Браузер</h6>
+        <ol>
+            <li>Открыть страницу с приложением (например, <span class="keyword">http://localhost:5500</span>).</li>
+            <li><span class="keyword">F12</span> → вкладка <strong>Application</strong> (Chrome/Edge) или <strong>Хранилище</strong> (Яндекс).</li>
+            <li>Слева: <strong>Storage → Local Storage → http://localhost:5500</strong>.</li>
+            <li>Справа — таблица «ключ → значение». Можно править, удалять, добавлять.</li>
+            <li>Кнопка «Clear» (🚫) очищает всё хранилище для origin.</li>
+        </ol>
+
+        <h6 class="mt-3">Firefox</h6>
+        <ol>
+            <li><span class="keyword">F12</span> → вкладка <strong>Storage</strong> (Хранилище).</li>
+            <li>Слева: <strong>Local Storage → http://localhost:5500</strong>.</li>
+            <li>Справа — ключи и значения.</li>
+        </ol>
+
+        <h6 class="mt-3">Safari</h6>
+        <ol>
+            <li>Включить меню разработчика: <strong>Safari → Настройки → Дополнения → Показать меню разработчика</strong>.</li>
+            <li><span class="keyword">Cmd+Option+I</span> → вкладка <strong>Storage → Local Storage</strong>.</li>
+        </ol>
+
+        <h6 class="mt-3">Быстрый способ из консоли (любой браузер)</h6>
+        <pre><code class="language-javascript">// посмотреть всё
+Object.entries(localStorage).forEach(([k, v]) => console.log(k, '=', v));
+
+// посмотреть один ключ
+localStorage.getItem('archive_docs_v1');
+
+// записать
+localStorage.setItem('archive_docs_v1', JSON.stringify([{ id: 1, title: 'Приказ' }]));
+
+// удалить ключ
+localStorage.removeItem('archive_docs_v1');
+
+// очистить всё для origin
+localStorage.clear();</code></pre>
+
+        <h6 class="mt-3">В VS Code (проверка во время разработки)</h6>
+        <ul>
+            <li>Установите расширение <strong>Live Server</strong> (Ritwick Dey).</li>
+            <li>Правый клик по <span class="keyword">index.html</span> → <strong>Open with Live Server</strong>.</li>
+            <li>Страница откроется на <span class="keyword">http://127.0.0.1:5500</span>.</li>
+            <li>Дальше — <span class="keyword">F12</span> и вкладка Application, как выше.</li>
+        </ul>
+
+        <h5 class="mt-4">Риски хранения информации</h5>
+
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th>Риск</th>
+                        <th>Суть</th>
+                        <th>Что делать</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>XSS</strong></td>
+                        <td>Любой скрипт на том же origin читает localStorage (в т.ч. украденный токен).</td>
+                        <td>Не хранить пароли, токены, ПДн. Использовать HttpOnly-cookie для сессий, CSP.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Нет шифрования</strong></td>
+                        <td>Данные лежат в открытом виде на диске (в профиле браузера).</td>
+                        <td>Не хранить секреты. Для чувствительных данных — шифрование на клиенте (WebCrypto) или сервер.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Общий доступ к устройству</strong></td>
+                        <td>Любой, кто сел за компьютер, откроет DevTools и увидит данные.</td>
+                        <td>Не хранить конфиденциальное. Предупреждать пользователей.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Потеря данных</strong></td>
+                        <td>Очистка кэша, режим инкогнито, смена браузера/устройства — данных нет.</td>
+                        <td>Экспорт в JSON/файл, резервные копии, синхронизация с сервером.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Квота</strong></td>
+                        <td>Превышение ~5–10 МБ → <span class="keyword">QuotaExceededError</span>.</td>
+                        <td>Обрабатывать <span class="keyword">try/catch</span>, следить за размером, чистить старые записи.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Синхронность</strong></td>
+                        <td>Большие <span class="keyword">JSON.parse/stringify</span> подвешивают UI.</td>
+                        <td>Хранить по частям, использовать IndexedDB для больших объёмов.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Конфликт версий</strong></td>
+                        <td>Старая схема данных ломает новую версию приложения.</td>
+                        <td>Версионировать ключи (<span class="keyword">archive_docs_v2</span>), миграции.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Приватный режим</strong></td>
+                        <td>В Safari/Firefox инкогнито localStorage может быть недоступен или очищается при закрытии.</td>
+                        <td>Проверять доступность: <span class="keyword">try { localStorage.setItem('t','1') } catch {}</span>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Правовые риски</strong></td>
+                        <td>Хранение ПДн в браузере без согласия — нарушение 152-ФЗ / GDPR.</td>
+                        <td>Не хранить ПДн в localStorage в учебных/рабочих прототипах.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h5 class="mt-4">Пример CRUD на localStorage</h5>
+
+        <pre><code class="language-javascript">const KEY = 'archive_docs_v1';
+
+function readAll() {
+  try {
+    return JSON.parse(localStorage.getItem(KEY) || '[]');
+  } catch (e) {
+    console.error('Битый JSON в localStorage:', e);
+    return [];
+  }
+}
+
+function saveAll(items) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(items));
+    return true;
+  } catch (e) {
+    if (e.name === 'QuotaExceededError') {
+      console.error('Квота localStorage превышена');
+    }
+    return false;
+  }
+}
+
+// Create
+function create(doc) {
+  const items = readAll();
+  doc.id = crypto.randomUUID();
+  items.push(doc);
+  return saveAll(items) ? doc : null;
+}
+
+// Read
+function getAll() { return readAll(); }
+
+// Update
+function update(id, patch) {
+  const items = readAll().map(d => d.id === id ? { ...d, ...patch } : d);
+  return saveAll(items);
+}
+
+// Delete
+function remove(id) {
+  return saveAll(readAll().filter(d => d.id !== id));
+}</code></pre>
+
+        <div class="alert alert-warning m-3">
+            <strong>Ограничения:</strong> объём ~5–10 МБ на домен, данные привязаны к браузеру и устройству,
+            нет синхронизации и многопользовательской работы. Для учебного прототипа — идеально.
+        </div>
+
+        <h5 class="mt-4">Промт для DeepSeek — готовая веб-страница</h5>
+
+        <p>Скопируйте в DeepSeek, чтобы получить готовый <span class="keyword">index.html</span> для открытия в VS Code через Live Server:</p>
+
+        <pre><code class="language-text">Ты — опытный фронтенд-разработчик. Сделай одну самодостаточную HTML-страницу
+(один файл index.html) для учебного CRUD-приложения «Архив документов»
+на localStorage. Страница будет открываться в VS Code через Live Server.
+
+Требования:
+1. Bootstrap 5.0.2 через CDN (CSS + bundle JS с Popper).
+2. Один файл index.html, без сборки, без внешних JS-библиотек кроме Bootstrap.
+3. Сущность «Документ»: id (UUID), title, docType (приказ/письмо/акт),
+   docDate (input type=date), storage (фонд/опись/дело), notes.
+4. CRUD:
+   - Create: модальное окно Bootstrap с формой.
+   - Read: таблица с поиском (input-group) и сортировкой по дате.
+   - Update: та же модалка, предзаполненная, режим editingId.
+   - Delete: подтверждение через confirm-modal, удаление по id.
+5. Хранение: localStorage, ключ 'archive_docs_v1'.
+   Все операции — через функции readAll/saveAll с JSON.parse/stringify
+   и try/catch (обработка QuotaExceededError и битого JSON).
+6. Валидация: обязательные title и docDate, уникальность id,
+   сообщения об ошибках через Bootstrap Alert/Toast (не alert()).
+7. Дополнительно:
+   - Кнопка «Экспорт JSON» (Blob + URL.createObjectURL).
+   - Кнопка «Импорт JSON» (input type=file + FileReader).
+   - Кнопка «Очистить всё» с подтверждением.
+   - Счётчик записей и индикатор размера localStorage в байтах.
+8. Интерфейс на русском, комментарии в коде на русском.
+9. Адаптивная вёрстка (Bootstrap grid), тёмная тема не нужна.
+10. В конце файла — короткий блок &lt;script&gt; с инициализацией
+    и обработчиками; никаких inline onclick, только addEventListener.
+11. Добавь в &lt;head&gt; highlight.js (CDN, тема github) и в &lt;pre&gt;&lt;code&gt;
+    выведи краткую инструкцию «Как открыть localStorage в DevTools»
+    (Chrome: F12 → Application → Local Storage).
+
+Выдай только код index.html, без пояснений.</code></pre>
+
+        <div class="alert alert-secondary mt-3">
+            <small><strong>После генерации:</strong> сохраните ответ как <span class="keyword">index.html</span>,
+                откройте через <strong>Open with Live Server</strong>, нажмите <span class="keyword">F12</span> →
+                <strong>Application → Local Storage → http://127.0.0.1:5500</strong> и проверьте сценарии
+                Create → Read → Update → Delete → Export → Import → Clear.</small>
+        </div>
+
+        <div class="alert alert-primary m-3">
+            <a href="https://developer.mozilla.org/ru/docs/Web/API/Window/localStorage" target="_blank">MDN: localStorage</a><br>
+            <a href="https://developer.chrome.com/docs/devtools/storage/localstorage/" target="_blank">Chrome DevTools: Local Storage</a>
+        </div>
+    </div>
+</div>
+
+      <!-- ==================== 2.2 ==================== -->
+     <!-- ==================== 2.2 ==================== -->
+<div class="card my-3" style="max-width:800px;" id="theme2_2">
+    <p>
+        <img loading="lazy" class="card-img-top" src="../h1title3.jpg" alt="SQLite.js" style="filter: grayscale(1);">
+    </p>
+    <div class="card-body">
+        <h3 class="card-title">
+            <span class="badge-method mr-2">2.2</span> SQLite.js (sql.js / wa-sqlite): SQL в браузере
+        </h3>
+
+        <p><strong>SQLite.js</strong> — SQLite, скомпилированный в WebAssembly. Позволяет выполнять
+            настоящий SQL прямо в браузере: таблицы, <span class="keyword">JOIN</span>, индексы, транзакции.
+            База живёт в памяти, а сохранять её можно в <span class="keyword">IndexedDB</span> или в файл.</p>
+
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th>Свойство</th>
+                        <th>Значение</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Движок</td><td>SQLite 3, скомпилированный в WebAssembly</td></tr>
+                    <tr><td>Формат</td><td>полноценная реляционная БД (таблицы, типы, ограничения)</td></tr>
+                    <tr><td>Хранение</td><td>в памяти; персистентность — через <span class="keyword">IndexedDB</span> или экспорт файла <span class="keyword">.sqlite</span></td></tr>
+                    <tr><td>Объём</td><td>ограничен памятью браузера и квотой IndexedDB (сотни МБ)</td></tr>
+                    <tr><td>Синхронность</td><td>API синхронный, но инициализация WASM — асинхронная</td></tr>
+                    <tr><td>Доступ</td><td>только JS того же origin; работает офлайн</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h5 class="mt-4">Два популярных варианта</h5>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card mb-2">
+                    <div class="card-body p-2">
+                        <h6 class="card-title mb-1">sql.js</h6>
+                        <ul class="small mb-0">
+                            <li>Официальный порт SQLite от сообщества.</li>
+                            <li>CDN: <span class="keyword">cdnjs</span> / <span class="keyword">jsdelivr</span>.</li>
+                            <li>Простой API: <span class="keyword">new SQL.Database()</span>, <span class="keyword">db.run()</span>, <span class="keyword">db.exec()</span>.</li>
+                            <li>Сохранение: <span class="keyword">db.export()</span> → <span class="keyword">Uint8Array</span>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card mb-2">
+                    <div class="card-body p-2">
+                        <h6 class="card-title mb-1">wa-sqlite</h6>
+                        <ul class="small mb-0">
+                            <li>Обёртка с доступом к файловой системе через <span class="keyword">OPFS</span> / <span class="keyword">IndexedDB</span>.</li>
+                            <li>Позволяет работать с БД как с файлом, без ручного экспорта.</li>
+                            <li>Сложнее в настройке, но удобнее для больших данных.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h5 class="mt-4">Как открыть и посмотреть в браузере</h5>
+
+        <h6 class="mt-3">Chrome / Edge / Яндекс.Браузер</h6>
+        <ol>
+            <li>Открыть страницу с приложением (<span class="keyword">http://localhost:5500</span>).</li>
+            <li><span class="keyword">F12</span> → вкладка <strong>Application</strong> (Chrome/Edge) или <strong>Хранилище</strong> (Яндекс).</li>
+            <li>Слева: <strong>Storage → IndexedDB</strong> — там будет база, если вы сохраняете её в IndexedDB.</li>
+            <li>Для просмотра самой SQLite-БД: экспортируйте файл <span class="keyword">.sqlite</span> кнопкой в приложении и откройте его в <a href="https://sqlitebrowser.org/" target="_blank">DB Browser for SQLite</a>.</li>
+            <li>В консоли: <span class="keyword">db.exec("SELECT * FROM documents")</span> — быстрый просмотр.</li>
+        </ol>
+
+        <h6 class="mt-3">Firefox</h6>
+        <ol>
+            <li><span class="keyword">F12</span> → вкладка <strong>Storage</strong>.</li>
+            <li>Слева: <strong>IndexedDB</strong> — база, если сохраняете туда.</li>
+            <li>Для файла <span class="keyword">.sqlite</span> — тот же DB Browser for SQLite.</li>
+        </ol>
+
+        <h6 class="mt-3">Safari</h6>
+        <ol>
+            <li>Включить меню разработчика: <strong>Safari → Настройки → Дополнения → Показать меню разработчика</strong>.</li>
+            <li><span class="keyword">Cmd+Option+I</span> → вкладка <strong>Storage → IndexedDB</strong>.</li>
+        </ol>
+
+        <h6 class="mt-3">Быстрый способ из консоли</h6>
+        <pre><code class="language-javascript">// посмотреть все таблицы
+db.exec("SELECT name FROM sqlite_master WHERE type='table'");
+
+// посмотреть все документы
+db.exec("SELECT * FROM documents ORDER BY doc_date DESC");
+
+// размер базы в байтах
+db.export().length;
+
+// сохранить в IndexedDB (пример)
+const bytes = db.export();
+const blob = new Blob([bytes], { type: 'application/octet-stream' });
+// ... далее — запись blob в IndexedDB через idb-обёртку или нативный API</code></pre>
+
+        <h6 class="mt-3">В VS Code (проверка во время разработки)</h6>
+        <ul>
+            <li>Установите расширение <strong>Live Server</strong> (Ritwick Dey).</li>
+            <li>Правый клик по <span class="keyword">index.html</span> → <strong>Open with Live Server</strong>.</li>
+            <li>Страница откроется на <span class="keyword">http://127.0.0.1:5500</span>.</li>
+            <li>Дальше — <span class="keyword">F12</span> и вкладка Application, как выше.</li>
+            <li>Для просмотра <span class="keyword">.sqlite</span> — установите <a href="https://sqlitebrowser.org/" target="_blank">DB Browser for SQLite</a> (бесплатно, Windows/macOS/Linux).</li>
+        </ul>
+
+        <h5 class="mt-4">Риски хранения информации</h5>
+
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th>Риск</th>
+                        <th>Суть</th>
+                        <th>Что делать</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>XSS</strong></td>
+                        <td>Скрипт на том же origin читает базу в памяти и IndexedDB.</td>
+                        <td>Не хранить секреты. CSP, экранирование вывода, HttpOnly-cookie для сессий.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Нет шифрования</strong></td>
+                        <td>Файл <span class="keyword">.sqlite</span> и IndexedDB лежат в открытом виде.</td>
+                        <td>Шифрование на клиенте (WebCrypto) или сервер. Не хранить ПДн.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Потеря данных</strong></td>
+                        <td>Очистка кэша, инкогнито, смена браузера — базы нет.</td>
+                        <td>Экспорт <span class="keyword">.sqlite</span> / JSON, резервные копии, синхронизация с сервером.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Квота IndexedDB</strong></td>
+                        <td>Превышение квоты → <span class="keyword">QuotaExceededError</span>.</td>
+                        <td>Обрабатывать <span class="keyword">try/catch</span>, следить за размером, чистить старые данные.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>WASM и CORS</strong></td>
+                        <td>Некоторые сборки требуют <span class="keyword">Cross-Origin-Opener-Policy</span> / <span class="keyword">Cross-Origin-Embedder-Policy</span> для <span class="keyword">SharedArrayBuffer</span>.</td>
+                        <td>Проверять заголовки на сервере; для sql.js обычно не требуется.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Синхронность</strong></td>
+                        <td>Большие <span class="keyword">exec()</span> блокируют UI.</td>
+                        <td>Разбивать на транзакции, использовать Web Worker для тяжёлых запросов.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Конфликт версий схемы</strong></td>
+                        <td>Изменение структуры таблиц ломает старые базы.</td>
+                        <td>Миграции: <span class="keyword">PRAGMA user_version</span>, скрипты <span class="keyword">ALTER TABLE</span>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Приватный режим</strong></td>
+                        <td>IndexedDB может быть недоступен или очищается при закрытии.</td>
+                        <td>Проверять доступность: <span class="keyword">try { indexedDB.open('t') } catch {}</span>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Правовые риски</strong></td>
+                        <td>Хранение ПДн в браузере без согласия — нарушение 152-ФЗ / GDPR.</td>
+                        <td>Не хранить ПДн в учебных/рабочих прототипах.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h5 class="mt-4">Пример CRUD на sql.js</h5>
+
+        <pre><code class="language-javascript">// 1. Подключение (CDN)
+// &lt;script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"&gt;&lt;/script&gt;
+
+// 2. Инициализация (асинхронно)
+const SQL = await initSqlJs({
+  locateFile: f =&gt; `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/${f}`
+});
+const db = new SQL.Database();
+
+// 3. Схема
+db.run(`
+  CREATE TABLE IF NOT EXISTS documents (
+    id TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    doc_type TEXT,
+    doc_date TEXT,
+    storage TEXT,
+    notes TEXT
+  );
+`);
+
+// Create
+function create(doc) {
+  db.run(
+    'INSERT INTO documents (id, title, doc_type, doc_date, storage, notes) VALUES (?, ?, ?, ?, ?, ?)',
+    [crypto.randomUUID(), doc.title, doc.docType, doc.docDate, doc.storage, doc.notes || '']
+  );
+}
+
+// Read
+function getAll() {
+  const stmt = db.prepare('SELECT * FROM documents ORDER BY doc_date DESC');
+  const rows = [];
+  while (stmt.step()) rows.push(stmt.getAsObject());
+  stmt.free();
+  return rows;
+}
+
+// Update
+function update(id, patch) {
+  db.run(
+    'UPDATE documents SET title = ?, doc_type = ?, doc_date = ?, storage = ?, notes = ? WHERE id = ?',
+    [patch.title, patch.docType, patch.docDate, patch.storage, patch.notes || '', id]
+  );
+}
+
+// Delete
+function remove(id) {
+  db.run('DELETE FROM documents WHERE id = ?', [id]);
+}
+
+// Экспорт файла .sqlite
+function exportDb() {
+  const bytes = db.export();
+  const blob = new Blob([bytes], { type: 'application/octet-stream' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'archive.sqlite';
+  a.click();
+  URL.revokeObjectURL(url);
+}</code></pre>
+
+        <div class="alert alert-warning m-3">
+            <strong>Ограничения:</strong> база в памяти теряется при перезагрузке страницы, если не сохранять её
+            в IndexedDB или файл. Для учебного прототипа достаточно экспорта <span class="keyword">.sqlite</span>.
+        </div>
+
+        <h5 class="mt-4">Промт для DeepSeek — готовая веб-страница</h5>
+
+        <p>Скопируйте в DeepSeek, чтобы получить готовый <span class="keyword">index.html</span> для открытия в VS Code через Live Server:</p>
+
+        <pre><code class="language-text">Ты — опытный фронтенд-разработчик. Сделай одну самодостаточную HTML-страницу
+(один файл index.html) для учебного CRUD-приложения «Архив документов»
+на sql.js (SQLite в браузере). Страница будет открываться в VS Code через Live Server.
+
+Требования:
+1. Bootstrap 5.0.2 через CDN (CSS + bundle JS с Popper).
+2. sql.js через CDN: https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js
+   и locateFile на тот же CDN.
+3. Один файл index.html, без сборки, без внешних JS-библиотек кроме Bootstrap и sql.js.
+4. Сущность «Документ»: id (UUID), title, docType (приказ/письмо/акт),
+   docDate (input type=date), storage (фонд/опись/дело), notes.
+5. Схема SQLite:
+   CREATE TABLE IF NOT EXISTS documents (
+     id TEXT PRIMARY KEY,
+     title TEXT NOT NULL,
+     doc_type TEXT,
+     doc_date TEXT,
+     storage TEXT,
+     notes TEXT
+   );
+6. CRUD:
+   - Create: модальное окно Bootstrap с формой.
+   - Read: таблица с поиском (input-group) и сортировкой по дате.
+   - Update: та же модалка, предзаполненная, режим editingId.
+   - Delete: подтверждение через confirm-modal, удаление по id.
+7. Персистентность:
+   - Сохранять базу в IndexedDB (ключ 'archive_sqlite_v1') после каждой мутации.
+   - При загрузке страницы — восстанавливать базу из IndexedDB, если есть.
+   - Кнопка «Экспорт .sqlite» (db.export() → Blob → download).
+   - Кнопка «Импорт .sqlite» (input type=file → new SQL.Database(bytes)).
+8. Валидация: обязательные title и docDate, уникальность id,
+   сообщения об ошибках через Bootstrap Alert/Toast (не alert()).
+9. Дополнительно:
+   - Счётчик записей и индикатор размера базы в байтах.
+   - Кнопка «Очистить всё» с подтверждением (DROP TABLE + пересоздание).
+10. Интерфейс на русском, комментарии в коде на русском.
+11. Адаптивная вёрстка (Bootstrap grid), тёмная тема не нужна.
+12. В конце файла — короткий блок &lt;script&gt; с инициализацией
+    и обработчиками; никаких inline onclick, только addEventListener.
+13. Добавь в &lt;head&gt; highlight.js (CDN, тема github) и в &lt;pre&gt;&lt;code&gt;
+    выведи краткую инструкцию «Как открыть IndexedDB в DevTools»
+    (Chrome: F12 → Application → IndexedDB).
+
+Выдай только код index.html, без пояснений.</code></pre>
+
+        <div class="alert alert-secondary mt-3">
+            <small><strong>После генерации:</strong> сохраните ответ как <span class="keyword">index.html</span>,
+                откройте через <strong>Open with Live Server</strong>, нажмите <span class="keyword">F12</span> →
+                <strong>Application → IndexedDB</strong> и проверьте сценарии
+                Create → Read → Update → Delete → Export → Import → Clear.
+                Для просмотра <span class="keyword">.sqlite</span> установите
+                <a href="https://sqlitebrowser.org/" target="_blank">DB Browser for SQLite</a>.</small>
+        </div>
+
+        <div class="alert alert-primary m-3">
+            <a href="https://sql.js.org/" target="_blank">sql.js — официальный сайт</a><br>
+            <a href="https://github.com/rhashimoto/wa-sqlite" target="_blank">wa-sqlite — GitHub</a><br>
+            <a href="https://developer.mozilla.org/ru/docs/Web/API/IndexedDB_API" target="_blank">MDN: IndexedDB</a><br>
+            <a href="https://sqlitebrowser.org/" target="_blank">DB Browser for SQLite</a>
+        </div>
+    </div>
+</div>
+
+      <!-- ==================== 2.3 ==================== -->
+      <div class="card my-3" style="max-width: 800px" id="theme2_3">
+        <div class="card-body">
+          <h3 class="text-secondary">
+            <span class="badge-method mr-2">2.3</span> Экспорт и импорт базы
+            (файл, JSON)
+          </h3>
+
+          <p>
+            Для архивного приложения важно уметь выгружать и загружать данные:
+          </p>
+          <ul>
+            <li>
+              <strong>localStorage → JSON-файл</strong>:
+              <span class="keyword">Blob</span> +
+              <span class="keyword">URL.createObjectURL</span>;
+            </li>
+            <li>
+              <strong>SQLite.js → файл .sqlite</strong>:
+              <span class="keyword">db.export()</span> возвращает
+              <span class="keyword">Uint8Array</span>;
+            </li>
+            <li>
+              <strong>Импорт</strong>:
+              <span class="keyword">input type="file"</span> +
+              <span class="keyword">FileReader</span>.
+            </li>
+          </ul>
+
+          <div class="alert alert-success mt-3">
+            <small
+              ><strong>Практика:</strong> добавьте кнопки «Экспорт JSON» и
+              «Импорт JSON» — это закрепит понимание сериализации и работы с
+              файлами в браузере.</small
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== ТЕМА 3 ==================== -->
+  <!-- ==================== 3.1 ==================== -->
+<div class="card my-3" style="max-width:800px;" id="theme3_1">
+    <p>
+        <img loading="lazy" class="card-img-top" src="../h1title.jpg" alt="Облачные API" style="filter: grayscale(1);">
+    </p>
+    <div class="card-body">
+        <h3 class="card-title">
+            <span class="badge-method mr-2">3.1</span> Облачные API vs локальные хранилища: что выбрать
+        </h3>
+
+        <p>В предыдущих темах мы рассмотрели <strong>localStorage</strong> и <strong>SQLite.js</strong> — это
+            <strong>локальные</strong> хранилища: данные живут в браузере пользователя. Теперь разберём
+            <strong>облачные API</strong> (BaaS — Backend-as-a-Service): Supabase, Firebase и их российские
+            аналоги. В чём разница и что выбрать для учебного проекта?</p>
+
+        <h5 class="mt-4">Сравнительная таблица: локальные vs облачные</h5>
+
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th>Критерий</th>
+                        <th>Локальные (localStorage, SQLite.js)</th>
+                        <th>Облачные API (Supabase, Firebase)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Сервер</strong></td>
+                        <td>Не нужен</td>
+                        <td>Облако провайдера</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Многопользовательская работа</strong></td>
+                        <td>Нет (только одно устройство)</td>
+                        <td>Да (синхронизация между устройствами)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Офлайн</strong></td>
+                        <td>Да (полностью)</td>
+                        <td>Частично (кэш, offline persistence)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Настройка</strong></td>
+                        <td>Минимальная (2 строки кода)</td>
+                        <td>Требует проект, ключи, правила</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Стоимость</strong></td>
+                        <td>0 ₽</td>
+                        <td>Бесплатный тариф с лимитами; платно сверх лимитов</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Данные</strong></td>
+                        <td>На устройстве пользователя</td>
+                        <td>На серверах провайдера (часто за рубежом)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Риск потери</strong></td>
+                        <td>Высокий (очистка кэша, инкогнито)</td>
+                        <td>Низкий (резервирование у провайдера)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>152-ФЗ (ПДн)</strong></td>
+                        <td>Формально данные у пользователя, но нет контроля</td>
+                        <td>Требует локализации в РФ для реальных ПДн</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h5 class="mt-4">Преимущества облачных API</h5>
+
+        <ul>
+            <li><strong>Синхронизация</strong> — данные доступны с любого устройства, где выполнен вход.</li>
+            <li><strong>Многопользовательская работа</strong> — несколько человек могут работать с одними данными одновременно.</li>
+            <li><strong>Резервирование</strong> — провайдер хранит копии, риск потери ниже.</li>
+            <li><strong>Готовый бэкенд</strong> — аутентификация, API, хранилище файлов «из коробки».</li>
+            <li><strong>Масштабирование</strong> — не нужно думать о серверах при росте нагрузки.</li>
+            <li><strong>Realtime</strong> — подписка на изменения (<span class="keyword">onSnapshot</span> в Firebase, <span class="keyword">Realtime</span> в Supabase).</li>
+        </ul>
+
+        <h5 class="mt-4">Недостатки облачных API</h5>
+
+        <ul>
+            <li><strong>Зависимость от интернета</strong> — без сети приложение может не работать (если не настроен offline-кэш).</li>
+            <li><strong>Привязка к провайдеру</strong> — переезд на другого провайдера требует миграции данных и кода.</li>
+            <li><strong>Стоимость</strong> — бесплатные тарифы имеют лимиты (Firebase Spark: 50k чтений / 20k записей в день).</li>
+            <li><strong>Безопасность</strong> — неправильные правила доступа открывают данные всем.</li>
+            <li><strong>Юрисдикция</strong> — данные часто хранятся за рубежом, что критично для ПДн по 152-ФЗ.</li>
+            <li><strong>Сложность отладки</strong> — ошибки сети, правила, квоты — всё это нужно обрабатывать.</li>
+        </ul>
+
+        <h5 class="mt-4">Западные облачные API (BaaS)</h5>
+
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th>Сервис</th>
+                        <th>Тип БД</th>
+                        <th>Особенность</th>
+                        <th>Доступность из РФ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Firebase</strong> (Google)</td>
+                        <td>Firestore (NoSQL)</td>
+                        <td>Экосистема Google, Auth, Realtime, offline-кэш</td>
+                        <td>Работает, но оплата — иностранная карта</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Supabase</strong></td>
+                        <td>PostgreSQL</td>
+                        <td>Open-source, REST/JS SDK, RLS, Auth</td>
+                        <td>Работает, но оплата — иностранная карта [citation:3]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>AWS Amplify</strong></td>
+                        <td>DynamoDB / AppSync</td>
+                        <td>Экосистема AWS, GraphQL</td>
+                        <td>Ограниченно</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Appwrite</strong></td>
+                        <td>MariaDB</td>
+                        <td>Open-source, self-hosted</td>
+                        <td>Можно развернуть на российском VPS [citation:3]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PocketBase</strong></td>
+                        <td>SQLite</td>
+                        <td>Лёгкий, self-hosted, один бинарник</td>
+                        <td>Можно развернуть на российском VPS [citation:3]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nhost</strong></td>
+                        <td>PostgreSQL</td>
+                        <td>GraphQL, open-source</td>
+                        <td>Можно развернуть на российском VPS [citation:3]</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h5 class="mt-4">Российские облачные API и аналоги</h5>
+
+        <div class="alert alert-warning m-3">
+            <strong>Важно:</strong> готового BaaS «в один клик» (как Supabase или Firebase) в российских облаках
+            пока нет. Аналогичный стек собирается из отдельных сервисов [citation:3].
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th>Решение</th>
+                        <th>Что это</th>
+                        <th>Заменяет</th>
+                        <th>Статус</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Platform V DataSpace</strong> (СберТех)</td>
+                        <td>BaaS + low-code для бэкенда и работы с данными</td>
+                        <td>Firebase, Supabase, AWS Amplify, Hasura [citation:1]</td>
+                        <td>В реестре российского ПО [citation:1]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Yandex Cloud</strong></td>
+                        <td>Managed PostgreSQL + Object Storage + Cloud Functions + API Gateway</td>
+                        <td>Сборка аналога Supabase вручную [citation:3]</td>
+                        <td>Оплата в рублях, данные в РФ [citation:3]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>VK Cloud</strong></td>
+                        <td>Managed PostgreSQL/MySQL/MongoDB + S3-совместимое хранилище + VPS/K8s</td>
+                        <td>Сборка аналога Supabase вручную [citation:3]</td>
+                        <td>Оплата в рублях, данные в РФ [citation:3]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Scorocode</strong></td>
+                        <td>Облачная backend-платформа (BaaS)</td>
+                        <td>Firebase, Supabase [citation:2]</td>
+                        <td>Российский сервис [citation:2]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>VPS + Appwrite / PocketBase</strong></td>
+                        <td>Self-hosted BaaS на российском VPS (Selectel, Timeweb Cloud)</td>
+                        <td>Supabase, Firebase [citation:3]</td>
+                        <td>Данные в РФ, оплата в рублях [citation:3]</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h5 class="mt-4">Что такое «белые списки» и при чём тут облака</h5>
+
+        <p><strong>«Белые списки»</strong> — это перечни разрешённых ресурсов, которые используются в корпоративных
+            сетях и у провайдеров для контроля доступа. Если облачный API не входит в белый список, запросы к нему
+            могут блокироваться.</p>
+
+        <ul>
+            <li><strong>Корпоративные сети</strong> — админ может запретить доступ к <span class="keyword">firebase.google.com</span> или <span class="keyword">supabase.co</span>, и приложение перестанет работать.</li>
+            <li><strong>Российские облака</strong> (Yandex Cloud, VK Cloud) обычно входят в белые списки крупных организаций, так как находятся в юрисдикции РФ.</li>
+            <li><strong>Западные API</strong> могут быть недоступны из-за блокировок или ограничений на уровне сети.</li>
+            <li><strong>Self-hosted</strong> (Appwrite, PocketBase на российском VPS) — полный контроль: вы сами решаете, что открывать.</li>
+        </ul>
+
+        <div class="alert alert-secondary mt-2">
+            <small><strong>Вывод для учебного проекта:</strong> если приложение должно работать в аудитории
+                без интернета — выбирайте localStorage или SQLite.js. Если нужна синхронизация между
+                студентами — используйте Firebase (конфиг выдаёт преподаватель) или соберите стек на
+                Yandex Cloud / VK Cloud.</small>
+        </div>
+
+        <h5 class="mt-4">Как выбрать хранилище под задачу</h5>
+
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th>Задача</th>
+                        <th>Рекомендация</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Учебный прототип, один пользователь, офлайн</td>
+                        <td><strong>localStorage</strong> или <strong>SQLite.js</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Нужен SQL и связи между таблицами</td>
+                        <td><strong>SQLite.js</strong> (локально) или <strong>Supabase</strong> (облако)</td>
+                    </tr>
+                    <tr>
+                        <td>Многопользовательская работа, синхронизация</td>
+                        <td><strong>Firebase</strong> или <strong>Supabase</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Данные должны быть в РФ (152-ФЗ)</td>
+                        <td><strong>Yandex Cloud</strong> / <strong>VK Cloud</strong> (PostgreSQL + Keycloak) или <strong>Platform V DataSpace</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Нужен полный контроль и self-hosted</td>
+                        <td><strong>Appwrite</strong> / <strong>PocketBase</strong> на российском VPS</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="alert alert-primary m-3">
+            <a href="https://console.firebase.google.com/" target="_blank">Консоль Firebase</a><br>
+            <a href="https://supabase.com/docs" target="_blank">Документация Supabase</a><br>
+            <a href="https://yandex.cloud/ru/docs/" target="_blank">Документация Yandex Cloud</a><br>
+            <a href="https://cloud.vk.com/docs" target="_blank">Документация VK Cloud</a><br>
+            <a href="https://reestr.digital.gov.ru/" target="_blank">Реестр российского ПО (Минцифры)</a>
+        </div>
+    </div>
+</div>
+
+      <!-- ==================== 3.2 ==================== -->
+  
+<div class="card my-3" style="max-width:800px;" id="theme3_2">
+    <p>
+        <img loading="lazy" class="card-img-top" src="../h1title4.jpg" alt="Firebase" style="filter: grayscale(1);">
+    </p>
+    <div class="card-body">
+        <h3 class="card-title">
+            <span class="badge-method mr-2">3.2</span> Firebase: Firestore, коллекции, правила
+        </h3>
+
+        <p><strong>Firebase</strong> — облачная платформа Google. Для CRUD используется
+            <strong>Cloud Firestore</strong> — документная NoSQL-база: данные хранятся в
+            <strong>коллекциях</strong> документов, документы могут содержать <strong>подколлекции</strong>.</p>
+
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th>Свойство</th>
+                        <th>Значение</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Тип БД</td><td>документная NoSQL (коллекции → документы → подколлекции)</td></tr>
+                    <tr><td>Доступ</td><td>облако Google, SDK из браузера</td></tr>
+                    <tr><td>Аутентификация</td><td>Firebase Auth (email, Google, анонимная)</td></tr>
+                    <tr><td>Правила</td><td>Security Rules в консоли Firebase</td></tr>
+                    <tr><td>Офлайн</td><td>кэш на устройстве (offline persistence)</td></tr>
+                    <tr><td>Realtime</td><td>подписка <span class="keyword">onSnapshot()</span></td></tr>
+                    <tr><td>Лимиты</td><td>бесплатный тариф Spark: 50k чтений / 20k записей в день</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h5 class="mt-4">Что нужно получить в чате от преподавателя</h5>
+
+        <div class="alert alert-warning m-3">
+            <strong>Данные проекта Firebase выдаются в чате.</strong> Не создавайте свой проект —
+            используйте конфигурацию, которую пришлёт преподаватель. В ней будут:
+            <ul class="mb-0 mt-2">
+                <li><span class="keyword">apiKey</span></li>
+                <li><span class="keyword">authDomain</span></li>
+                <li><span class="keyword">projectId</span></li>
+                <li><span class="keyword">storageBucket</span></li>
+                <li><span class="keyword">messagingSenderId</span></li>
+                <li><span class="keyword">appId</span></li>
+            </ul>
+        </div>
+
+        <p>Пример конфигурации, которую вы получите в чате:</p>
+
+        <pre><code class="language-javascript">const firebaseConfig = {
+  apiKey: "AIza...",
+  authDomain: "archive-docs-xxxxx.firebaseapp.com",
+  projectId: "archive-docs-xxxxx",
+  storageBucket: "archive-docs-xxxxx.appspot.com",
+  messagingSenderId: "1234567890",
+  appId: "1:1234567890:web:abcdef123456"
+};</code></pre>
+
+        <h5 class="mt-4">Как открыть и посмотреть в браузере</h5>
+
+        <h6 class="mt-3">Консоль Firebase (данные в облаке)</h6>
+        <ol>
+            <li>Открыть <a href="https://console.firebase.google.com/" target="_blank">console.firebase.google.com</a>.</li>
+            <li>Выбрать проект, который указал преподаватель.</li>
+            <li>Слева: <strong>Firestore Database</strong> → вкладка <strong>Data</strong>.</li>
+            <li>Там видно коллекцию <span class="keyword">documents</span> и все документы.</li>
+            <li>Вкладка <strong>Rules</strong> — правила безопасности.</li>
+        </ol>
+
+        <h6 class="mt-3">Chrome / Edge / Яндекс.Браузер (что видит браузер)</h6>
+        <ol>
+            <li>Открыть страницу с приложением (<span class="keyword">http://localhost:5500</span>).</li>
+            <li><span class="keyword">F12</span> → вкладка <strong>Application</strong> (Chrome/Edge) или <strong>Хранилище</strong> (Яндекс).</li>
+            <li>Слева: <strong>IndexedDB → firebaseLocalStorageDb</strong> — локальный кэш Firestore.</li>
+            <li>Вкладка <strong>Network</strong> → фильтр <span class="keyword">firestore</span> — видны запросы к облаку.</li>
+        </ol>
+
+        <h6 class="mt-3">Firefox</h6>
+        <ol>
+            <li><span class="keyword">F12</span> → вкладка <strong>Storage</strong>.</li>
+            <li>Слева: <strong>IndexedDB → firebaseLocalStorageDb</strong>.</li>
+        </ol>
+
+        <h6 class="mt-3">Safari</h6>
+        <ol>
+            <li>Включить меню разработчика: <strong>Safari → Настройки → Дополнения → Показать меню разработчика</strong>.</li>
+            <li><span class="keyword">Cmd+Option+I</span> → вкладка <strong>Storage → IndexedDB</strong>.</li>
+        </ol>
+
+        <h6 class="mt-3">Быстрый способ из консоли</h6>
+        <pre><code class="language-javascript">// посмотреть коллекцию documents
+const snap = await getDocs(collection(db, 'documents'));
+snap.forEach(d => console.log(d.id, d.data()));
+
+// посмотреть один документ
+const ref = doc(db, 'documents', 'ID');
+const s = await getDoc(ref);
+console.log(s.exists() ? s.data() : 'нет документа');
+
+// проверить пользователя
+console.log(auth.currentUser);</code></pre>
+
+        <h6 class="mt-3">В VS Code (проверка во время разработки)</h6>
+        <ul>
+            <li>Установите расширение <strong>Live Server</strong> (Ritwick Dey).</li>
+            <li>Правый клик по <span class="keyword">index.html</span> → <strong>Open with Live Server</strong>.</li>
+            <li>Страница откроется на <span class="keyword">http://127.0.0.1:5500</span>.</li>
+            <li>Дальше — <span class="keyword">F12</span> и вкладка Application / Network, как выше.</li>
+            <li>Не забудьте добавить <span class="keyword">127.0.0.1</span> в <strong>Authentication → Settings → Authorized domains</strong> в консоли Firebase (если используется Auth).</li>
+        </ul>
+
+        <h5 class="mt-4">Риски хранения информации</h5>
+
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th>Риск</th>
+                        <th>Суть</th>
+                        <th>Что делать</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Открытые правила</strong></td>
+                        <td>Если правила <span class="keyword">allow read, write: if true</span> — любой может читать и писать в базу.</td>
+                        <td>Настроить Security Rules: доступ только аутентифицированным, проверка <span class="keyword">request.auth.uid</span>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Утечка apiKey</strong></td>
+                        <td><span class="keyword">apiKey</span> виден в клиентском коде — это нормально для Firebase, но он должен быть ограничен.</td>
+                        <td>Ограничить ключ в Google Cloud Console (HTTP referrers), включить App Check.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>XSS</strong></td>
+                        <td>Скрипт на том же origin читает данные из кэша Firestore.</td>
+                        <td>CSP, экранирование вывода, не хранить секреты в документах.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ПДн в облаке</strong></td>
+                        <td>Хранение ПДн без согласия — нарушение 152-ФЗ / GDPR.</td>
+                        <td>Не хранить ПДн в учебных проектах. Для реальных — согласие и локализация.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Квота Spark</strong></td>
+                        <td>50k чтений / 20k записей в день — при активной работе быстро исчерпывается.</td>
+                        <td>Кэшировать, использовать <span class="keyword">onSnapshot</span> вместо повторных <span class="keyword">getDocs</span>, следить за лимитами.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Конфликт версий</strong></td>
+                        <td>Изменение структуры документа ломает старые записи.</td>
+                        <td>Версионировать поле <span class="keyword">schemaVersion</span>, миграции.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Офлайн-кэш</strong></td>
+                        <td>Данные остаются на устройстве после выхода.</td>
+                        <td>Учитывать при работе на общих компьютерах; очищать кэш.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Правовые риски</strong></td>
+                        <td>Данные хранятся на серверах Google за пределами РФ.</td>
+                        <td>Для учебных прототипов — допустимо; для реальных ПДн — 152-ФЗ требует локализации.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h5 class="mt-4">Пример CRUD на Firestore</h5>
+
+        <pre><code class="language-javascript">// 1. Подключение (CDN, модульный SDK 10.x)
+// &lt;script type="module"&gt;
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import {
+  getFirestore, collection, addDoc, getDocs,
+  doc, updateDoc, deleteDoc, query, orderBy, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const app = initializeApp(firebaseConfig); // конфиг из чата
+const db = getFirestore(app);
+
+// Create
+async function create(docData) {
+  const ref = await addDoc(collection(db, 'documents'), {
+    title: docData.title,
+    docType: docData.docType,
+    docDate: docData.docDate,
+    storage: docData.storage,
+    notes: docData.notes || '',
+    createdAt: serverTimestamp()
+  });
+  return ref.id;
+}
+
+// Read
+async function getAll() {
+  const q = query(collection(db, 'documents'), orderBy('docDate', 'desc'));
+  const snap = await getDocs(q);
+  return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+}
+
+// Update
+async function update(id, patch) {
+  await updateDoc(doc(db, 'documents', id), patch);
+}
+
+// Delete
+async function remove(id) {
+  await deleteDoc(doc(db, 'documents', id));
+}
+// &lt;/script&gt;</code></pre>
+
+        <div class="alert alert-warning m-3">
+            <strong>Ограничения:</strong> бесплатный тариф Spark — 50k чтений / 20k записей в день;
+            данные хранятся в облаке Google; для реальных ПДн нужна локализация по 152-ФЗ.
+            Для учебного прототипа — идеально.
+        </div>
+
+        <h5 class="mt-4">Промт для DeepSeek — готовая веб-страница</h5>
+
+        <p>Скопируйте в DeepSeek, чтобы получить готовый <span class="keyword">index.html</span> для открытия в VS Code через Live Server:</p>
+
+        <pre><code class="language-text">Ты — опытный фронтенд-разработчик. Сделай одну самодостаточную HTML-страницу
+(один файл index.html) для учебного CRUD-приложения «Архив документов»
+на Firebase Firestore. Страница будет открываться в VS Code через Live Server.
+
+ВАЖНО: данные проекта Firebase (firebaseConfig) студенты получают в чате
+от преподавателя. НЕ создавай свой проект и НЕ проси пользователя
+регистрироваться. В коде оставь явное место:
+  // === ВСТАВЬТЕ КОНФИГ ИЗ ЧАТА ===
+  const firebaseConfig = { ... };
+и комментарий, что конфиг выдаётся в чате.
+
+Требования:
+1. Bootstrap 5.0.2 через CDN (CSS + bundle JS с Popper).
+2. Firebase SDK 10.x через CDN, модульный (type="module"):
+   - firebase-app.js
+   - firebase-firestore.js
+   - firebase-auth.js (анонимная аутентификация)
+3. Один файл index.html, без сборки, без внешних JS-библиотек кроме Bootstrap и Firebase.
+4. Сущность «Документ»: id (авто из Firestore), title, docType (приказ/письмо/акт),
+   docDate (input type=date), storage (фонд/опись/дело), notes, createdAt (serverTimestamp).
+5. Коллекция Firestore: 'documents'.
+6. CRUD:
+   - Create: модальное окно Bootstrap с формой → addDoc().
+   - Read: таблица с поиском (input-group) и сортировкой по дате → getDocs() + query/orderBy.
+   - Update: та же модалка, предзаполненная, режим editingId → updateDoc().
+   - Delete: подтверждение через confirm-modal → deleteDoc().
+7. Аутентификация:
+   - При загрузке — signInAnonymously() (анонимный вход).
+   - Показать UID пользователя в шапке.
+   - Если анонимный вход не включён в проекте — вывести понятное сообщение
+     с инструкцией включить его в консоли Firebase.
+8. Валидация: обязательные title и docDate, сообщения об ошибках
+   через Bootstrap Alert/Toast (не alert()).
+9. Дополнительно:
+   - Счётчик записей.
+   - Кнопка «Обновить» (повторный getDocs).
+   - Индикатор загрузки (spinner) на время запросов.
+   - Обработка ошибок Firestore (permission-denied, unavailable)
+     с понятными сообщениями на русском.
+10. Интерфейс на русском, комментарии в коде на русском.
+11. Адаптивная вёрстка (Bootstrap grid), тёмная тема не нужна.
+12. В конце файла — блок &lt;script type="module"&gt; с инициализацией
+    и обработчиками; никаких inline onclick, только addEventListener.
+13. Добавь в &lt;head&gt; highlight.js (CDN, тема github) и в &lt;pre&gt;&lt;code&gt;
+    выведи краткую инструкцию:
+    - «Как открыть Firestore в консоли Firebase»
+    - «Как открыть IndexedDB firebaseLocalStorageDb в DevTools»
+    - «Что делать, если permission-denied»
+
+Выдай только код index.html, без пояснений.</code></pre>
+
+        <div class="alert alert-secondary mt-3">
+            <small><strong>После генерации:</strong> сохраните ответ как <span class="keyword">index.html</span>,
+                вставьте <span class="keyword">firebaseConfig</span> из чата, откройте через
+                <strong>Open with Live Server</strong>, нажмите <span class="keyword">F12</span> →
+                <strong>Application → IndexedDB → firebaseLocalStorageDb</strong> и проверьте сценарии
+                Create → Read → Update → Delete. Данные смотрите в
+                <a href="https://console.firebase.google.com/" target="_blank">консоли Firebase</a> →
+                Firestore Database → Data.</small>
+        </div>
+
+        <div class="alert alert-primary m-3">
+            <a href="https://firebase.google.com/docs/firestore" target="_blank">Документация Firestore</a><br>
+            <a href="https://firebase.google.com/docs/firestore/security/get-started" target="_blank">Security Rules</a><br>
+            <a href="https://firebase.google.com/docs/auth/web/anonymous-auth" target="_blank">Анонимная аутентификация</a><br>
+            <a href="https://console.firebase.google.com/" target="_blank">Консоль Firebase</a>
+        </div>
+    </div>
+</div>
+
+      <!-- ==================== 3.3 ==================== -->
+      <div class="card my-3" style="max-width: 800px" id="theme3_3">
+        <div class="card-body">
+          <h3 class="text-secondary">
+            <span class="badge-method mr-2">3.3</span> Сравнение подходов и
+            выбор хранилища
+          </h3>
+
+          <div class="table-responsive">
+            <table class="table table-sm">
+              <thead class="table-light">
+                <tr>
+                  <th>Критерий</th>
+                  <th>localStorage</th>
+                  <th>SQLite.js</th>
+                  <th>Supabase</th>
+                  <th>Firebase</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Сервер</td>
+                  <td>Нет</td>
+                  <td>Нет</td>
+                  <td>Облако (Postgres)</td>
+                  <td>Облако (NoSQL)</td>
+                </tr>
+                <tr>
+                  <td>SQL / JOIN</td>
+                  <td>Нет</td>
+                  <td>Да</td>
+                  <td>Да</td>
+                  <td>Нет (денормализация)</td>
+                </tr>
+                <tr>
+                  <td>Многопользовательская работа</td>
+                  <td>Нет</td>
+                  <td>Нет</td>
+                  <td>Да</td>
+                  <td>Да</td>
+                </tr>
+                <tr>
+                  <td>Офлайн</td>
+                  <td>Да</td>
+                  <td>Да</td>
+                  <td>Частично</td>
+                  <td>Да (кэш)</td>
+                </tr>
+                <tr>
+                  <td>Сложность настройки</td>
+                  <td>Минимальная</td>
+                  <td>Средняя</td>
+                  <td>Средняя</td>
+                  <td>Средняя</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="alert alert-primary m-3">
+            <a href="https://supabase.com/docs" target="_blank"
+              >Документация Supabase</a
+            ><br />
+            <a href="https://firebase.google.com/docs/firestore" target="_blank"
+              >Документация Firestore</a
+            ><br />
+            <a href="https://sql.js.org/" target="_blank"
+              >sql.js (SQLite в браузере)</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== Блок с тестами ==================== -->
+      <div class="card mb-1" style="max-width: 800px" id="theme12_2">
+        <img
+          src="../quiz.avif"
+          class="card-img-top"
+          style="filter: grayscale(1)"
+          alt="quiz"
+        />
+        <div class="card-body">
+          <h3 class="card-title">
+            <span class="badge-method mr-2">!</span> Тесты
+          </h3>
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <table class="table table-sm">
+                <thead class="table-light">
+                  <tr>
+                    <th>Операция CRUD</th>
+                    <th>localStorage</th>
+                    <th>SQLite.js</th>
+                    <th>Supabase</th>
+                    <th>Firebase</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Create</td>
+                    <td>
+                      <span class="keyword">setItem</span> +
+                      <span class="keyword">JSON.stringify</span>
+                    </td>
+                    <td><span class="keyword">INSERT INTO</span></td>
+                    <td><span class="keyword">.insert()</span></td>
+                    <td><span class="keyword">addDoc()</span></td>
+                  </tr>
+                  <tr>
+                    <td>Read</td>
+                    <td>
+                      <span class="keyword">getItem</span> +
+                      <span class="keyword">JSON.parse</span>
+                    </td>
+                    <td><span class="keyword">SELECT</span></td>
+                    <td><span class="keyword">.select()</span></td>
+                    <td><span class="keyword">getDocs()</span></td>
+                  </tr>
+                  <tr>
+                    <td>Update</td>
+                    <td>перезапись массива</td>
+                    <td><span class="keyword">UPDATE ... WHERE</span></td>
+                    <td><span class="keyword">.update().eq()</span></td>
+                    <td><span class="keyword">updateDoc()</span></td>
+                  </tr>
+                  <tr>
+                    <td>Delete</td>
+                    <td>
+                      <span class="keyword">filter</span> +
+                      <span class="keyword">setItem</span>
+                    </td>
+                    <td><span class="keyword">DELETE FROM ... WHERE</span></td>
+                    <td><span class="keyword">.delete().eq()</span></td>
+                    <td><span class="keyword">deleteDoc()</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="container" id="formcontainer" style="display: none">
+            <form>
+              <div class="mb-3">
+                <label for="emailInput" class="form-label">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="emailInput"
+                  aria-describedby="emailHelp"
+                />
+                <div id="emailHelp" class="form-text">
+                  Email может быть фиктивный. Пароль НЕ требуется
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="user" class="form-label">ФИО Группа</label>
+                <input type="text" class="form-control" id="userInput" />
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn-outline-secondary btn-sm m-2 align-text-bottom"
+                id="loginbutton"
+              >
+                Сохранить
+              </button>
+            </form>
+          </div>
+          <div
+            class="container my-1 d-flex flex-wrap"
+            id="quizbuttonslist"
+          ></div>
+          <div class="container" id="quizcontainer" style="display: none">
+            <div class="card" style="min-height: 100px">
+              <div class="card-header" id="quizHeader"></div>
+              <div class="card-body">
+                <h5 class="card-title fade-in-div" id="quizTitle">
+                  Выберите тестовое задание
+                </h5>
+                <div class="card-text fade-in-div" id="quizString"></div>
+                <div
+                  id="box"
+                  class="jxgbox"
+                  style="width: 500px; aspect-ratio: 1/1; display: none"
+                ></div>
+                <form id="quizform">
+                  <div id="quizChecks" class="m-1 p-1"></div>
+                  <div id="quizHint" class="m-1 p-1"></div>
+                  <div
+                    class="container p-1 m-1"
+                    id="accountingblock"
+                    style="display: none"
+                  ></div>
+                  <div id="quizformdataarray"></div>
+                  <input
+                    type="text"
+                    class="form-control form-control-sm"
+                    id="feedback"
+                    placeholder="Числовой ответ"
+                    style="display: none"
+                  />
+                  <div id="usercalculations" style="display: none">
+                    <label
+                      for="inputFormula"
+                      class="col-form-label"
+                      id="resformula"
+                      >Калькулятор</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control form-control-sm"
+                      id="inputFormula"
+                    />
+                  </div>
+                  <textarea
+                    class="form-control my-3"
+                    id="userComment"
+                    rows="2"
+                    style="display: none"
+                  >
+Мой комментарий</textarea
+                  >
+                  <button
+                    type="submit"
+                    class="btn btn-outline-primary m-3"
+                    id="answerButton"
+                    style="display: none"
+                  >
+                    Ответить
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!-- ==================== 12.3 ==================== -->
+<!-- ==================== 12.3 ==================== -->
+<div class="card my-3" id="theme12_3" style="max-width: 800px">
+    <p>
+        <img loading="lazy" class="card-img-top" src="../h1title5.jpg" alt="Публикация на GitVerse" style="filter: grayscale(1);">
+    </p>
+    <div class="card-body">
+        <h3 class="card-title"><span class="badge-method mr-2">!</span> Интерактивная работа: публикация на GitVerse Pages</h3>
+
+        <p>Вы сделали CRUD-приложение. Оно работает у вас на <span class="keyword">localhost:5500</span>. Но что дальше?
+            Показать его друзьям? Сдать преподавателю? Для этого сайт нужно <strong>опубликовать</strong> —
+            выложить на сервер, чтобы он открывался по обычной ссылке из любого браузера.</p>
+
+        <p>В этом разделе — пошаговая инструкция для начинающих: как опубликовать статический сайт
+            (ваш <span class="keyword">index.html</span>) на <strong>GitVerse Pages</strong>.
+            Без юмора тут не обойтись, потому что Git — это такая штука, которая сначала кажется магией,
+            а потом ты понимаешь, что магия — это просто <span class="keyword">git push</span>.</p>
+
+        <div class="alert alert-info m-3">
+            <strong>Что такое GitVerse Pages?</strong> Это бесплатный сервис от GitVerse, который автоматически
+            собирает и публикует статический сайт из вашего репозитория. Вы загружаете файлы — он делает остальное.
+            Поддерживаются HTML, CSS, JavaScript.
+        </div>
+
+        <h5 class="mt-4">Что понадобится</h5>
+
+        <ul>
+            <li><strong>Аккаунт на GitVerse</strong> — регистрация бесплатная, 2 минуты.</li>
+            <li><strong>Ваш <span class="keyword">index.html</span></strong> (и все связанные файлы: CSS, JS, картинки).</li>
+            <li><strong>Git</strong> — программа для работы с репозиториями. Или можно обойтись без неё (способ «для ленивых» ниже).</li>
+        </ul>
+
+        <h5 class="mt-4">Способ 1: «Для ленивых» — через веб-интерфейс (без Git)</h5>
+
+        <p>Если не хотите ставить Git и разбираться с терминалом — этот способ для вас. GitVerse позволяет
+            загрузить файлы прямо в браузере.</p>
+
+        <ol>
+            <li><strong>Зарегистрируйтесь</strong> на <a href="https://gitverse.ru" target="_blank">gitverse.ru</a>.</li>
+            <li>В шапке нажмите <strong>+ → Новый репозиторий</strong>.</li>
+            <li><strong>Название</strong>: например, <span class="keyword">archive-docs</span> (без пробелов и спецсимволов).</li>
+            <li><strong>Видимость</strong>: <strong>Публичный</strong> — обязательно! GitVerse Pages работает только с публичными репозиториями.</li>
+            <li>Галочку «Добавить README.md» можно поставить (не обязательно).</li>
+            <li>Нажмите <strong>Создать репозиторий</strong>.</li>
+            <li>В репозитории: <strong>Код → Файл → Создать файл</strong>.</li>
+            <li>Имя файла: <span class="keyword">index.html</span>. Вставьте содержимое вашего приложения.</li>
+            <li>Нажмите <strong>Сохранить</strong>.</li>
+            <li>Если у вас есть другие файлы (CSS, JS, картинки) — повторите для каждого. Или используйте <strong>Add file → Upload files</strong> и перетащите всё сразу.</li>
+        </ol>
+
+        <div class="alert alert-warning m-3">
+            <strong>Важно:</strong> файлы должны лежать в <strong>корне</strong> репозитория (или в папке
+            <span class="keyword">/docs</span>, <span class="keyword">/site</span>, <span class="keyword">/public</span>,
+            <span class="keyword">/out</span> — если выберете поддиректорию).
+        </div>
+
+        <h5 class="mt-4">Способ 2: «Для тех, кто хочет как профи» — через Git</h5>
+
+        <p>Если Git у вас уже есть (или вы готовы его поставить) — этот способ быстрее и привычнее.</p>
+
+        <h6 class="mt-3">Шаг 1. Установите Git (если ещё нет)</h6>
+        <pre><code class="language-bash"># Windows (через winget)
+winget install --id Git.Git -e
+
+# macOS
+brew install git
+
+# Linux (Debian/Ubuntu)
+sudo apt install git</code></pre>
+
+        <h6 class="mt-3">Шаг 2. Представьтесь (один раз)</h6>
+        <pre><code class="language-bash">git config --global user.name "Ваше Имя"
+git config --global user.email "you@example.com"</code></pre>
+
+        <h6 class="mt-3">Шаг 3. Создайте репозиторий на GitVerse</h6>
+        <p>Как в способе 1: <strong>+ → Новый репозиторий</strong>, название <span class="keyword">archive-docs</span>,
+            видимость <strong>Публичный</strong>. <strong>Не</strong> ставьте галочку README — мы зальём свои файлы.</p>
+
+        <h6 class="mt-3">Шаг 4. Загрузите файлы</h6>
+        <pre><code class="language-bash"># Перейдите в папку с вашим index.html
+cd путь/к/папке/с/сайтом
+
+# Инициализируйте репозиторий
+git init -b main
+
+# Добавьте все файлы
+git add .
+
+# Зафиксируйте изменения
+git commit -m "Мой CRUD-архив документов"
+
+# Привяжите удалённый репозиторий (адрес скопируйте со страницы репозитория)
+git remote add origin https://gitverse.ru/ВАШ_ЛОГИН/archive-docs.git
+
+# Отправьте файлы
+git push -u origin main</code></pre>
+
+        <p>После <span class="keyword">push</span> обновите страницу репозитория — файлы на месте.</p>
+
+        <h5 class="mt-4">Включаем GitVerse Pages</h5>
+
+        <p>Файлы загружены. Теперь нужно сказать GitVerse: «Сделай из этого сайт».</p>
+
+        <ol>
+            <li>В репозитории найдите раздел <strong>Pages</strong> (или <strong>Настройки → Pages</strong>).</li>
+            <li>Выберите <strong>ветку</strong> для публикации: <span class="keyword">main</span> (или ту, куда вы пушили).</li>
+            <li>Выберите <strong>директорию</strong>: <span class="keyword">/</span> (корень) — если <span class="keyword">index.html</span> лежит в корне.</li>
+            <li>Нажмите <strong>Сохранить / Включить</strong>.</li>
+        </ol>
+
+        <div class="alert alert-success m-3">
+            <strong>Готово!</strong> Через несколько секунд (иногда до минуты) сайт будет доступен по адресу:
+            <br><br>
+            <span class="keyword">https://ВАШ_ЛОГИН.gitverse.site/archive-docs</span>
+            <br><br>
+            Именно эту ссылку вы можете отправить преподавателю или друзьям.
+        </div>
+
+        <h5 class="mt-4">Что делать, если сайт не открывается или белый экран</h5>
+
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th>Проблема</th>
+                        <th>Причина</th>
+                        <th>Решение</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Сайт не открывается</td>
+                        <td>Репозиторий приватный</td>
+                        <td>Сделайте репозиторий публичным: Настройки → Видимость → Публичный</td>
+                    </tr>
+                    <tr>
+                        <td>Белый экран</td>
+                        <td>Нет <span class="keyword">index.html</span> в корне</td>
+                        <td>Проверьте, что файл лежит в корне (или в выбранной директории)</td>
+                    </tr>
+                    <tr>
+                        <td>Стили не работают</td>
+                        <td>Абсолютные пути к CSS/JS</td>
+                        <td>Используйте относительные пути: <span class="keyword">./style.css</span> вместо <span class="keyword">/style.css</span></td>
+                    </tr>
+                    <tr>
+                        <td>Сборка упала</td>
+                        <td>Неправильные имена файлов</td>
+                        <td>Уберите пробелы и кириллицу из имён файлов</td>
+                    </tr>
+                    <tr>
+                        <td>Сайт старый</td>
+                        <td>Кэш браузера</td>
+                        <td>Нажмите <span class="keyword">Ctrl+Shift+R</span> (жёсткая перезагрузка)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h5 class="mt-4">Правила хорошего тона для GitVerse Pages</h5>
+
+        <ul>
+            <li><strong>Только статика</strong> — HTML, CSS, JS. Серверный код (PHP, Python, Node.js) не выполняется.</li>
+            <li><strong>Имена файлов</strong> — латиница, без пробелов и спецсимволов. <span class="keyword">about.html</span> — можно, <span class="keyword">о нас.html</span> — нельзя.</li>
+            <li><strong>Регистр важен</strong> — <span class="keyword">About.html</span> и <span class="keyword">about.html</span> — разные файлы.</li>
+            <li><strong>Лимит размера</strong> — артефакт сборки не больше 500 МБ. Для учебного проекта — с запасом.</li>
+            <li><strong>Пользовательские домены</strong> — пока не поддерживаются, только <span class="keyword">*.gitverse.site</span>.</li>
+        </ul>
+
+        <h5 class="mt-4">Домашнее задание</h5>
+
+        <ol>
+            <li>Опубликуйте ваш CRUD-архив на GitVerse Pages (любым из двух способов).</li>
+            <li>Пришлите ссылку в чат.</li>
+            <li>Проверьте, что сайт открывается с телефона (другой браузер, другое устройство).</li>
+            <li>Попробуйте изменить заголовок в <span class="keyword">index.html</span> и снова запушить —
+                сайт должен обновиться автоматически.</li>
+            <li>В комментарии к сдаче напишите: что было самым сложным? (Спойлер: обычно это <span class="keyword">git push</span>.)</li>
+        </ol>
+
+        <div class="alert alert-primary m-3">
+            <a href="https://gitverse.ru/docs/get-started/quick-start/" target="_blank">GitVerse: быстрый старт</a><br>
+            <a href="https://gitverse.ru/docs/pages/" target="_blank">GitVerse Pages: документация</a><br>
+            <a href="https://gitverse.ru/docs/pages/faq/" target="_blank">GitVerse Pages: FAQ</a>
+        </div>
+    </div>
+</div>
+    </div>
+
+    <script src="../dist/basicfirebasecrudauthservices.js"></script>
+
+    <script src="../dist/vanillajsquizcardwithstorage2026.js"></script>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
+      integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"
+      integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js"
+      integrity="sha384-+sLIOodYLS7CIrQpBjl+C7nPvqq+FbNUBDunl/OZv93DB7Ln/533i8e/mZXLi/P+"
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll("pre code").forEach((el) => {
+          hljs.highlightElement(el);
+        });
+      });
+    </script>
+  </body>
+</html>
